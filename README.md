@@ -1,9 +1,16 @@
 # TAN-Cell (`tan-tissue-micro` v1.0.0)
 
+[![Live 5-Mode Web Lab](https://img.shields.io/badge/Live_Demo-5--Mode_Web_Lab-0ea5e9?style=for-the-badge)](https://20171806011.github.io/tan-tissue-micro/web_lab/)
+[![Interactive Docs Portal](https://img.shields.io/badge/Docs-Interactive_Portal-10b981?style=for-the-badge)](https://20171806011.github.io/tan-tissue-micro/docs/)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF_v2.1-8b5cf6?style=for-the-badge)](https://20171806011.github.io/tan-tissue-micro/paper/main.pdf)
+[![DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.25707116-1e40af?style=for-the-badge)](https://doi.org/10.5281/zenodo.25707116)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25707116.svg)](https://doi.org/10.5281/zenodo.25707116)
 [![TAN-Cell CI](https://github.com/20171806011/tan-tissue-micro/actions/workflows/ci.yml/badge.svg)](https://github.com/20171806011/tan-tissue-micro/actions/workflows/ci.yml)
 [![Lean 4 Cloud Kernel](https://github.com/20171806011/tan-tissue-micro/actions/workflows/lean4-verify.yml/badge.svg)](https://github.com/20171806011/tan-tissue-micro/actions/workflows/lean4-verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+> **Try Live in Browser (Zero Install, Runs Locally in JS):** [**5-Mode Interactive Tissue Lab**](https://20171806011.github.io/tan-tissue-micro/web_lab/) · [**Interactive Docs & SRAM Portal**](https://20171806011.github.io/tan-tissue-micro/docs/) · [**Project Landing Hub**](https://20171806011.github.io/tan-tissue-micro/) · [**2D PyTorch-Parity Demo**](https://20171806011.github.io/tan-tissue-micro/demo_web/)
 
 **A 578-parameter physics-locked non-Markovian multicellular tissue simulator** (`2,312 B` FP32, `1,688 FLOPs/cell`) unifying a differentiable soft-biomass trainer (`SoftTissueSimulator`), a race-free $O(N)$ Numba spatial-hash discrete engine (`HardDiscreteSimulator`), a **live 1,000,000-cell CPU Structure-of-Arrays engine** (`4.46M` micro / `1.32M` coupled cells/s in `140.16 MiB`), unconditionally positivity-preserving Patankar-IMEX reaction-diffusion PDEs, theoretical stability guardrails (`exp_euler`, `M_mech >= 5`), $O(N)$ tri-modal trust diagnostics (`TriModalTrustMonitor`), a declarative Python/ParaView SDK (`studio_sdk`, 9 presets + `sweep`), a Spatial Omics counterfactual bridge (`spatial_omics_bridge`), a **5-mode zero-install offline browser lab** (`web_lab/`), one-command deployment (`deploy/`), a standalone offline documentation portal (`docs/`), and a **full-stack 18/18 Lean 4.36.0 cloud-kernel-verified proof suite** (`formal_lean4/`, `20,756` lines, `1,052.5 KB`, `390` declarations, `173` `#print axioms` audits, **`0 sorry / 0 admit / 0 custom axiom`**).
 
@@ -39,11 +46,11 @@
 
 Choose the onboarding tier that fits your workstation — **everything runs locally on a standard laptop CPU with zero external CDNs and zero cloud keys**:
 
-### Tier A — Zero-Install Offline Browser (0 Seconds, No Python Needed)
-Double-click any of these self-contained `file://` HTML bundles directly in Chrome, Edge, Firefox, or Safari:
-- **[`web_lab/index.html`](web_lab/index.html)** — 5-Mode Offline Interactive Tissue Lab (2D Spheroid + Surgical Scalpel `578p`, 4-Type Immune-TME `802p`, True 3D Spheroid `24³`, Warburg Acidosis & Weak-Base PK `699p`, Cardiac 4V BOCF hERG Proarrhythmia `709p`) with live `R_cons = 0.00e+00` telemetry and CSV/JSON/PNG export.
-- **[`docs/index.html`](docs/index.html)** — Zero-CDN Interactive Documentation Portal, SRAM/Register-File Calculator, Live 18/18 Lean 4 Registry, and 12-Model Architecture Explorer.
-- **[`demo_web/index.html`](demo_web/index.html)** — Lightweight 2D Spheroid PyTorch-Parity Reference Simulator (`6.38e-08` max abs err vs PyTorch).
+### Tier A — Zero-Install Browser (0 Seconds, Online or Offline `file://`)
+Launch directly on **GitHub Pages** or double-click the local self-contained HTML files in Chrome, Edge, Firefox, or Safari:
+- **5-Mode Interactive Tissue Lab:** [**Play Live Online**](https://20171806011.github.io/tan-tissue-micro/web_lab/) · Local [`web_lab/index.html`](web_lab/index.html) — 2D Spheroid + Surgical Scalpel (`578p`), 4-Type Immune-TME (`802p`), True 3D Spheroid (`24³`), Warburg Acidosis & Weak-Base PK (`699p`), Cardiac 4V BOCF hERG Proarrhythmia (`709p`), with live `R_cons = 0.00e+00` telemetry and CSV/JSON/PNG export.
+- **Interactive Documentation Portal v2.1:** [**Browse Online**](https://20171806011.github.io/tan-tissue-micro/docs/) · Local [`docs/index.html`](docs/index.html) — SRAM/Register-File Calculator, Live 18/18 Lean 4 Registry, and 12-Model Architecture Explorer.
+- **2D PyTorch-Parity Reference Simulator:** [**Play Live Online**](https://20171806011.github.io/tan-tissue-micro/demo_web/) · Local [`demo_web/index.html`](demo_web/index.html) (`6.38e-08` max abs err vs PyTorch).
 
 ### Tier B — One-Command Local Lab Hub, Conda, or Docker (`deploy/`)
 ```bash

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAN-Cell (tan-tissue-micro v1.0.0) — Live 5-Mode Tissue Lab & Docs</title>
+  <meta name="description" content="578-parameter physics-locked non-Markovian multicellular tissue simulator with 1M-cell CPU SoA engine, 18/18 Lean 4.36.0 cloud-verified proofs, and 5-mode zero-install browser lab." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #131f38;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --accent-3: #a78bfa;
+      --warn: #fbbf24;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+                  radial-gradient(900px 500px at 85% 0%, rgba(167, 139, 250, 0.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-hi);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--accent-2);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+    .hero {
+      padding: 36px 0 24px;
+      text-align: center;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #f8fafc 20%, #38bdf8 65%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0 auto 26px;
+      max-width: 780px;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #04101b;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-hi);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 12px;
+      margin: 20px 0 32px;
+    }
+    .kpi {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: left;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 4px 0;
+      color: #f8fafc;
+    }
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--accent-2);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: 16px;
+      margin: 18px 0 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .card h2 {
+      margin: 4px 0 6px;
+      font-size: 1.18rem;
+      color: #f8fafc;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .card-link {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent-2);
+    }
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: 18px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+    .showcase img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-hi);
+      display: block;
+      background: #020617;
+    }
+    .modes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 28px;
+    }
+    .modes h3 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: #f8fafc;
+    }
+    .modes ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .modes li { margin-bottom: 7px; }
+    .modes strong { color: var(--text); }
+    .provenance {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-hi);
+      border-left: 4px solid var(--accent-3);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .provenance strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span>TAN-Cell</span>
+        <span class="badge">v1.0.0 · 18/18 Lean 4 Verified</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="web_lab/index.html">5-Mode Web Lab</a>
+        <a href="docs/index.html">Docs Portal</a>
+        <a href="demo_web/index.html">2D Parity Demo</a>
+        <a href="paper/main.pdf">Manuscript PDF</a>
+        <a href="https://doi.org/10.5281/zenodo.25707116" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25707116</a>
+        <a href="https://github.com/20171806011/tan-tissue-micro" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>578-Parameter Physics-Locked Multicellular Tissue Simulator</h1>
+      <p>
+        Run real-time 2D/3D tumor spheroids, 4-type immune-TME, Warburg acidosis &amp; weak-base ion trapping,
+        and cardiac 4V BOCF spiral waves directly in your browser — backed by a live <strong>1,000,000-cell CPU SoA engine</strong>
+        and <strong>18/18 Lean 4.36.0 cloud-kernel-verified formal proofs</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="web_lab/index.html">Launch Live 5-Mode Web Lab &rarr;</a>
+        <a class="btn btn-secondary" href="docs/index.html">Open Interactive Docs Portal</a>
+        <a class="btn btn-secondary" href="paper/main.pdf">Read Paper PDF (v2.1)</a>
+        <a class="btn btn-secondary" href="https://github.com/20171806011/tan-tissue-micro" target="_blank" rel="noopener">Star on GitHub</a>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Core Cell Model</div>
+          <div class="kpi-val">578 params</div>
+          <div class="kpi-sub">2,312 B FP32 · 1.76% SMEM · O(1) in W</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Live Laptop CPU Scale</div>
+          <div class="kpi-val">1,000,000 cells</div>
+          <div class="kpi-sub">4.46M micro / 1.32M coupled cells/s</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Formal Verification</div>
+          <div class="kpi-val">18 / 18 Lean 4</div>
+          <div class="kpi-sub">20,756 lines · 390 decls · 0 sorry</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Conservation Lock</div>
+          <div class="kpi-val">R_cons = 0.00</div>
+          <div class="kpi-sub">JS vs PyTorch FP32 parity &lt; 8.6e-8</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Interactive Applications">
+      <div class="card">
+        <div>
+          <div class="card-tag">Zero-Install Simulator</div>
+          <h2>5-Mode Interactive Web Lab</h2>
+          <p>
+            Single-file HTML5 engine running exact FP32 weights in browser memory with live conservation telemetry,
+            interactive surgical scalpel, 3D Z-slice viewer, and CSV/JSON/PNG export.
+          </p>
+        </div>
+        <a class="card-link" href="web_lab/index.html">Open web_lab/index.html &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-tag">Interactive Reference</div>
+          <h2>Docs Portal v2.1 &amp; SRAM Calculator</h2>
+          <p>
+            Explore all 12 physics-locked models, inspect the 18/18 cloud-kernel-verified Lean 4 theorem registry,
+            compute GPU SMEM/register budgets, and browse CLI/SDK examples.
+          </p>
+        </div>
+        <a class="card-link" href="docs/index.html">Open docs/index.html &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-tag">PyTorch-Parity Reference</div>
+          <h2>2D Spheroid Reference Simulator</h2>
+          <p>
+            Lightweight 2D tumor spheroid rollout and oxygen/drug PDE explorer verified via Node.js against
+            live PyTorch <code>M3TANCell</code> within <code>6.38e-08</code> max absolute error.
+          </p>
+        </div>
+        <a class="card-link" href="demo_web/index.html">Open demo_web/index.html &rarr;</a>
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="Visual Overview">
+      <div>
+        <img src="assets/spheroid_healing_demo.gif" alt="2D Spheroid Growth, 1/3 Wedge-Cut Healing and Pulsed Drug Demo" />
+      </div>
+      <div>
+        <img src="assets/hero_overview.png" alt="TAN-Cell 4-Panel Hero Overview" />
+      </div>
+    </section>
+
+    <section class="modes">
+      <h3>What You Can Try Live Inside the 5-Mode Web Lab</h3>
+      <ul>
+        <li><strong>Mode 1 — 2D Spheroid &amp; Surgical Scalpel (578p):</strong> Excise a 1/3 wedge or draw freehand cuts across a 64&times;64 Patankar-IMEX O<sub>2</sub>/drug spheroid and watch wound-edge proliferation regenerate the tissue.</li>
+        <li><strong>Mode 2 — 4-Type Immune-TME (802p Branchless FiLM):</strong> Toggle between <em>Hot Inflamed</em>, <em>Cold Excluded</em>, and live <em>Stromal CAF Intervention</em> across Tumor, CD8+ T-cell, Macrophage, and CAF lineages.</li>
+        <li><strong>Mode 3 — True 3D Spheroid Explorer (578p, 24&sup3;):</strong> Rotate a 13,824-voxel 3D spheroid and sweep the Z-slice plane through proliferating rim, quiescent shell, and necrotic core.</li>
+        <li><strong>Mode 4 — Warburg Acidosis &amp; Weak-Base PK (699p):</strong> Observe spontaneous core acidosis trapping weak-base drugs (pK<sub>a</sub>=8.4) and flip buffer alkalization to restore tumor kill.</li>
+        <li><strong>Mode 5 — Cardiac 4V BOCF Electrophysiology (709p):</strong> Dial hERG blockade in real time to prolong APD<sub>90</sub>, trigger early afterdepolarizations (EADs), and induce spiral-wave reentry.</li>
+      </ul>
+    </section>
+
+    <section class="provenance">
+      <strong>Transparent 3-Tier Data Provenance:</strong>
+      <strong>Tier 1</strong> anchors on SHA-256-verified real wet-lab assays (Browning et al., <em>eLife</em> 2021 melanoma spheroids; Jin 2016 / Browning 2020 PC-3 scratch assays).
+      <strong>Tier 2</strong> multi-organ, virtual clinical trial (n=100), organoid, evolutionary, and spatial-omics prototypes are explicitly disclosed mechanistic <em>in silico</em> synthetic benchmarks (<code>is_synthetic=true, pii_present=false</code>; zero real clinical patient records).
+      <strong>Tier 3</strong> comprises 18 deductive Lean 4.36.0 cloud-kernel-verified theorem modules.
+    </section>
+
+    <footer>
+      <span>TAN-Cell (<code>tan-tissue-micro</code> v1.0.0) &middot; MIT License &middot; Li, Zexu</span>
+      <span>
+        <a href="https://github.com/20171806011/tan-tissue-micro/releases/tag/v1.0.0" target="_blank" rel="noopener">GitHub Release v1.0.0</a>
+        &middot;
+        <a href="https://doi.org/10.5281/zenodo.25707116" target="_blank" rel="noopener">Zenodo DOI 10.5281/zenodo.25707116</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
