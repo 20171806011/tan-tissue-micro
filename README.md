@@ -1,5 +1,10 @@
 # TAN-Cell (`tan-tissue-micro` v1.0.0)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25707116.svg)](https://doi.org/10.5281/zenodo.25707116)
+[![TAN-Cell CI](https://github.com/20171806011/tan-tissue-micro/actions/workflows/ci.yml/badge.svg)](https://github.com/20171806011/tan-tissue-micro/actions/workflows/ci.yml)
+[![Lean 4 Cloud Kernel](https://github.com/20171806011/tan-tissue-micro/actions/workflows/lean4-verify.yml/badge.svg)](https://github.com/20171806011/tan-tissue-micro/actions/workflows/lean4-verify.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **A 578-parameter physics-locked non-Markovian multicellular tissue simulator** (`2,312 B` FP32, `1,688 FLOPs/cell`) unifying a differentiable soft-biomass trainer (`SoftTissueSimulator`), a race-free $O(N)$ Numba spatial-hash discrete engine (`HardDiscreteSimulator`), a **live 1,000,000-cell CPU Structure-of-Arrays engine** (`4.46M` micro / `1.32M` coupled cells/s in `140.16 MiB`), unconditionally positivity-preserving Patankar-IMEX reaction-diffusion PDEs, theoretical stability guardrails (`exp_euler`, `M_mech >= 5`), $O(N)$ tri-modal trust diagnostics (`TriModalTrustMonitor`), a declarative Python/ParaView SDK (`studio_sdk`, 9 presets + `sweep`), a Spatial Omics counterfactual bridge (`spatial_omics_bridge`), a **5-mode zero-install offline browser lab** (`web_lab/`), one-command deployment (`deploy/`), a standalone offline documentation portal (`docs/`), and a **full-stack 18/18 Lean 4.36.0 cloud-kernel-verified proof suite** (`formal_lean4/`, `20,756` lines, `1,052.5 KB`, `390` declarations, `173` `#print axioms` audits, **`0 sorry / 0 admit / 0 custom axiom`**).
 
 > **Unified Release `v1.0.0` (2026-12-28):** Python package & CLIs (`tan-tissue`, `tan-studio`, `tan-spatial` in [`pyproject.toml`](pyproject.toml), [`CHANGELOG.md`](CHANGELOG.md)), Open-Source Governance ([`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE)), Publication Manuscript ([`paper/main.pdf`](paper/main.pdf)), and 18/18 Cloud-Kernel-Verified Lean 4 Proof Suite (GitHub Actions Run `52124725552`).
@@ -333,9 +338,12 @@ tan-tissue-micro/
 ```bibtex
 @software{li2026tantissue,
   author       = {Li, Zexu},
-  title        = {TAN-Cell: Minimal 578-Parameter Physics-Locked Multicellular Tissue Micro-Simulator},
+  title        = {TAN-Cell (tan-tissue-micro): Minimal 578-Parameter Physics-Locked Multicellular Tissue Micro-Simulator},
   year         = {2026},
   version      = {1.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25707116},
+  url          = {https://doi.org/10.5281/zenodo.25707116},
   license      = {MIT}
 }
 

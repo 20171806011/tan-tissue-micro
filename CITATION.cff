@@ -25,6 +25,9 @@ abstract: >-
   Jin et al. / Browning et al. PC-3 scratch assays), and reproducible scripts.
 version: "1.0.0"
 date-released: "2026-12-28"
+doi: "10.5281/zenodo.25707116"
+repository-code: "https://github.com/20171806011/tan-tissue-micro"
+url: "https://doi.org/10.5281/zenodo.25707116"
 license: MIT
 authors:
   - family-names: Li
