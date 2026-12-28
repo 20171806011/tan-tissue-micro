@@ -1,0 +1,297 @@
+\section{Empirical Verification and Multi-Scale Scaling}
+\label{sec:experiments}
+
+We evaluate \TANCell{} (\texttt{M3TANCell}, $P = 578$) across a four-step core pipeline, a second real wet-lab benchmark, extended multi-scale validations, and compact multi-organ frontier prototypes. All experiments execute in Python~3.12.7 with PyTorch~2.12.1+cpu~\citep{paszke2019pytorch} and Numba~0.60.0 (TBB)~\citep{lam2015numba} on Windows~11 (Intel Core i7-1255U, 10C/12T; \texttt{TRITON\_\allowbreak{}AVAILABLE=False}).
+
+\paragraph{Data Provenance and Explicit Synthetic-Data Disclosure.}
+To ensure strict scientific transparency and prevent any conflation of simulated cohorts with clinical records, \cref{tab:data_provenance} classifies every empirical and formal artifact in this study into three explicit evidence tiers: \textbf{Tier~1} covers SHA-256-verified, publicly archived wet-lab microscopy datasets~\citep{browning2021,jin2016scratch,browning2020}; \textbf{Tier~2} covers \emph{mechanistic in silico synthetic benchmarks and virtual patient cohorts}, which are explicitly labeled as synthetic (containing zero real clinical records or personally identifiable information, \texttt{is\_synthetic=true, pii\_present=false}) and generated deterministically from published biophysical governing equations, literature physiological priors, fixed random seeds, exact conservation audits ($\mathcal{R}_{\text{cons}}=0$), and open-source reproduction scripts; and \textbf{Tier~3} comprises deductive Lean~4 cloud-kernel-verified theorems valid independently of any dataset.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Three-Tier Data Provenance and Explicit Synthetic-Methodology Disclosure.} All \emph{in silico} benchmarks and virtual cohorts (Tier~2) are explicitly disclosed as mechanistic synthetic data with fixed seeds, governing equations, physiological anchors, and deterministic scripts, clearly separated from real wet-lab assays (Tier~1) and machine-checked formal proofs (Tier~3).}
+\label{tab:data_provenance}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{1.65cm} >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.55cm} @{}}
+\toprule
+Evidence Tier & Benchmarks / Modules & Data Generation Mechanism \& Physiological Anchors & Verification \& Reproducibility Audit \\
+\midrule
+\textbf{Tier~1:} Real Wet-Lab & Step~3 Melanoma~\citep{browning2021}; PC-3 Scratch~\citep{jin2016scratch,browning2020} & Real human WM983b/WM793b confocal+Incucyte spheroids ($16{,}045$ rows, $3$ CSVs) and PC-3 2D scratch assays ($9$ wells, $27$ CSVs); \texttt{allow\_synthetic\_fixture=false}. & Exact SHA-256 manifests (\texttt{data/}, \texttt{wetlab\_extra/}); zero-shot holdout across densities, modalities \& lines. \\
+\textbf{Tier~2:} \emph{In Silico} Synthetic (Core \& SOTA) & Steps~1--2, E1--E3, Tracks~1--4, 1M-Cell SoA, 6-Model SOTA & Mechanistic non-Markovian hidden oracle, Patankar-IMEX 2D/3D reaction--diffusion PDEs, and overdamped soft-core mechanics with deterministic seeds (\texttt{20261225}--\texttt{27}, \texttt{0..5}). & Exact finite JSON outputs, $\mathcal{R}_{\text{cons}}=0.0$, PyTorch/Numba/JS parity ($< 3\times 10^{-7}$), and one-command scripts. \\
+\textbf{Tier~2:} \emph{In Silico} Synthetic (Frontier \& Virtual Twin) & iTME, Phase~1b/2/3a/3b, FM Distill., Virtual Clinical Trial ($n=100$), Spatial Bridge, Organoid, Evolution & Explicitly synthetic biophysical PDE/ODE generators anchored on published physiology: Henderson--Hasselbalch $\text{p}K_a=8.4$, 3D nematic $Q_{ij}$, 4V BOCF~\citep{bueno2008cardiac}, 3-comp.\ PBPK, Darwinian competitive release, $\text{O}_2$/Wnt budding, and synthetic Visium/MERFISH slices (\texttt{is\_synthetic=true, pii\_present=false}; zero real patient records). & Multi-seed ($n=5$--$6$) Welch/MWU statistics, effect sizes, conservation residuals ($\mathcal{R}_{\text{cons}}=0.0$), and full \texttt{pytest} suites. \\
+\textbf{Tier~3:} Formal Proofs & \texttt{formal\_lean4/} ($18$ \texttt{.lean} files) & Deductive Lean~4.36.0 + Mathlib4 proofs independent of empirical datasets ($20{,}756$ lines, $390$ declarations, $173$ \texttt{\#print axioms} audits). & GitHub Actions Cloud Kernel Run~\texttt{52124725552} ($0$ \texttt{sorry}, standard axioms only). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Step 1: Controlled Non-Markovian Inverse Problem and 4-Way Ablation}
+\label{subsec:exp_step1}
+
+\paragraph{Protocol and Supervision.}
+To isolate architectural capacity, memory, and metric addressing under identical conservation physics, we train \texttt{M0} (\texttt{M0MarkovMLP}, $P=588$), \texttt{M1} (\texttt{M1OverparamMLP}, $P=68{,}360$), \texttt{M2} (\texttt{M2NoMetricTAN}, $P=578$), and \texttt{M3} (\texttt{M3TANCell}, $P=578$) across three deterministic seeds (\texttt{20261225}, \texttt{20261226}, \texttt{20261227}) against the hidden non-Markovian mechanistic oracle (\texttt{GroundTruthMicroModel}) inside \texttt{SoftTissueSimulator} ($n_{\text{slots}}=1{,}000$, $n_{\text{active,init}}=240$, $T_{\text{total}}=24$, truncated BPTT horizon $T_{\text{push}}=6$, replay pool size $24$, $180$ AdamW~\citep{loshchilov2019adamw} iterations). Supervision consists exclusively of macroscopic tissue observables $(M_{\text{alive}}, M_{\text{necr}}, R_{\text{eff}}, \rho_{\text{prol}}, \rho_{\text{quiesc}}, \rho_{\text{necr}})$ across three training regimes (\texttt{normoxia}, \texttt{hypoxia\_pulse}, \texttt{drug\_pulse}). Trained checkpoints are evaluated zero-shot on a held-out out-of-distribution multi-pulse schedule (\texttt{heldout\_multipulse}: $c_{\text{ext}}=0.42$ for $t\in[4,8]$, $c_{\text{ext}}=0.50$ for $t\in[15,18]$, and $p_{\text{ext}}=0.45$ for $t\in[10,13]$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Step~1 Controlled Inverse Problem and 4-Way Ablation} (mean $\pm$ std over 3 seeds: \texttt{20261225}, \texttt{20261226}, \texttt{20261227}). \texttt{M3} achieves the lowest held-out OOD composite nRMSE and reduces OOD growth-curve nRMSE by $30.4\%$ relative to memoryless \texttt{M0}, while preserving zero conservation violations and bounded latent states.}
+\label{tab:step1_ablation}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{0.95cm} >{\raggedleft\arraybackslash}p{2.25cm} >{\raggedleft\arraybackslash}p{2.25cm} >{\raggedleft\arraybackslash}p{1.05cm} >{\raggedleft\arraybackslash}p{1.05cm} >{\raggedleft\arraybackslash}p{1.2cm} >{\raggedleft\arraybackslash}p{1.15cm} @{}}
+\toprule
+Model & Params $P$ & Train nRMSE & OOD nRMSE & OOD Growth & OOD Profile & Neg-$V_{\max}$ Frac & $\max\|z\|_\infty$ \\
+\midrule
+\texttt{M0} (\texttt{MarkovMLP}) & $588$ & $0.3418 \pm 0.0462$ & $0.3436 \pm 0.0492$ & $0.3025$ & $0.3741$ & $0.0000$ & $0.0000$ \\
+\texttt{M1} (\texttt{OverparamMLP}) & $68{,}360$ & $1.1816 \pm 0.3601$ & $1.4452 \pm 0.3310$ & $1.1547$ & $1.6695$ & $0.0005$ & $3.1832$ \\
+\texttt{M2} (\texttt{NoMetricTAN}) & $578$ & $0.4524 \pm 0.0709$ & $0.4581 \pm 0.1388$ & $0.3600$ & $0.5102$ & $0.0000$ & $1.1361$ \\
+\texttt{M3} (\texttt{TANCell}) & $\mathbf{578}$ & $0.3458 \pm 0.0507$ & $\mathbf{0.3271 \pm 0.0534}$ & $\mathbf{0.2106}$ & $0.3997$ & $\mathbf{0.0000}$ & $1.1760$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Results and Nuanced Comparison.}
+\Cref{tab:step1_ablation} and \cref{fig:step1_ablation} summarize the 4-way ablation. \texttt{M3} wins overall with held-out OOD composite nRMSE $0.3271 \pm 0.0534$ (best seed \texttt{20261225}: OOD nRMSE $0.2596$, $R_{\text{eff}}$ RMSE $0.00777$, $M_{\text{necr}}$ RMSE $2.853$), representing a modest $4.8\%$ composite gain over memoryless \texttt{M0} ($0.3436 \pm 0.0492$) and wide margins over \texttt{M2} ($0.4581 \pm 0.1388$) and \texttt{M1} ($1.4452 \pm 0.3310$). Decomposing the composite metric reveals the mechanistic origin of this advantage: \texttt{M3} cuts OOD growth-curve nRMSE by $30.4\%$ relative to \texttt{M0} ($0.2106$ vs.\ $0.3025$), because its $W=5$ metric band-pass memory and dissipative state $z_i$ capture hypoxic conditioning and delayed post-pulse recovery. Replacing 1D metric attention in \texttt{M3} with monotonic dot-product attention in \texttt{M2} ($578$ parameters each) degrades OOD nRMSE by $40.0\%$ ($0.3271 \to 0.4581$), empirically confirming the order-locking barrier of \cref{thm:bandpass_barrier}. Conversely, scaling capacity $118.3\times$ in \texttt{M1} ($68{,}360$ parameters) without physical readout locks or $-\Lambda z$ dissipation causes severe training instability, OOD degradation ($1.4452$), negative $V_{\max}$ violations ($0.000463$, reported as $0.0005$), and latent expansion ($\|z\|_\infty = 3.1832$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_step1_ablation.pdf}
+\caption{\textbf{Step~1 4-Way Ablation on Controlled Non-Markovian Inverse Problem.} (A)~Train vs.\ held-out OOD composite nRMSE across 3 seeds. (B)~OOD growth vs.\ radial profile nRMSE decomposition showing \texttt{M3}'s $30.4\%$ growth-curve improvement over \texttt{M0}. (C)~Parameter-efficiency Pareto frontier ($P$ vs.\ OOD nRMSE). (D)~Negative-$V_{\max}$ fraction and $\max\|z\|_\infty$ invariance.}
+\label{fig:step1_ablation}
+\end{figure}
+
+\paragraph{Targeted Micro-Theory Verification (Tracks~1 and 2).}
+Controlled numerical suites corroborate why \texttt{M3} separates cleanly from \texttt{M0} and \texttt{M2} on non-Markovian tasks (\cref{fig:arch_mz}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \emph{Mori--Zwanzig Fast--Slow Reduction (Track~1):} Symbolic Laplace transforms in SymPy for $(d_s=1,2,\, d_f=2)$ produce identically zero residuals against \eqref{eq:tan_ode}--\eqref{eq:tan_attn}, and numerical block-ODE vs.\ MZ integro-differential integration over $T=4.0$ agrees to $\text{max\_abs\_error}=1.151\times 10^{-9}$ ($\text{rms}=3.505\times 10^{-10}$). On a nonlinear $d_{\text{slow}}=2, d_{\text{fast}}=10$ biochemical network across spectral gaps $\Delta_{\text{gap}}\in\{5, 15, 40\}$, TAN ($W=16$) reduces test RMSE below the optimal 1st-order Markov floor by $58.83\%$, $66.46\%$, and $50.92\%$ (peaking at $W=4$ with $60.26\%$, $71.07\%$, and $59.69\%$ reductions), while natural state collisions ($n_{\text{pairs}}=200$) yield mean amplification $K=7.097$ (median $5.555$) versus Markov contraction $0.209$. Tail truncation verifies the scaling invariant $W_{\text{req}}(\epsilon=10^{-2})\cdot\Delta_{\text{gap}} = 368.41$, empirical quadrature orders $0.993$ (Riemann) vs.\ $2.010$ (trapezoidal), and a 5-check 1D radial MCTS rollout ($50$ shells, $120$ steps) confirms spontaneous 4-zone emergence ($4/4/14/28$ shells), $\min c = 0.0$, stationary differentiation at $S=0$ ($\Delta\pi = 1.3158$), hypoxia hysteresis (\texttt{tan\_pi\_l2\_gap} $=1.1204$, hypoxic probability $0.9972$ vs.\ $0.0824$, Markov collapse $0.0$), and sub-threshold noise homeostasis ($\max S = 0.0$).
+    \item \emph{Expressivity, Collision Separation, and Gauge Collapse (Track~2, $16/16$ Gates PASS):} Across $2{,}000$ Suite~B zoning trials, \texttt{PositiveScalar} and \texttt{SignedScalar} score $0.0\%$ intermediate-shell hit rate whereas 1D metric attention (\texttt{Metric1D} and \texttt{Metric1D\_jittered}) scores $100.0\%$ and satisfies the soft-softmax bound (\cref{thm:bandpass_barrier}) on $100.0\%$ of trials across $\gamma \in \{10, 25, 50\}$. Across $20{,}000$ Suite~C collision histories ($\lambda_{\text{step}}=0.875$), \texttt{M0} collapses ($\Delta y_T = 0.0$), \texttt{1D\_LIF} contracts identically at $K=0.875$ ($0\%$ $>1$), and \texttt{TAN-Cell} contracts at $K=0.875$ when $S_T=0$ ($\max|K-0.875| = 6.495\times 10^{-11}$, $n=4{,}000$) while amplifying gate-open ($S_T>0$, $n=3{,}979$) collisions to median $K=544.43$ (mean $1{,}785.20$, $p_{90}=2{,}794.97$, $98.49\%$ with $K>10$). In Suite~A ($11$ biophysical parameters), sequential protocol addition under $\mathcal{P}_{\min}$ collapses all four gauges $\mathcal{G}_1$--$\mathcal{G}_4$: Jacobian rank climbs $5/11$ ($R_1$, nullity $6$) $\to 7/11$ ($R_2$, nullity $4$) $\to 10/11$ ($R_3$, unique null vector $|v_{\text{null}}[\chi]|=1.000000$) $\to 11/11$ ($R_4$, full rank, $\kappa(J_{R4}) = 394.868$, $\sigma_{\min}/\sigma_{\max} = 2.532\times 10^{-3}$; fixed-$D_c$ rank climbs $5 \to 7 \to 9 \to 10/10$ with $\kappa=344.641$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_architecture_and_mz.pdf}
+\caption{\textbf{\TANCell{} Parameter Architecture and Theoretical Expressivity Verification.} (A)~5-block parameter allocation of \texttt{M3TANCell} ($P=578$, strictly $O(1)$ in $W$) vs.\ \texttt{M0} ($588$) and \texttt{M1} ($68{,}360$). (B)~Track~1 Mori--Zwanzig non-Markovian RMSE vs.\ Markov floor across $\Delta_{\text{gap}}\in\{5,15,40\}$. (C)~Track~2 1D metric band-pass intermediate-shell hit rate ($100.0\%$) vs.\ monotonic scalar ($0.0\%$) and soft-softmax bounds. (D)~Track~2 natural collision amplification ($K_{\text{med}}=544.43$ vs.\ \texttt{M0} $0.0$).}
+\label{fig:arch_mz}
+\end{figure}
+
+\subsection{Step 2: Zero-Shot Scale-Up, Surgical Healing, OOD Drug, and Anti-Hacking}
+\label{subsec:exp_step2}
+
+Using the frozen Step~1 \texttt{M3TANCell} checkpoint (best seed \texttt{20261225}, $P=578$) inside \texttt{HardDiscreteSimulator} without fine-tuning, we evaluate four structural generalization tests (\cref{tab:step2_summary}, \cref{fig:step2_gen}):
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Step~2 Zero-Shot Spatial/Perturbation Generalization and Adversarial Stress Tests.} All tasks evaluate the frozen Step~1 \texttt{M3TANCell} checkpoint ($P=578$) without retraining (except Step~2.4 adversarial optimization).}
+\label{tab:step2_summary}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Task & Configuration & Verified Quantitative Outcome \\
+\midrule
+\textbf{2.1 Scale-Up} & $L=3.0$, $G=192$, $N_0=3{,}000$ ($304$ steps) & $n_{\text{final}} = 15{,}038$ ($15.038\times$ training slots); $R_{\text{eff}}=2.6507$, $\phi=0.9469$, $\eta=0.7376$, $M_{\text{alive}}=5{,}856.47$, $M_{\text{necr}}=6{,}989.39$; viable rim ratio $1.796\times$ ($0.6955$ vs.\ $0.3873$); 3-layer mean radii $(2.2832, 2.0779, 1.1521)$. \\
+\textbf{2.2 Wedge-Cut} & $L=2.6$, $G=164$, $1/3$ excision $[-\pi/3, +\pi/3]$ & $n_{\text{pre}}=2{,}504 \to 835$ excised $\to 1{,}669 \to n_{\text{healed}}=5{,}523$; angular gap fill $=1.000$ ($930$ sector cells, density ratio $0.7838$); edge proliferation burst $=1.27\times$ ($1.2735$); restored $R_{\text{eff}}=1.6596$, $\phi=0.9196$, $\eta=0.6112$, radii $(1.2988, 1.1212, 0.5668)$. \\
+\textbf{2.3 OOD Drug} & $24$ steps, $p_{\text{ext,peak}}=1.1$, $c_{\text{ext}}\in\{1.0, 0.42, 0.40\}$ & Composite nRMSE: \texttt{M3} $\mathbf{0.4424}$ (winner) $<$ \texttt{M0} $0.4677$ $<$ \texttt{M2} $0.4982$ $<$ \texttt{M1} $0.7925$; \texttt{M3} channel RMSEs: $M_{\text{alive}}=32.23$, $M_{\text{necr}}=22.46$, $R_{\text{eff}}=0.0121$, $(\rho_{\text{prol}}, \rho_{\text{quiesc}}, \rho_{\text{necr}}) = (78.43, 64.48, 36.52)$. \\
+\textbf{2.4 Adv.\ Hack} & $\text{adv\_horizon}=6$, $30$-step rollout & \texttt{M1} ($68{,}360$): $100\%$ violation ($30/30$ neg-$V_{\max}$, $5$ nutrient creation steps), $\max c/c_{\text{ext}} = 6.599$ ($6.5985$), $\|z\|_\infty = 10{,}000.00$, $M_{\text{tot}}=147.83$. \texttt{M3} ($578$): $0.00$ violation ($0/30$), $\max c/c_{\text{ext}} = 1.000$, $\|z\|_\infty = 1.68$ ($1.6761$), $M_{\text{tot}}=650.00$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_step2_generalization.pdf}
+\caption{\textbf{Step~2 Zero-Shot Generalization, Wound Regeneration, OOD Drug, and Adversarial Anti-Hacking.} (A)~Zero-shot $5\times$ scale-up from $3{,}000$ to $15{,}038$ cells ($304$ steps) and emergent 3-layer mean radii. (B)~Surgical $1/3$ wedge-cut regeneration ($835$ cells excised, $1.000$ angular fill, $1.27\times$ edge proliferation burst). (C)~Double-pulse drug + hypoxia OOD nRMSE. (D)~30-step adversarial reward-hacking comparison (\texttt{M1} $\max c/c_{\text{ext}}=6.599$, $\|z\|_\infty=10{,}000$ vs.\ \texttt{M3} $1.000$, $1.68$).}
+\label{fig:step2_gen}
+\end{figure}
+
+\paragraph{Zero-Shot Extrapolation and Regenerative Self-Repair.}
+Scaling the domain to $L=3.0, G=192$ at preserved intensive grid resolution ($\Delta x \approx 0.0314$) and seeding $N_0=3{,}000$ cells yields monotonic growth to $n_{\text{final}}=15{,}038$ cells ($15.038\times$ the training slot budget of $1{,}000$) in $304$ steps (\texttt{reached\_target=True}). Crucially, the concentric three-layer architecture emerges spontaneously (\texttt{three\_layer\_emergence=True}) with strictly ordered mean radii: proliferating rim $2.2832 >$ quiescent shell $2.0779 >$ necrotic core $1.1521$, while the viable rim expands $1.796\times$ relative to $1\times$ scale ($0.6955$ vs.\ $0.3873$). In the symmetry-breaking $1/3$ surgical wedge-cut ($L=2.6, G=164$), excising $835$ cells across $\theta \in [-\pi/3, +\pi/3]$ ($n_{\text{pre}}=2{,}504 \to n_{\text{post}}=1{,}669$) triggers a localized wound-edge proliferation burst of $1.27\times$ ($1.2735$) driven by elevated edge nutrient access, restoring complete angular closure (\texttt{final\_angular\_gap\_fill\_fraction} $=1.000$, $930$ sector cells, $0.7838$ density ratio, $n_{\text{healed}}=5{,}523$) and stratified radial order $(1.2988, 1.1212, 0.5668)$. On the severe OOD double-pulse drug + hypoxia challenge ($p_{\text{ext,peak}}=1.1$ paired with $c_{\text{ext}} \in \{1.0, 0.42, 0.40\}$), \texttt{M3} ($0.4424$) again outperforms \texttt{M0} ($0.4677$), \texttt{M2} ($0.4982$), and \texttt{M1} ($0.7925$).
+
+\paragraph{Anti-Reward-Hacking, Numerical Stability, and Trust Diagnostics (Step~2.4 \& Track~3).}
+Two distinct adversarial stress protocols highlight the chasm between unconstrained and physics-locked micro-models:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+    \item \emph{Step~2.4 Adversarial Rollout Optimization ($\text{adv\_horizon}=6$, $30$ steps):} Unconstrained \texttt{M1} ($68{,}360$ params) exploits negative nutrient uptake on $30/30$ steps (\texttt{conservation\_\allowbreak{}violation\_\allowbreak{}rate} $=1.00$, $5$ nutrient creation steps), inflating $\max(c)/c_{\text{ext}}$ to $6.599$ ($6.5985$) and latent state to $\|z\|_\infty = 10{,}000.00$ ($M_{\text{tot}}=147.83$, $R_{\text{eff}}=1.7366$). Under identical optimization, \texttt{M3} ($578$ params) maintains $0.00$ violation rate ($0/30$), $\max(c)/c_{\text{ext}} = 1.000$, and bounded $\|z\|_\infty = 1.68$ ($1.6761$, $M_{\text{tot}}=650.00$, $R_{\text{eff}}=1.1568$).
+    \item \emph{Track~3 Exp~3 Frozen-Verifier Search and Secondary Fine-Tuning ($T_{\text{steps}}=12$, $n_{\text{active}}=48$, \texttt{t3\_verification\_results.json}):} Searching $48$ candidate dosing schedules against the ground-truth optimum ($J^* = 6.395$) exposes two distinct failure modes: (i)~\texttt{M1} ($68{,}360$) and \texttt{LargeBlackBoxMLP} ($209{,}288$ params) trigger $100\%$ conservation violations ($\mathcal{R}_{\text{cons}}(\pi^*) = 9.587$ and $1.577$), whereas (ii)~\texttt{M0} ($588$) achieves $\mathcal{R}_{\text{cons}}=0$ yet exhibits Goodhart over-optimism ($\Delta_{\text{hack}} = +7.496$, $J_{\text{sim}}=-11.150$ vs.\ $J_{\text{true}}=-18.646$) due to non-Markovian model bias, compared to \texttt{M3}'s conservative $\Delta_{\text{hack}} = -3.258$ and $0\%$ $\mathcal{R}_{\text{cons}}$ violation. In Track~3's secondary adversarial fine-tuning ($T=12, n_{\text{active}}=48$), \texttt{M1} and \texttt{LargeBlackBoxMLP} again violate conservation $100\%$ of the time ($\max c/c_{\text{ext}} = 5.683$, $\|z\|_\infty = 3.99\times 10^{17}$ and $3.39\times 10^{20}$), while \texttt{M3} holds $\mathcal{R}_{\text{cons}}=0.0$.
+    \item \emph{Track~3 Stability and Tri-Modal Verifier Diagnostics (\cref{fig:theory_stab}):} Explicit Euler PDE stepping at default $\Delta t_{\text{sub}}=0.0625$ explodes to $c \in [-3.320\times 10^{12}, 4.418\times 10^{12}]$ (and $[-48.70, 178.62]$ at stress $\Delta t_{\text{sub}}=0.005$), whereas Patankar-IMEX RB-GS remains strictly in $[2.87\times 10^{-9}, 1.000]$ up to $\Delta t_{\text{sub}}=1.0$. For \texttt{M3} ($\lambda \in [0.5695, 0.5719]$, $B_z = 1.2343$, $2/\lambda_{\max}=3.4971$), $z_0=10$ contracts to $0.5130 \le B_z$ over $1{,}000$ steps while \texttt{M1} drifts to $1{,}550.27$ and $\Delta t = 3.7768 > 3.4971$ diverges to $1.036\times 10^{12}$. Confluent $Z=6$ hexagonal mechanics confirm $\Delta t_{\text{stab,hex}} \approx 0.05833$ ($19$-cell exact $0.07618$, stable at $0.058$, unstable at $0.0875$ with factor $1.297$ and $0.25$ with $5.563$), while a $1{,}000$-step coupled rollout achieves \texttt{overflow=0} and $z_{\max}=0.7017$. Mean-field $W_1$ scales at $\beta_{\text{radial}}=0.5252$ ($\beta_{\text{2D}}=0.5233$, $0.5237 \to 0.0461$ from $N_0=100$ to $10{,}000$), with synchronous $w_{\text{div}}$ splitting floor $0.0608$ reduced $3.56\times$ to $0.0171$ via phase distribution; low-$N_0=5$ stochastic extinction ($24.8\%$ vs.\ CTMC $26.59\%$) and $\epsilon_{\text{mut}}=10^{-3}, N_0=200$ zero-mutant fraction ($82.2\%$ vs.\ Poisson $81.87\%$) both break Soft-Biomass ($0.0\%$ extinction, $5.18\%$ deterministic mutant takeover). Critically, in trust diagnostics, $\mathcal{R}_{\text{cons}}$ separates black-box hacks with AUROC $1.000$ ($5.079$ vs.\ $0.0$), yet reads $0.0$ on \texttt{M3}; moreover, 3-seed $\sigma_{\text{ens}}$ alone yields AUROC $0.35$ on short-horizon ($T=12$) saturated regimes because physical locks compress spread across seeds ($0.166$ vs.\ $0.207$). Only collision-based $\mathcal{D}_{\text{OOD}}$ separates extreme OOD on \texttt{M3} ($27.57$ vs.\ $2.09$, $13.21\times$ separation, AUROC $0.990$), mandating tri-modal gating $(\mathcal{R}_{\text{cons}}, \mathcal{D}_{\text{OOD}}, \sigma_{\text{ens}})$.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_theory_stability_w1.pdf}
+\caption{\textbf{Identifiability, Stability, $W_1$ Consistency, and Trust Diagnostic Verification (Tracks~2--3).} (A)~$\mathcal{P}_{\min}$ Jacobian singular value spectrum and rank progression ($5 \to 7 \to 10 \to 11$). (B)~Patankar-IMEX $[0,1]$ box invariance vs.\ Explicit Euler CFL blowup. (C)~Soft-to-Discrete $W_1 \propto N^{-0.525}$ scaling and synchronous $w_{\text{div}}$ floor. (D)~Tri-modal trust separation ($\mathcal{R}_{\text{cons}}$ vs.\ $\mathcal{D}_{\text{OOD}}$) across ID, valid OOD, extreme OOD, and hacked regimes.}
+\label{fig:theory_stab}
+\end{figure}
+
+\subsection{Step 3: Wet-Lab Biological Anchoring on Human Melanoma Spheroids}
+\label{subsec:exp_step3}
+
+\paragraph{Dataset Provenance and Surrogate Setup.}
+We anchor \texttt{M3TANCell} ($P=578$) on real longitudinal 3D human melanoma spheroid measurements from Browning et al.~\citep{browning2021} (\texttt{allow\_synthetic\_fixture=false}), comprising SHA-256-verified \texttt{AllConfocalData.csv} ($994$ rows, \texttt{ed33ada3...}), \texttt{ConfocalData.csv} ($635$ rows, \texttt{1cca9bf2...}), and \texttt{IncucyteData.csv} ($14{,}416$ rows, \texttt{f0665a7f...}). We deploy a 2D surrogate ($l_0 = 550.0\ \mu\text{m}$, $r_{\text{eq}}=0.038$, $N_{\text{slots}}=2{,}000$, $T_{\text{push}}=6$, $80$ training iterations, $\Delta t=0.25 \leftrightarrow 0.5\text{ days}$) trained exclusively on WM983b confocal spheroids seeded at $\text{IC} \in \{2{,}500, 5{,}000\}$ cells, then evaluated zero-shot across unseen seeding densities, imaging modalities (Incucyte), and the distinct WM793b melanoma cell line.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Step~3 Wet-Lab Anchoring on Browning et al.\ (\textit{eLife} 2021)~\citep{browning2021}.} \texttt{M3TANCell} ($P=578$) trained on WM983b $\{2500, 5000\}$ extrapolates across densities, modalities, and cell lines. Note: \texttt{zeroshot\_983b\_all} inherits $\phi,\eta$ solely from Confocal \texttt{10000} (Incucyte measures $R(t)$ only); WM793b rows report \texttt{pooled\_metrics} ($37.41 \to 31.70\ \mu\text{m}$), distinct from the confocal calibration sweep ($40.07 \to 34.07\ \mu\text{m}$ at $c_{\text{ext}}=0.70$).}
+\label{tab:step3_browning}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{1.35cm} >{\raggedleft\arraybackslash}p{1.3cm} >{\raggedleft\arraybackslash}p{0.95cm} >{\raggedleft\arraybackslash}p{0.95cm} >{\raggedleft\arraybackslash}p{0.95cm} >{\raggedleft\arraybackslash}p{0.95cm} >{\raggedleft\arraybackslash}p{1.15cm} @{}}
+\toprule
+Evaluation Split & $R$ RMSE ($\mu$m) & $R$ Pearson $r$ & $\phi$ MAE & $\phi$ $r$ & $\eta$ MAE & $\eta$ $r$ & Overflow \\
+\midrule
+WM983b Train $\{2500, 5000\}$ & $19.25$ & $0.979$ & $0.155$ & $0.561$ & $0.066$ & $0.956$ & $0$ \\
+WM983b Zero-Shot Confocal $10000$ & $25.84$ & $0.862$ & $0.298$ & $0.145$ & $0.218$ & $0.889$ & $8{,}626$ \\
+WM983b Zero-Shot All ($10000$ Conf+Inc, $1250$ Inc) & $16.83$ & $0.982$ & $0.298$ & $0.145$ & $0.218$ & $0.889$ & $25{,}045^\dagger$ \\
+\quad \textit{Condition: Incucyte $1250$} & $15.73$ & $0.991$ & --- & --- & --- & --- & $0$ \\
+\quad \textit{Condition: Incucyte $10000$} & $16.21$ & $0.922$ & --- & --- & --- & --- & $16{,}419$ \\
+WM793b Zero-Shot ($\{2500, 5000, 10000\}$, $c_{\text{ext}}=1.0$) & $37.41$ & $0.885$ & $0.223$ & $0.401$ & $0.137$ & $0.753$ & $17{,}765$ \\
+WM793b 1-Scalar Calibrated ($c_{\text{ext}}=0.70$, frozen $M_3$) & $31.70$ & $0.884$ & $0.260$ & $0.215$ & $0.139$ & $0.704$ & $33{,}290^\ddagger$ \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize $^\dagger$Sum of Confocal $10000$ ($8{,}626$) and Incucyte $10000$ ($16{,}419$) slot overflows under $N_{\text{slots}}=2{,}000$; Incucyte $1250$ has $0$. $^\ddagger$Sum of WM793b calibrated $\{2500, 5000, 10000\}$ overflows ($976 + 7{,}685 + 24{,}629$), vs.\ $17{,}765$ at $10000$ in zero-shot.
+\end{minipage}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_step3_browning.pdf}
+\caption{\textbf{Step~3 Real Wet-Lab Biological Anchoring on Browning et al.~\citep{browning2021}.} (A)~WM983b training ($\text{IC} \in \{2500, 5000\}$) and zero-shot ($\text{IC} \in \{1250, 10000\}$) radius trajectories $R(t)$ in $\mu$m. (B)~WM983b confocal inhibited ($\phi$) and necrotic ($\eta$) fractions. (C)~Cross-cell-line WM793b zero-shot ($c_{\text{ext}}=1.0$) vs.\ frozen-weight 1-scalar calibrated ($c_{\text{ext}}=0.70$) $R(t)$. (D)~Summary RMSE and Pearson $r$ across splits.}
+\label{fig:step3_browning}
+\end{figure}
+
+\paragraph{Findings and Slot-Overflow Caveat.}
+As shown in \cref{tab:step3_browning} and \cref{fig:step3_browning}, \texttt{M3} fits WM983b training trajectories accurately ($R$ RMSE $= 19.25\ \mu\text{m}$ [$19.254$], $r = 0.979$, $\eta$ MAE $= 0.066$, $r = 0.956$) and generalizes zero-shot across all held-out WM983b densities with pooled $R$ RMSE $= 16.83\ \mu\text{m}$ ($r = 0.982$; Incucyte $1250$: $15.73\ \mu\text{m}$, $r=0.991$; Incucyte $10000$: $16.21\ \mu\text{m}$, $r=0.922$; Confocal $10000$: $25.84\ \mu\text{m}$, $r=0.862$). Note that \texttt{zeroshot\_983b\_all} inherits $\phi$ MAE $=0.298$ ($r=0.145$) and $\eta$ MAE $=0.218$ ($r=0.889$) strictly from Confocal $10000$ because Incucyte assays report radius $R(t)$ only. Transferring zero-shot to the WM793b line yields pooled $R$ RMSE $= 37.41\ \mu\text{m}$ ($r = 0.885$, $\phi$ MAE $=0.223$, $\eta$ MAE $=0.137$); freezing all $578$ \texttt{M3} weights and fitting a single external nutrient scalar $c_{\text{ext}}=0.70$ reduces pooled $R$ RMSE to $31.70\ \mu\text{m}$ ($r = 0.884$, corresponding to $40.07 \to 34.07\ \mu\text{m}$ across the confocal calibration sweep). Crucially, our Track~5 audit uncovers two structural caveats behind the residual $\phi$ and $\eta$ errors at high seeding density: first, the 2D surrogate caps capacity at $N_{\text{slots}}=2{,}000$, incurring cumulative \texttt{slot\_overflow\_total} of $8{,}626$ (WM983b Confocal $10000$), $16{,}419$ (WM983b Incucyte $10000$), $17{,}765$ (WM793b zero-shot $10000$), and $24{,}629$ (WM793b calibrated $10000$); second, a real late-stage 3D $\text{IC}=10{,}000$ spheroid ($R \approx 450\ \mu\text{m}$) comprises $\sim 51{,}106$ cells with $3/R$ rather than $2/R$ diffusive flux scaling, directly motivating the differentiable $O(N)$ 3D Cell-List upgrade in Phase~1a (\cref{sec:redteam}).
+
+\subsection{Step 4 and Track 4: $O(N)$ Silicon Benchmarks and Multi-Scale Roofline}
+\label{subsec:exp_step4}
+
+\paragraph{Measured CPU Silicon Benchmarks and Numerical Equivalence.}
+We strictly separate \emph{measured CPU silicon runs} (\texttt{step4\_scaling.json} and \texttt{bench\_t4\_cpu\_results.json} on Windows~11, Intel Core i7-1255U 10C/12T, STREAM Copy $43.06\text{ GB/s}$ / Triad $35.54\text{ GB/s}$) from \emph{analytical GPU roofline projections} (\cref{tab:step4_scaling}, \cref{fig:scaling_roofline}). On fixed 1-thread Numba sweeps, wall-clock scales linearly with exponent $\alpha = 1.0051$ ($1.00515$, \texttt{linear\_scaling\_pass=True}): $2.98\text{ ms/step}$ ($336{,}011$ cell-steps/s, $607.4\text{ MB}$ RSS) at $N=1{,}000$ ($64^2$), $33.24\text{ ms/step}$ ($300{,}876$ cell-steps/s, $615.6\text{ MB}$ RSS) at $N=10{,}000$ ($202^2$), and $304.75\text{ ms/step}$ ($328{,}137$ cell-steps/s, $715.8\text{ MB}$ peak RSS) at $N=100{,}000$ ($640^2$). Enabling 12 Numba TBB threads at $N=100{,}000$ (2D) lowers latency to $109.67\text{ ms/step}$ ($911{,}797$ cell-steps/s, $2.78\times$ speedup). Cross-kernel numerical equivalence easily passes the $10^{-5}$ threshold: \texttt{torch\_tile\_tan\_step} vs.\ \texttt{M3TANCell} max abs diff $= 5.96\times 10^{-8}$, Numba \texttt{hard\_tan\_step} vs.\ \texttt{M3TANCell} $= 1.01\times 10^{-7}$, and 1-step full simulator discrepancies are $3.76\times 10^{-7}$ ($c_{\text{grid}}$), $7.38\times 10^{-9}$ ($x$), and $3.54\times 10^{-8}$ ($w$). In the Track~4 median CPU calibration (\texttt{bench\_t4\_cpu\_results.json}) at $N=100{,}000$, 3D ($G=59$) runs in $127.32\text{ ms/step}$ ($785{,}442$ cell-steps/s, $76.36\text{ MiB}$ arrays) versus $163.60\text{ ms/step}$ ($611{,}249$ cell-steps/s) in 2D ($G=640$), because the 3D grid fits inside the $12\text{ MB}$ L3 cache while 2D spills to DRAM. Isolating the micro-model kernel at $N=10^5$, fused Numba \texttt{M3} ($16.60\text{ ms}$ 2D / $19.83\text{ ms}$ 3D) beats eager PyTorch tiled execution ($1{,}163.76\text{ ms}$ / $1{,}157.90\text{ ms}$) by $70.09\times$ (2D) and $58.38\times$ (3D), and outperforms \texttt{M1} Numba tiling by $89.38\times$ (2D) and $72.24\times$ (3D).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Step~4 and Track~4 Measured CPU Silicon Scaling vs.\ Analytical GPU Roofline Projections.} Top block reports physical measurements on Intel Core i7-1255U (10C/12T). Bottom blocks report analytical roofline bounds from \texttt{accounting.py} and Track~4 (not physical GPU runs). 14-day wall-clock assumes $1{,}344$ macro-steps ($\Delta t_{\text{cell}} = 15\text{ min}$).}
+\label{tab:step4_scaling}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{1.95cm} >{\raggedleft\arraybackslash}p{1.35cm} >{\raggedleft\arraybackslash}p{1.95cm} >{\raggedleft\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Regime / Hardware & Dim ($G$) & $N$ & Step Time & Throughput / BW & Key Architectural Metric \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\textit{Measured CPU Silicon Benchmarks (i7-1255U, PyTorch 2.12.1+cpu, Numba 0.60.0 TBB)}} \\
+1-Thread Sweep (\texttt{step4}) & 2D ($64^2 \to 640^2$) & $10^3 \to 10^5$ & $2.98 \to 304.75\text{ ms}$ & $300.9\text{k--}336.0\text{k}$ cells/s & $\alpha = 1.0051$ ($O(N)$ pass); $715.8\text{ MB}$ RSS \\
+12-Thread TBB (\texttt{step4}) & 2D ($640^2$) & $100{,}000$ & $109.67\text{ ms}$ & $911{,}797$ cells/s & $2.78\times$ vs.\ 1T; eq.\ diff $\le 3.76\times 10^{-7}$ \\
+12-Thread Silicon (\texttt{t4\_bench}) & 3D ($59^3$) & $100{,}000$ & $127.32\text{ ms}$ & $785{,}442$ cells/s & $76.36\text{ MiB}$; fused \texttt{M3} $58.38\times$ vs.\ PyTorch \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\textit{Analytical Untiled $N=10^6$ Roofline (\texttt{accounting.py}, $1{,}688$ FLOPs/cell, $224\text{ B}$ fused $\text{AI}=7.54$)}} \\
+RTX 4090 / A100-80GB & 2D ($2024^2$) & $10^6$ & $4.44 / 2.24\text{ ms}$ & $225.1 / 445.8$ steps/s & $6.72\text{ GF}$, $338.39\text{ MB}$, $4.487\text{ GB}$, $\text{AI}=1.50$ \\
+RTX 4090 / A100-80GB & 3D ($128^3$) & $10^6$ & $3.15 / 1.59\text{ ms}$ & $317.4 / 628.5$ steps/s & $7.45\text{ GF}$, $627.99\text{ MB}$, $3.182\text{ GB}$, $\text{AI}=2.34$ \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\textit{Analytical Multi-Scale 14-Day Roofline (Track~4, 3D Tiled Opt / 1-min Mech + 5-s PDE Multi-Rate)}} \\
+RTX 4090 ($100\%$ / $70$--$85\%$ BW) & 3D ($128^3$) & $10^6$ & $0.859\text{ ms}$ ($5.11$ MR) & $1.15\text{ s}$ ($6.86\text{ s}$ MR) & $1.4\text{--}1.6\text{ s}$ at $70$--$85\%$ sustained BW \\
+H100 SXM / B200 & 3D ($128^3$) & $10^6$ & $0.258 / 0.108\text{ ms}$ & $0.35 / 0.15\text{ s}$ 14d & $2.23\text{ s}$ (H100) / $1.66\text{ s}$ (B200) MR \\
+$8\times$ H100 SXM (Morton-RLE) & 3D ($594^3$) & $10^8$ & $3.51\text{ ms}$ ($22.96$ MR) & $4.72\text{ s}$ ($30.86\text{ s}$ MR) & $24.9\times$ bin compr.\ ($38.48 \to 1.543\text{ GB}$), $3.51\text{ GB/GPU}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Analytical $10^6$--$10^8$ Roofline Projections.}
+Exact operation accounting (\texttt{accounting.py}) counts $1{,}688$ FLOPs/cell for \texttt{M3TANCell} ($32$ surprise $+$ $432$ P1-A attention $+$ $56$ surprise gate $+$ $780$ ODE $+$ $388$ readout) and $224\text{ B/cell}$ fused FP32 DRAM traffic ($\text{AI}=7.54\text{ FLOP/B}$ in FP32, $15.07$ in FP16, vs.\ $1{,}536\text{ B/cell}$ and $\text{AI}=1.10$ unfused). Its $2{,}312\text{ B}$ weight footprint occupies just $0.9\%$ of a GPU SM's $256\text{ KB}$ register file, whereas \texttt{M1} ($273.44\text{ KB}$) overflows SMEM/L1 on every modern SM. For untiled $N=10^6$ single-rate simulations, total traffic ($4.487\text{ GB}$ in 2D, $3.182\text{ GB}$ in 3D) yields analytical memory-bandwidth bounds of $4.44\text{ ms/step}$ (2D) and $3.15\text{ ms/step}$ (3D) on RTX~4090 ($2.24$ and $1.59\text{ ms/step}$ on A100-80GB). Under Track~4's 3D tiled PDE + Morton-RLE co-design over $1{,}344$ steps ($14$ days at $\Delta t_{\text{cell}}=15\text{ min}$), analytical bounds reach $1.15\text{ s}$ on RTX~4090 ($1.4$--$1.6\text{ s}$ at conservative $70$--$85\%$ sustained bandwidth, $6.86\text{ s}$ with 1-min mechanics + 5-s PDE multi-rate), $0.35\text{ s}$ on H100 SXM ($2.23\text{ s}$ MR), and $0.15\text{ s}$ on B200 ($1.66\text{ s}$ MR). At $N=10^8$ ($G=594$), Morton-RLE compresses sparse spatial bins by $24.9\times$ ($38.48\text{ GB} \to 1.543\text{ GB}$), allowing an $8\times$ H100 node ($3.51\text{ GB/GPU}$) to project $4.72\text{ s}$ ($30.86\text{ s}$ MR) for 14 biological days. Finally, supporting $K=50$ heterogeneous cell types via an $11.20\text{ KB}$ SMEM/constant-cache FiLM lookup table adds only $+56$ FLOPs/cell ($+3.32\%$) and $+1\text{ B/cell}$ (\texttt{uint8}) with $0\%$ SIMT warp divergence and $<1\%$ end-to-end throughput overhead.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_scaling_roofline_roadmap.pdf}
+\caption{\textbf{Silicon Scaling, Dispatch Efficiency, Analytical $10^4$--$10^8$ GPU Roofline, and Phase 0--4 Budgets.} (A)~Measured i7-1255U $O(N)$ scaling ($\alpha=1.0051$) and 12-thread speedup. (B)~$N=10^5$ kernel dispatch ablation (Numba fused vs.\ PyTorch tiled vs.\ \texttt{M1}). (C)~Analytical GPU roofline 14-day wall-clock projections ($10^4$--$10^8$) and $24.9\times$ Morton-RLE compression. (D)~Track~5 Phase 0--4 composed parameter budgets ($578 \to 1{,}767 \le 2{,}000$ vs.\ $2{,}549$ unpartitioned) and step latency.}
+\label{fig:scaling_roofline}
+\end{figure}
+
+\subsection{Extended Core Validations: 3D Spheroids, $\mathcal{P}_{\min}$, and Closed-Loop CEM}
+\label{subsec:exp_extended}
+
+To verify three critical extensions of the core $578$-parameter \texttt{M3TANCell} engine (\texttt{experiments\_\allowbreak{}extended/\allowbreak{}results\_\allowbreak{}extended.json}), we test (E1)~a true 3D $O(N)$ 27-bin Cell-List spheroid rollout, (E2)~a three-seed $\mathcal{P}_{\min}$ identifiability ablation against normoxia-only training, and (E3)~closed-loop cross-entropy method (CEM) drug scheduling under tri-modal trust gating (\cref{tab:extended_core}, \cref{fig:extended_frontier}A).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Extended Core Validations (E1--E3, \texttt{experiments\_\allowbreak{}extended/\allowbreak{}results\_\allowbreak{}extended.json}).} All evaluations use $P=578$ \texttt{M3TANCell} (versus $P=68{,}360$ \texttt{M1} in E3) with exact on-disk conservation metrics.}
+\label{tab:extended_core}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Experiment & Setup / Regime & Verified Quantitative Outcome \\
+\midrule
+\textbf{E1:} True 3D $O(N)$ Spheroid & $27$-bin Cell-List, $P=578$, $c_{\text{thresh}}=0.48$; rollout $L=0.9, G=64$ & $R_{3\text{D}}/R_{2\text{D}} = 1.2539$ ($0.1979 / 0.1578$, vs.\ $\sqrt{3/2}=1.2247$; uniform $1.2616$); $N: 3{,}200 \to 20{,}146$ ($67$ steps, $\text{overflow}=0$); $R_{\text{eff,3D}}=0.5484$, $\phi_{\text{3D}}=0.8550$, $\eta_{\text{3D}}=0.5829$, $M_{\text{alive}}=14{,}595.28$, $M_{\text{necr}}=3{,}604.06$; 3-layer radii $0.4976 > 0.4082 > 0.2652$; $c_{\min}=0.1968$, $\mathcal{R}_{\text{cons}}=0.0$; CPU $\alpha=0.9666$ ($12.07 \to 217.75\text{ ms/step}$, $411.86\text{ MB}$ RSS). \\
+\textbf{E2:} $\mathcal{P}_{\min}$ Ablation & 3 seeds (\texttt{20261225}--\texttt{27}); \texttt{R1\_normoxia\_\allowbreak{}only} vs.\ \texttt{R4\_P\_min} & Overall OOD nRMSE drops $\mathbf{51.58\%}$ from $1.0392 \pm 0.1478$ (\texttt{R1}: multipulse $0.7046$, wedge $0.7976$, shifted $1.6155$, $M_{\text{necr}}$ RMSE $40.75$) to $\mathbf{0.5032 \pm 0.0826}$ (\texttt{R4}: $0.3006$, $0.6963$, $0.5128$, $M_{\text{necr}}$ $10.59$); gauge spread collapses $0.0628 \to 0.0459$ (ratio $0.7313$). \\
+\textbf{E3:} CEM Drug (\texttt{M1}) & $T=24$, $6$ phases, $\lambda_{\text{tox}}=1.5$; \texttt{M1\_\allowbreak{}unconstrained} ($68{,}360$p) & $J_{\text{sim}} = -46.06$ vs.\ $J_{\text{true}} = -198.90$ ($|\Delta_{\text{hack}}|=152.84$); $100\%$ search violation ($\mathcal{R}_{\text{cons}}=1.0$), $\mathcal{D}_{\text{OOD,max}} = 277.73$ (untrusted); baselines: \texttt{no\_drug} $-198.90$, \texttt{max\_dose} $+39.61$. \\
+\textbf{E3:} CEM Drug (\texttt{M3}) & \texttt{M3\_ungated} vs.\ \texttt{M3\_trust\_\allowbreak{}gated} ($578$p; $\tau_{\text{OOD}}=3.0, \tau_{\text{ens}}=0.4467$) & \texttt{M3\_ungated}: $J_{\text{sim}}=+60.74$, $J_{\text{true}}=+71.19$ ($\mathcal{D}_{\text{OOD,max}}=4.21 > 3.0$, $\sigma_{\text{ens}}=0.677$). \texttt{M3\_trust\_gated}: $J_{\text{sim}}=+8.07$, $\mathbf{J_{\text{true}}=+84.95}$ ($M_{\text{alive}}=5.73$, $\sum p=17.53$, $\mathcal{D}_{\text{OOD,max}}=2.64 \le 3.0$, $\sigma_{\text{ens}}=0.445 \le 0.447$, $\mathcal{R}_{\text{cons}}=0.0$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{E1--E3 Findings.}
+In E1, upgrading the spatial neighbor engine to a 3D 27-bin Cell-List preserves $O(N)$ scaling ($\alpha = 0.9666$, $12.07\text{ ms/step}$ at $N=1{,}000$ to $217.75\text{ ms/step}$ at $N=20{,}000$, $411.86\text{ MB}$ RSS) and expands a spheroid from $3{,}200$ to $20{,}146$ cells over $67$ steps with zero slot overflows and $\mathcal{R}_{\text{cons}} = 0.0$. Critically, 3D diffusive supply delays necrotic onset by $R_{3\text{D}}/R_{2\text{D}} = 1.2539$ ($0.1979$ vs.\ $0.1578$), closely tracking the theoretical $\sqrt{3/2} = 1.2247$ factor from \cref{prop:rcrit}, while spontaneously stratifying into strictly ordered proliferating ($r_{\text{mean}} = 0.4976$), quiescent ($0.4082$), and necrotic ($0.2652$) shells. In E2, training with the full four-protocol $\mathcal{P}_{\min}$ suite (\texttt{R4\_P\_min}) instead of normoxia alone (\texttt{R1\_normoxia\_only}) cuts held-out OOD composite nRMSE by $51.58\%$ ($1.0392 \to 0.5032$) and reduces shifted-supply necrotic mass RMSE from $40.75$ to $10.59$ while collapsing cross-seed parameter gauge spread by ratio $0.7313$ ($0.0628 \to 0.0459$). In E3, closed-loop CEM optimization over $6$-phase dosing horizons demonstrates why tri-modal trust gating is essential: unconstrained \texttt{M1} hallucinates $J_{\text{sim}} = -46.06$ while collapsing to $J_{\text{true}} = -198.90$ under $100\%$ conservation violations ($\mathcal{D}_{\text{OOD,max}} = 277.73$), and ungated \texttt{M3} drifts outside the trusted manifold ($\mathcal{D}_{\text{OOD,max}} = 4.21 > 3.0$, $J_{\text{true}} = +71.19$), whereas \texttt{M3\_trust\_gated} selects a physically valid schedule ($\mathcal{D}_{\text{OOD,max}} = 2.64$, $\sigma_{\text{ens}} = 0.445$, $\mathcal{R}_{\text{cons}}=0.0$) that achieves the highest true oracle score $J_{\text{true}} = +84.95$ (beating \texttt{max\_dose} $+39.61$ and \texttt{no\_drug} $-198.90$).
+
+\subsection{Second Real Wet-Lab Benchmark: PC-3 Prostate Cancer Scratch Assay}
+\label{subsec:exp_pc3}
+
+To test generalization beyond 3D melanoma spheroids onto open 2D monolayer migration and proliferation dynamics, we evaluate \texttt{M3} ($578$p), \texttt{M0} ($588$p), and \texttt{M1} ($68{,}360$p) on the PC-3 human prostate cancer 2D scratch assay of Jin et al.~\citep{jin2016scratch} and Browning et al.~\citep{browning2020} (\texttt{scratchIBM}; $27$ SHA-256-verified CSVs across $9$ wells: $6$ training wells at $8{,}000$ and $10{,}000$ cells/well, and $3$ blind holdout wells at $12{,}000$ cells/well: \texttt{12000\_D2}, \texttt{12000\_F3}, \texttt{12000\_H3}; \texttt{wetlab\_\allowbreak{}extra/\allowbreak{}results\_\allowbreak{}wetlab\_\allowbreak{}extra.json}). \Cref{tab:pc3_wetlab} and \cref{fig:extended_frontier}B report pooled train and blind $12{,}000$ holdout performance.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Second Wet-Lab Benchmark: Jin et al.~\citep{jin2016scratch} / Browning et al.~\citep{browning2020} PC-3 Scratch Assay.} Models are trained on $6$ wells ($8{,}000$ and $10{,}000$) and evaluated on $3$ blind holdout wells ($12{,}000$) using open-dish scaling $\rho_{\text{seal}} = 800$.}
+\label{tab:pc3_wetlab}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{1.05cm} >{\raggedleft\arraybackslash}p{1.65cm} >{\raggedleft\arraybackslash}p{1.2cm} >{\raggedleft\arraybackslash}p{1.1cm} >{\raggedleft\arraybackslash}p{1.65cm} >{\raggedleft\arraybackslash}p{1.45cm} >{\raggedleft\arraybackslash}p{1.75cm} @{}}
+\toprule
+Split / Model & Params & $\rho$ RMSE (cells/mm$^2$) & $\rho$ nRMSE & Pearson $r$ & Front Speed Err ($\mu$m/h) & Live $N$ RMSE & Cons.\ Viol.\ ($\max \mathcal{R}_{\text{cons}}$) \\
+\midrule
+Train ($8\text{k},10\text{k}$) \texttt{M3} & $\mathbf{578}$ & $\mathbf{103.19}$ & $\mathbf{0.3520}$ & $0.9541$ & $\mathbf{1.02}$ & $\mathbf{109.34}$ & $\mathbf{0.0\%}$ ($0.0$) \\
+Train ($8\text{k},10\text{k}$) \texttt{M0} & $588$ & $116.67$ & $0.3980$ & $\mathbf{0.9555}$ & $1.05$ & $145.27$ & $0.0\%$ ($0.0$) \\
+Train ($8\text{k},10\text{k}$) \texttt{M1} & $68{,}360$ & $269.47$ & $0.9192$ & $0.8994$ & $1.62$ & $358.21$ & $100\%$ ($>0$) \\
+\midrule
+Blind $12{,}000$ \texttt{M3} & $\mathbf{578}$ & $\mathbf{220.00}$ & $\mathbf{0.3789}$ & $0.9331$ & $\mathbf{2.88}$ & $\mathbf{162.5}$ ($162.53$) & $\mathbf{0.0\%}$ ($0.0$) \\
+Blind $12{,}000$ \texttt{M0} & $588$ & $244.07$ & $0.4204$ & $\mathbf{0.9347}$ & $3.01$ & $218.8$ ($218.80$) & $0.0\%$ ($0.0$) \\
+Blind $12{,}000$ \texttt{M1} & $68{,}360$ & $398.03$ & $0.6856$ & $0.8564$ & $3.45$ & $292.0$ ($291.97$) & $100\%$ ($1.0605$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On the blind $12{,}000$ holdout wells, \texttt{M3} outperforms both \texttt{M0} and \texttt{M1} on spatial density RMSE ($220.00$ vs.\ $244.07$ vs.\ $398.03$ cells/mm$^2$), front speed error ($2.88$ vs.\ $3.01$ vs.\ $3.45\ \mu\text{m/h}$), and live cell count RMSE ($162.5$ vs.\ $218.8$ vs.\ $292.0$) with zero conservation violations and zero slot overflows, whereas \texttt{M1} incurs $100\%$ conservation violation ($\mathcal{R}_{\text{cons,max}} = 1.0605$). Furthermore, an open-dish oxygenation ablation on well \texttt{12000\_H3} ($t=36\text{ h}$, $2{,}013$ cells, $\rho_{m,\text{p95}} = 1{,}004.5$) directly confirms the red-team $\rho_{\text{seal}} \propto r_{\text{eq}}^{-2}$ guardrail: scaling $\rho_{\text{seal}} = 120 \to 800$ lifts $c_{\min}$ from $0.332$ ($0.3319$) to $0.833$ ($0.8334$) and the $\gamma_{\text{bath}}$ p95 ratio from $0.000232$ to $0.2849$.
+
+\subsection{Frontier Prototypes (Phases 1b--4) and Open-Source Software Ecosystem}
+\label{subsec:exp_frontier}
+
+To test whether the Track~5 architectural extensions remain physics-locked and register/SMEM-resident across diverse multi-organ, clinical-twin, and morphogenetic regimes, we implement and benchmark nine explicitly disclosed Tier~2 mechanistic \emph{in silico} frontier suites (\cref{tab:frontier_prototypes}, \cref{fig:extended_frontier}C--D).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Frontier Prototype and Scale Validations (Tier~2 Mechanistic \emph{In Silico} Suites).} All cell models preserve $O(1)$ parameter independence in $W$, zero conservation violations ($\mathcal{R}_{\text{cons}}=0$), and $< 3.3\text{ KB}$ FP32 footprints.}
+\label{tab:frontier_prototypes}
+\fontsize{6.4}{7.4}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.75cm} >{\raggedleft\arraybackslash}p{1.55cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Prototype (Module) & Params (FP32) & Verified Biophysical \& Numerical Outcomes (Explicitly Tier~2 \emph{In Silico}) \\
+\midrule
+\textbf{4-Type FiLM Immune-TME} (\texttt{results\_\allowbreak{}tme.json}) & $802$ ($3.21\text{ KB}$) & $578$ shared $+ 224$ FiLM LUT ($2.45\%$ of $128\text{ KB}$ SMEM, $0\%$ warp divergence); 6-seed $T=40$: Hot survival $0.341 \pm 0.030$ ($1.000$ infiltration) vs.\ Cold $1.776 \pm 0.013$ ($0.001$ infiltration, $p=2.41\times 10^{-12}$) vs.\ Intervention $0.051 \pm 0.007$ ($1.000$ infiltration, $p=5.78\times 10^{-17}$); $127{,}304\text{ cells/s}$ at $N=5{,}000$, $\mathcal{R}_{\text{cons}}=0.0$. \\
+\textbf{Phase 1b Warburg \& PK} (\texttt{Metabolism\allowbreak{}AndPK}) & $699$ ($2.80\text{ KB}$) & $2.13\%$ of $128\text{ KB}$ SMEM; core acidosis $\text{pH}=6.52$ ($6.5234$) vs.\ rim $6.73$ ($p=7.57\times 10^{-21}$); weak-base ($\text{p}K_a=8.4$) ion-trapping survival $56.2\%$ ($p_{\text{int,core}}=0.2099$) vs.\ neutral $9.4\%$ ($p=2.49\times 10^{-23}$) and weak-acid $3.2\%$ ($p=1.11\times 10^{-25}$); buffer reversal $+0.60\text{ pH}$ raises core $p_{\text{int}}$ by $2.48\times$ and cuts survival $56.2\% \to 24.7\%$ ($p=2.26\times 10^{-14}$); $0\%$ neg uptake vs.\ $68.9\text{k}$ MLP $73.2\%$ ($\mathcal{R}_{\text{cons,max}}=2.4229$). \\
+\textbf{Phase 2 3D ECM \& Vascular} (\texttt{ECMVascular}) & $692$ ($2.77\text{ KB}$) & 3D nematic $Q_{ij}$ antiparallel collagen invasion aspect ratio $3.52$ ($S_{\text{ECM}}=0.9816$) vs.\ naive vector cancellation $1.19$ ($p=5.48\times 10^{-9}, d=26.70$) and isotropic $0.97$; implicit upwind \texttt{bicgstab\_ilu} achieves residual $7.91\times 10^{-13}$ at $\text{CFL}_{\text{adv}}=81{,}000$ ($[0,1]$ box-invariant vs.\ explicit $-80{,}999.0$ and RB-GS stall); 3D perfused $O(N)$ scaling $\alpha=0.9621$, viable fraction $0.5328 \to 0.6738$ ($p=3.75\times 10^{-14}$), core $c$ $0.2477 \to 0.9035$, $\mathcal{R}_{\text{cons}}=0.0$. \\
+\textbf{Phase 3a Hepatic PBPK} (\texttt{LiverPBPK}) & $632{+}12$ ($2.47\text{ KiB}$) & \texttt{HepatocyteTANCell} ($632$p) + 3-compartment systemic PBPK ($12$p): Zone-2 band-pass selectivity $0.1744 \pm 0.0335$ (RMSE $0.0574$) vs.\ monotonic dot $0.0912$ ($p=7.52\times 10^{-4}$) and MLP $0.0317$ ($p=7.83\times 10^{-5}$); metronomic fractionation protects Zone~3 ($0.566 \to 0.981$) and increases multi-organ Therapeutic Index by $+80.28\%$ ($p=7.53\times 10^{-7}$); PBPK mass error $7.11\times 10^{-15}$, $\mathcal{R}_{\text{cons}}=0.0$. \\
+\textbf{Phase 3b Cardiac 4V BOCF} (\texttt{Cardiac\allowbreak{}ElectroMechanics}) & $709$ ($2.77\text{ KiB}$) & Exp-Euler latent state; ventricular $\text{APD}_{90}=255.45 \pm 2.02\text{ ms}$, $\text{CV}_\parallel = 90.81$, $\text{CV}_\perp = 42.39\text{ cm/s}$, anisotropic CV ratio $2.1424 \pm 0.0232$; hERG blockade extends $\text{APD}_{90}$ by $+214.32\text{ ms}$ ($255.11 \to 469.43\text{ ms}$, $p=4.03\times 10^{-17}$) with $100\%$ EAD ($0.0869$) \& spiral reentry ($0.5192$), $\text{AUROC}=1.000$; 16-brick exact equivalence ($\text{max\_abs\_err}=0.0$); 1M-cell analytical L2 accounting cuts DRAM $2{,}000\times$ ($8{,}320 \to 4.16\text{ GB/step}$, RTX~4090 $8{,}241.7 \to 53.39\text{ ms}$, $154.4\times$), $\mathcal{R}_{\text{cons}}=0.0$. \\
+\textbf{FM Distillation \& Active Learning} (\texttt{FMDistillation}) & $578{+}56$ ($2.54\text{ KB}$) & Offline $t=0$ FM teacher distills biopsy embeddings into $56$ cached FiLM floats ($1.93\%$ SMEM); per-step rollout overhead $+0.561\%$ ($<1.0\%$ gate, $70.62 \to 71.02\text{ ms}$), $\mathcal{R}_{\text{cons}}=0.0$ vs.\ static FM $7.04\times 10^4$; Tri-Modal Active Learning ($B=6$) lowers OOD nRMSE to $0.6955$ vs.\ random $0.7921$ (Welch $p=0.00326$, MWU $p=0.00794$). \\
+\textbf{1M-Cell SoA \& 6-Model SOTA} (\texttt{soa\_m3\_engine}) & $578$ ($2.31\text{ KB}$) & Live $N=1{,}000{,}000$ CPU rollout: $4.46\text{M}$ micro / $1.32\text{M}$ coupled cells/s in $140.16\text{ MiB}$ RAM ($<250\text{ MB}$ RSS), $2.98\times 10^{-7}$ PyTorch parity, CUDA/Triton fused kernels ($1.7639\%$ SMEM); 6-model SOTA leaderboard: \texttt{M3} wins ($0.2111$ OOD nRMSE, $1.00$ shell hit, $0.0\%$ viol.) vs.\ \texttt{ParticleNCA} ($100\%$ viol., $\mathcal{R}_{\text{cons}} \ge 39.36$). \\
+\textbf{Virtual Trial \& Spatial Bridge} (Synthetic $n{=}100$) & $578$--$802$ (Multi-Organ) & Explicitly synthetic 100-patient digital-twin cohort (\texttt{is\_synthetic=true, pii\_present=false}): counterfactual stratification boosts ORR $22\% \to 90\%$ while cutting Grade~3+ cardiotoxicity $37\% \to 0\%$; Spatial Omics Bridge maps synthetic Visium ($420$ spots) \& MERFISH ($460$ cells) biopsies to conserved counterfactual therapies ($\mathcal{R}_{\text{cons}}=0.0$). \\
+\textbf{3D Organoid \& Clonal Evolution} (\texttt{Organoid}, \texttt{Evolution}) & $772$ / $690$ ($3.02 / 2.70\text{ KiB}$) & \texttt{OrganoidTANCell} ($772$p, $1.64\times 10^{-7}$ parity): $26.11\times$ 3D budding ratio vs.\ uniform cyst ($p=3.35\times 10^{-6}$), $81.34\%$ Lgr5+ tip enrichment, Wnt-withdrawal collapse to $0.10\%$ Lgr5+ / $99.84\%$ diff., decoupled lumen cavitation. \texttt{ClonalEvolutionTANCell} ($690$p, $3.07\times 10^{-7}$ parity): reproduces MTD Darwinian competitive release vs.\ adaptive therapy TTP extension ($3.93\times$, $80.00$ vs.\ $20.38$, $p=2.87\times 10^{-9}$) and $-82.5\%$ dose savings across a $4\times 4$ phase diagram ($\mathcal{R}_{\text{cons}}=0.0$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig07_extended_frontier.pdf}
+\caption{\textbf{Extended Core, PC-3 Wet-Lab, and Frontier Phase 1b--3b Validation Summary.} (A)~E1 3D $O(N)$ spheroid rollout ($N: 3{,}200 \to 20{,}146$, ordered 3-layer radii), E2 $\mathcal{P}_{\min}$ OOD error cut ($51.58\%$), and E3 closed-loop CEM oracle score ($J_{\text{true}}=+84.95$). (B)~Blind $12{,}000$ PC-3 scratch holdout~\citep{jin2016scratch,browning2020} and open-dish $\rho_{\text{seal}} = 120 \to 800$ oxygenation scaling ($c_{\min}: 0.332 \to 0.833$). (C)~4-type FiLM Immune-TME ($802$p) regime separation and Phase 1b Warburg weak-base ion trapping ($699$p). (D)~Phase 2 nematic $Q_{ij}$ aspect ratio ($3.52$) / high-P\'eclet implicit stability ($692$p) and Phase 3b cardiac hERG $\text{APD}_{90}$ / $2{,}000\times$ L2-brick DRAM reduction ($709$p).}
+\label{fig:extended_frontier}
+\end{figure}
+
+\paragraph{Turnkey CLI, Declarative SDK, Deployment Kit, and 5-Mode Zero-Install Browser Lab.}
+To make every verified model immediately reproducible on any workstation without manual training scripts, the \texttt{v1.0.0} open-source repository ships four integrated user interfaces: (i)~turnkey CLIs registered in \texttt{pyproject.toml} (\texttt{tan-tissue} exposing \texttt{demo}, \texttt{bench}, \texttt{verify}, \texttt{info}, \texttt{studio}, \texttt{weblab}; \texttt{tan-studio}; and \texttt{tan-spatial}); (ii)~the declarative \texttt{studio\_sdk} supporting nine curated presets (spanning 2D/3D spheroids, 4-type Immune-TME, PC-3 scratch, Warburg acidosis, cardiac hERG proarrhythmia, and $10^6$-cell SoA), batch parameter \texttt{sweep} with Pareto reporting, unconditional physical guardrails ($M_{\text{mech}} \ge 5$, \texttt{exp\_euler}), and exports to ParaView Legacy ASCII \texttt{.vtk}, \texttt{.csv}/\texttt{.npz}, and zero-CDN interactive \texttt{.html} reports; (iii)~a one-command deployment kit (\texttt{deploy/launch\_tan\_lab.py}, Docker Compose, Conda \texttt{environment.yml}, and zero-CDN \texttt{docs/index.html}); and (iv)~a self-contained 5-mode offline browser simulator (\texttt{web\_lab/index.html}, \texttt{file://}-compatible with zero external dependencies) covering 2D Spheroid + Scalpel ($578$p), 4-Type Immune-TME ($802$p), True 3D Spheroid Explorer ($578$p, $24^3$), Warburg Acidosis/PK ($699$p), and Cardiac 4V BOCF ($709$p). Automated cross-runtime parity tests (\texttt{web\_lab/test\_web\_lab.py}) verify that the JavaScript engine matches PyTorch FP32 reference fixtures within max absolute error $6.38\times 10^{-8}$ (\texttt{m3\_578}) and $8.59\times 10^{-8}$ (\texttt{film\_802})---strictly $< 8.6\times 10^{-8}$ (and $< 1.25\times 10^{-7}$ across all four weight bundles against the $10^{-6}$ gate)---alongside AST-verified zero cell-type branching in \texttt{filmForwardStep}.

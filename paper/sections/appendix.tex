@@ -1,0 +1,263 @@
+\appendix
+
+\section{Complete Step-by-Step Mathematical Proofs}
+\label{app:proofs}
+
+This appendix provides complete, self-contained proofs for all theorems, propositions, and lemmas stated in \cref{sec:theory}, referencing their canonical labels via \texttt{\textbackslash cref\{\}}.
+
+\subsection{Proof of \cref{thm:mz_floor} (Mori--Zwanzig Floor and $O(1)$-in-$W$ Quadrature)}
+\label{app:proof_mz}
+
+\begin{proof}[Proof of \cref{thm:mz_floor}]
+\textbf{Part~(a): Exact Generalized Langevin / Mori--Zwanzig Identity and LTI Covariance Floor.}
+Consider the microscopic biochemical SDE $\mathrm{d}\mathbf{x}(t) = \mathbf{F}(\mathbf{x}(t),\mathbf{u}(t))\,\mathrm{d}t + \boldsymbol{\Sigma}(\mathbf{x}(t))\,\mathrm{d}\mathbf{W}_t$ on $\Omega \subset \R^N$ ($N \sim 10^4$--$10^9$) forced by microenvironmental cues $\mathbf{u}(t) \in \R^{M_{\text{in}}}$. Promoting time to an auxiliary coordinate $\tau$ ($\dot{\tau}=1$, $\tau(0)=0$) yields the autonomous extended Backward Kolmogorov / Koopman generator $\tilde{\mathcal{L}} = \mathcal{L}_{\mathbf{u}(\tau)} + \partial_\tau$, where $\mathcal{L}_{\mathbf{u}} g = \mathbf{F}(\mathbf{x},\mathbf{u})\cdot \nabla_{\mathbf{x}} g + \frac{1}{2}\operatorname{Tr}(\boldsymbol{\Sigma}\boldsymbol{\Sigma}^\top \nabla_{\mathbf{x}}^2 g)$. Let $\mathbf{z} = \Pi(\mathbf{x}) \in \R^{d_{\text{eff}}}$ denote the resolved mesoscopic observables, $\mathcal{P}$ the idempotent conditional-expectation projection $(\mathcal{P} g)(\mathbf{z},\mathbf{y},\tau) = \E_\rho[g(\mathbf{z},\mathbf{y}',\tau)\mid \mathbf{z}, \mathbf{u}(\tau)]$ (or orthogonal Mori projection onto $\operatorname{span}\{1,\mathbf{z},\mathbf{u}(\tau)\}$), and $\mathcal{Q} = \mathcal{I} - \mathcal{P}$.
+
+For closed linear operators $\mathcal{A} = \tilde{\mathcal{L}}$ and $\mathcal{B} = \mathcal{Q}\tilde{\mathcal{L}}$ ($\mathcal{A}-\mathcal{B}=\mathcal{P}\tilde{\mathcal{L}}$), define $G(s) = e^{s\tilde{\mathcal{L}}} e^{(t-s)\mathcal{Q}\tilde{\mathcal{L}}}$. Differentiating with respect to $s$ gives $\frac{\mathrm{d}}{\mathrm{d}s}G(s) = e^{s\tilde{\mathcal{L}}}(\tilde{\mathcal{L}} - \mathcal{Q}\tilde{\mathcal{L}})e^{(t-s)\mathcal{Q}\tilde{\mathcal{L}}} = e^{s\tilde{\mathcal{L}}}\mathcal{P}\tilde{\mathcal{L}} e^{(t-s)\mathcal{Q}\tilde{\mathcal{L}}}$. Integrating from $s=0$ to $s=t$ produces the left-propagating Dyson operator identity:
+\begin{equation*}
+e^{t\tilde{\mathcal{L}}} = e^{t\mathcal{Q}\tilde{\mathcal{L}}} + \int_0^t e^{s\tilde{\mathcal{L}}}\mathcal{P}\tilde{\mathcal{L}} e^{(t-s)\mathcal{Q}\tilde{\mathcal{L}}}\,\mathrm{d}s.
+\end{equation*}
+Applying $\frac{\mathrm{d}\mathbf{z}(t)}{\mathrm{d}t} = e^{t\tilde{\mathcal{L}}}\mathcal{P}\tilde{\mathcal{L}}\mathbf{z} + e^{t\tilde{\mathcal{L}}}\mathcal{Q}\tilde{\mathcal{L}}\mathbf{z}$ and substituting the Dyson identity into the second term yields:
+\begin{equation*}
+\frac{\mathrm{d}\mathbf{z}(t)}{\mathrm{d}t} = \mathbf{R}\big(\mathbf{z}(t),\mathbf{u}(t)\big) + \int_0^t \mathbf{K}\big(t-s; \mathbf{z}(s),\mathbf{u}(s)\big)\,\mathrm{d}s + \boldsymbol{\eta}(t),
+\end{equation*}
+with $\mathbf{R} = e^{t\tilde{\mathcal{L}}}\mathcal{P}\tilde{\mathcal{L}}\mathbf{z}$, $\mathbf{M}_t = \int_0^t e^{s\tilde{\mathcal{L}}}\mathcal{P}\tilde{\mathcal{L}} e^{(t-s)\mathcal{Q}\tilde{\mathcal{L}}}\mathcal{Q}\tilde{\mathcal{L}}\mathbf{z}\,\mathrm{d}s$, and $\boldsymbol{\eta}(t) = e^{t\mathcal{Q}\tilde{\mathcal{L}}}\mathcal{Q}\tilde{\mathcal{L}}\mathbf{z}$.
+
+For a locally linearizable fast--slow subsystem $\dot{\mathbf{z}} = A_{zz}\mathbf{z} + A_{zy}\mathbf{y} + B_z\mathbf{u}$, $\dot{\mathbf{y}} = A_{yz}\mathbf{z} + A_{yy}\mathbf{y} + B_y\mathbf{u}$ with $\operatorname{Re}\sigma(A_{yy}) < 0$, variation of constants gives $\mathbf{y}(t) = e^{A_{yy}t}\mathbf{y}(0) + \int_0^t e^{A_{yy}(t-s)}(A_{yz}\mathbf{z}(s) + B_y\mathbf{u}(s))\,\mathrm{d}s$, whence $\mathbf{M}_t = \int_0^t A_{zy} e^{A_{yy}(t-s)}(A_{yz}\mathbf{z}(s) + B_y\mathbf{u}(s))\,\mathrm{d}s$ and $\boldsymbol{\eta}(t) = A_{zy} e^{A_{yy}t}\mathbf{y}(0)$. In the Laplace domain, $(sI - A_{yy})Y(s) = \mathbf{y}(0) + A_{yz}Z(s) + B_y U(s)$, yielding exact block-resolvent transfer kernels $\widehat{\mathbf{K}}_z(s) = A_{zy}(sI-A_{yy})^{-1}A_{yz}$ and $\widehat{\mathbf{K}}_u(s) = A_{zy}(sI-A_{yy})^{-1}B_y$. Across all measurable memoryless predictors $\Phi_{\text{Markov}}(\mathbf{z}_t, \mathbf{u}_t)$, the unique $L^2$-optimal predictor is $\Phi^*_{\text{Markov}}(\mathbf{z}_t,\mathbf{u}_t) = \E[\dot{\mathbf{z}}_t \mid \mathbf{z}_t, \mathbf{u}_t] = A_{zz}\mathbf{z}_t + B_z\mathbf{u}_t + \E[\mathbf{M}_t + \boldsymbol{\eta}(t)\mid \mathbf{z}_t, \mathbf{u}_t]$. Subtracting $\Phi^*_{\text{Markov}}$ cancels the Markovian drift identically, leaving the irreducible variance floor:
+\begin{equation*}
+\inf_{\Phi_{\text{Markov}}} \E\norm{\dot{\mathbf{z}}_t - \Phi_{\text{Markov}}(\mathbf{z}_t, \mathbf{u}_t)}_2^2 = \E\big[\operatorname{Tr}\operatorname{Cov}(\mathbf{M}_t + \boldsymbol{\eta}(t) \mid \mathbf{z}_t, \mathbf{u}_t)\big] > 0,
+\end{equation*}
+strictly positive whenever $A_{zy}A_{yz}\neq 0$ or $A_{zy}B_y\neq 0$ under non-adiabatic forcing or random $\mathbf{y}(0)$, independent of the parameter budget $P$ of $\Phi_{\text{Markov}}$.
+
+\textbf{Part~(b): Dual Prony Horizon, Joint Tail--Quadrature Error, and $O(1)$-in-$W$ Budget.}
+Decompose $\mathbf{K}(\tau) = \mathbf{K}_{\text{fast}}(\tau) + \mathbf{K}_{\text{slow}}(\tau)$, where $\|e^{\tau\mathcal{Q}\tilde{\mathcal{L}}}\|_{\mathcal{Q}} \le C_{\mathcal{Q}}e^{-\gamma_{\text{fast}}\tau}$ and $\mathbf{K}_{\text{slow}}$ is spanned to tolerance $\epsilon_{\text{Prony}}$ by $d_h$ decaying modes $\sum_{c=1}^{d_h}\mathbf{w}_c e^{-\gamma_{\text{slow},c}\tau}$. Discretizing with leaky factor $\lambda_c = e^{-\gamma_{\text{slow},c}\Delta t}\in(0,1)$ and $W$-slot window $H_t$ gives total impulse mass $W_{\text{eff}} = \sum_{\tau=0}^{W-1}1 + \sum_{k=1}^\infty \lambda_{\max}^k = W + \frac{\lambda_{\max}}{1-\lambda_{\max}}$. Splitting $\mathbf{M}_t = \int_0^{t-T_W} + \int_{t-T_W}^t$ ($T_W = W\Delta t$), the tail integral satisfies $\|\mathbf{E}_{\text{tail}}\| \le \int_{T_W}^\infty C_{\mathcal{Q}} e^{-\gamma_{\text{fast}}\tau}\|\mathbf{g}\|_\infty\,\mathrm{d}\tau = \frac{C_{\mathcal{Q}}\|\mathbf{g}\|_\infty}{\gamma_{\text{fast}}}e^{-\gamma_{\text{fast}} W \Delta t}$, while on $W$ uniform subintervals of width $\Delta t$ the left-Riemann (resp.\ trapezoidal) quadrature error is $O(W\Delta t^2) = O(\Delta t)$ (resp.\ $O(W\Delta t^3) = O(\Delta t^2)$). Because the pointwise projections $(q_{\text{proj}}, k_{\text{proj}}, v_{\text{proj}})$ and scalar metric width $\gamma_m$ in \eqref{eq:tan_attn} act identically across every slot $\tau \in \{0,\dots,W-1\}$, the parameter count of \texttt{M3TANCell} is $P = 4 + 50 + 16 + 348 + 160 = 578$ (matching \cref{tab:params_m3}) with $\partial P / \partial W = 0$.
+\end{proof}
+
+\subsection{Proof of \cref{thm:bandpass_barrier} (Monotonic Scalar Barrier and 1D Metric Band-Pass)}
+\label{app:proof_bandpass}
+
+\begin{proof}[Proof of \cref{thm:bandpass_barrier}]
+\textbf{Part~(A): Separable Scalar and Single-Unit Affine Barriers.}
+Let $k_{(1)} < \dots < k_{(N)}$ ($N \ge 3$) satisfy $\min_{i\neq j}|k_i - k_j| \ge \delta > 0$. For any separable scalar kernel $E_i(c) = \alpha(c) k_i$: (i)~if $\alpha(c) > 0$, $x \mapsto \alpha(c) x$ is strictly increasing so $\arg\max_i E_i(c) = \{(N)\}$; (ii)~if $\alpha(c) < 0$, it is strictly decreasing so $\arg\max_i E_i(c) = \{(1)\}$; (iii)~if $\alpha(c) = 0$, all logits vanish creating an $N$-way tie. In \texttt{M2NoMetricTAN} with affine keys $k_{i,m,\tau} = w_k c_\tau + b_k$, logits factor as $E_{i,m,\tau} = (\gamma_m w_k q_{i,m}) c_\tau + \gamma_m b_k q_{i,m}$. Because $\gamma_m b_k q_{i,m}$ is constant across $\tau$, softmax invariance yields an attention distribution driven purely by $\alpha(q_{i,m}) c_\tau$; hence no intermediate key $k_{(m)}$ ($1 < m < N$) can ever be selected as unique maximizer ($0.0\%$ hit rate). Similarly, for any single monotone unit $r(c) = \sigma(w c + b)$ and triple $c_a < c_* < c_b$, affinity of $wc+b$ and monotonicity of $\sigma$ give $r(c_*) \le \max\{r(c_a), r(c_b)\}$, making $r$ quasiconvex (and quasiconcave) and ruling out any strict interior maximum on $(c_{\text{necr}}, c_{\text{quiesc}})$.
+
+\textbf{Part~(B): 1D Metric Compatibility and Soft-Softmax Leakage Bound.}
+With $E_i(q) = -\gamma(q - k_i)^2$ ($\gamma > 0$) and jittered query $|q - k_t| < \delta/2$, every $i \neq t$ satisfies $|q - k_i| \ge |k_t - k_i| - |q - k_t| > \delta - \delta/2 = \delta/2 > |q - k_t|$, whence $E_t(q) > E_i(q)$ strictly and $\hat{w}(q) = t$ ($100.0\%$ accuracy). At exact query $q = k_t$, $E_t(k_t) = 0$ and $E_i(k_t) \le -\gamma\delta^2$ for all $i \neq t$. Let $M_{\text{val}} := \max_{i\neq t}|v_i - v_t|$ and $s := \sum_{i\neq t} e^{-\gamma(k_t-k_i)^2} \le (N-1)e^{-\gamma\delta^2}$. Since $\sum_{i=1}^N \alpha_i = 1$ and $s \mapsto \frac{s}{1+s}$ is strictly increasing on $[0,\infty)$,
+\begin{equation*}
+\abs{\hat{v}_{\text{soft}}(k_t) - v_t} = \abs{\sum_{i\neq t} \alpha_i(v_i - v_t)} \le M_{\text{val}} \sum_{i\neq t} \alpha_i = M_{\text{val}} \frac{s}{1 + s} \le M_{\text{val}} \frac{(N-1)e^{-\gamma\delta^2}}{1 + (N-1)e^{-\gamma\delta^2}}.
+\end{equation*}
+\end{proof}
+
+\subsection{Proof of \cref{thm:collision_memory} (Collision Barrier and Conditional Markovianity)}
+\label{app:proof_collision}
+
+\begin{proof}[Proof of \cref{thm:collision_memory}]
+\textbf{Part~(A): Memoryless, 1D-LIF, and Topological Fibre Barriers.}
+1.~For memoryless $\mathbf{y}_t = G(\mathbf{u}_t)$ (\texttt{M0MarkovMLP}), $\mathbf{u}_T^A = \mathbf{u}_T^B \implies \mathbf{y}_T^A = \mathbf{y}_T^B \implies \Delta\mathbf{y}_T \equiv 0$.
+2.~For any 1D contracting map $z_{t+1} = F(z_t, \mathbf{u}_t)$ with $|\partial_z F| \le \lambda_{\text{step}} < 1$ (specifically $z_{t+1} = (1 - \Delta t\lambda)z_t + \Delta t I(\mathbf{u}_t)$), the Mean Value Theorem under identical probe $\mathbf{u}_T$ yields $|z_T^A - z_T^B| \le \lambda_{\text{step}} |z_{T-1}^A - z_{T-1}^B|$, so $K \le \lambda_{\text{step}} < 1$ identically.
+3.~Suppose a cellular response depends on $d_{\text{indep}} \ge 2$ independent history functionals $\mathbf{m}_{T-1} \in \mathcal{U} \subset \R^{d_{\text{indep}}}$ ($\operatorname{int}(\mathcal{U})\neq\emptyset$) and admits a continuous scalar encoding $E: \mathcal{U} \to \R^1$. If $E$ were injective on an open ball $B \subset \operatorname{int}(\mathcal{U})$, Brouwer's Invariance of Domain Theorem would render $E: B \to E(B)$ a homeomorphism onto an open set in $\R^1$. Deleting an interior point $\mathbf{m}_0$ leaves $B \setminus \{\mathbf{m}_0\}$ path-connected ($d_{\text{indep}} \ge 2$) while disconnecting $E(B) \setminus \{E(\mathbf{m}_0)\} \subset \R^1$, a contradiction. Thus every $z \in \operatorname{int}(E(\mathcal{U}))$ has a non-singleton fibre $F_z = E^{-1}(z)$ containing colliding pairs $\mathbf{m}^A \neq \mathbf{m}^B$ with $E(\mathbf{m}^A)=E(\mathbf{m}^B)=z$ that cannot be separated by $(z, \mathbf{u}_T)$ alone (refuting Kemeny lumpability).
+
+\textbf{Part~(B): Minimal Memory Dimension and Conditional Contraction.}
+1.~Representing $d_{\text{timescale}}$ distinct exponential modes $\sum_{j=1}^{d_{\text{timescale}}}\beta_j e^{-\lambda_j t}$ requires Hankel rank $d_{\text{timescale}}$, giving $d_z \ge d_{\text{timescale}}$ ($d_z = 4 \ge 3$ for the oracle's independent timescales), while covering pre-conditioning duration $\tau_{\text{cond}}$ requires $W \ge \lceil \tau_{\text{cond}}/\Delta t \rceil$ ($W=5$).
+2.~In the surprise-only gated channel $z_{t+1} = (1 - \Delta t\lambda)z_t + \Delta t\alpha_{\text{hyst}} \tanh(g_s S_t)\odot C_t$, predictive silence $S_T = 0$ forces $\tanh(0)=0$, recovering exact Markov contraction $K \equiv \lambda_{\text{step}} = 1 - \Delta t\lambda < 1$. When $S_T > 0$, distinct trailing windows $\bar{H}_{T-1}^A \neq \bar{H}_{T-1}^B$ induce $|C_T^A - C_T^B| = O(1)$ via \eqref{eq:tan_attn}--\eqref{eq:tan_surp_inject}, giving $K = O(1/\delta) \gg 1$. In full \texttt{M3TANCell} \eqref{eq:tan_ode}, because $\phi_e$ ends in $\tanh$ with bounded Lipschitz constant $L_{\phi,z}$ in $z$, under $S_i=0$ and matched context $C_i^A = C_i^B$,
+\begin{equation*}
+\norm{z_T^A - z_T^B}_2 \le \big(\max_k \abs{1 - \Delta t \lambda_k} + \Delta t (\max_k \alpha_{z,k}) L_{\phi,z}\big)\norm{z_{T-1}^A - z_{T-1}^B}_2,
+\end{equation*}
+which contracts strictly whenever $\max_k \abs{1 - \Delta t \lambda_k} + \Delta t (\max_k \alpha_{z,k}) L_{\phi,z} < 1$ (e.g., when $\Delta t\lambda_k \le 1$ and $(\max_k \alpha_{z,k}) L_{\phi,z} < \min_k \lambda_k$).
+\end{proof}
+
+\subsection{Proof of \cref{thm:identifiability_gauges} and \cref{prop:rcrit} (Gauge Nullspace Collapse and Critical Radius)}
+\label{app:proof_identifiability}
+
+\begin{proof}[Proof of \cref{thm:identifiability_gauges} and \cref{prop:rcrit}]
+Let
+\begin{equation*}
+\theta = (D_c, V_{\max}, K_m, r_{\text{prol}}, r_{\text{death}}, \lambda_{\text{clr}}, c_{\text{quiesc}}, c_{\text{necr}}, \chi, \alpha_{\text{hyst}}, \lambda_{\text{hyst}})^\top \in \R_{>0}^{11}
+\end{equation*}
+and define the normalized log-elasticity Jacobian $J_{\log}(\theta) = \partial \mathcal{F}_{\mathcal{P}}(\theta) / \partial \log\theta$.
+
+\textbf{Step 1 ($R_1 = \{\text{P1\_normoxia}\}$):} In quasi-steady normoxia ($\sigma_{\text{dyn}}=0, c_{\text{ext}}=1.0$), $0 = D_c\nabla^2 c - \rho_{\text{cell}} w \frac{V_{\max}c}{K_m+c}$ depends on $(D_c, V_{\max})$ strictly through $V_{\max}/D_c$, so $(D_c, V_{\max}) \mapsto (e^s D_c, e^s V_{\max})$ leaves $c(r)$ invariant and $v_{\mathcal{G}_1} = \frac{1}{\sqrt{2}}(\mathbf{e}_{D_c} + \mathbf{e}_{V_{\max}}) \in \ker(J_{R1})$. Since $c_{\min} = 0.7143 > c_{\text{necr}} + \Delta_{\text{cut}} = 0.63$, the $C^2$ necrotic cutoff $g_{\text{necr}} \equiv 0$ and debris $d \equiv 0$, placing $\mathbf{e}_{c_{\text{necr}}}, \mathbf{e}_{\lambda_{\text{clr}}} \in \ker(J_{R1})$. Radial $O(2)$ symmetry makes internal radial chemotactic drift absorbed by incompressible pressure ($\mathbf{e}_\chi \in \ker(J_{R1})$), and constant environment ensures $S_t \equiv 0 \implies \mathbf{e}_{\alpha_{\text{hyst}}}, \mathbf{e}_{\lambda_{\text{hyst}}} \in \ker(J_{R1})$. Thus $\operatorname{nullity}(J_{R1}) \ge 6$ ($\operatorname{rank}(J_{R1}) \le 5$).
+
+\textbf{Step 2 ($R_2 = \{\text{P1}, \text{P2\_hypoxia}\}$):} Adding quasi-steady hypoxia ($c_{\text{ext}}^{(2)} = 0.45$, $c_{\min}=0.0686 < c_{\text{necr}}=0.28$) activates $g_{\text{necr}} > 0$ ($d_{\max}=0.5881$), probes two distinct saturation regimes of $c/(K_m+c)$ to separate $K_m$ from $V_{\max}/D_c$, and supplies distinct $(w, d, \dot{R}/R)$ ratios across normoxia and hypoxia to separate $(r_{\text{prol}}, r_{\text{death}}, \lambda_{\text{clr}}, c_{\text{quiesc}}, c_{\text{necr}})$. However, both protocols remain quasi-steady, radially symmetric, and surprise-silent ($S_t \equiv 0$), preserving $\ker(J_{R2}) = \operatorname{span}\{v_{\mathcal{G}_1}, \mathbf{e}_\chi, \mathbf{e}_{\alpha_{\text{hyst}}}, \mathbf{e}_{\lambda_{\text{hyst}}}\}$ ($\operatorname{rank}=7$, $\operatorname{nullity}=4$).
+
+\textbf{Step 3 ($R_3 = \{\text{P1}, \text{P2}, \text{P3\_pulsed}\}$):} Dynamic boundary pulsing ($c_{\text{ext}}(t) \in \{1.0, 0.35\}$) activates $\partial_t c = D_c\nabla^2 c - \rho_{\text{cell}} w \frac{V_{\max} c}{K_m+c}$. Scaling $(D_c, V_{\max}) \mapsto (e^s D_c, e^s V_{\max})$ rescales $\partial_t c$ by $e^s$, breaking $\mathcal{G}_1$. Simultaneously, abrupt drops induce $\max S_t = 2.24 > 0$, exciting $h_{\text{mem}}(t)$ across shock ($t\in[6,11]$) and recovery ($t\in[12,23]$) intervals whose initial slope ($\propto \alpha_{\text{hyst}}$) and inter-pulse decay ($\propto e^{-\lambda_{\text{hyst}}\Delta t_{\text{gap}}}$) are linearly independent, collapsing $\mathcal{G}_4$. Only radial symmetry $\mathcal{G}_3$ persists: $\ker(J_{R3}) = \operatorname{span}\{\mathbf{e}_\chi\}$ ($\operatorname{rank}=10$).
+
+\textbf{Step 4 ($R_4 = \{\text{P1}, \text{P2}, \text{P3}, \text{P4\_wedge\_cut}\}$):} Excising $\theta \in [-\pi/3, +\pi/3]$ breaks $O(2)$ symmetry and introduces the angular closure equation $\dot{\phi}_{\text{gap}} = -(\chi\norm{\nabla c}_{\text{edge}} + k_{\text{prol}}r_{\text{prol}}^{\text{edge}})\phi_{\text{gap}}$. Hence $\frac{\partial \phi_{\text{gap}}(t)}{\partial \log\chi} = -\chi \phi_{\text{gap}}(t)\int_0^t \norm{\nabla c}_{\text{edge}}(\tau)\,\mathrm{d}\tau < 0$ ($t>0$), which has nonzero projection onto $\mathbf{e}_\chi \in \ker(J_{R3})$. Therefore $\operatorname{rank}(J_{R4}) = 10 + 1 = 11$ (full column rank, $\mathcal{I}_{\log, R4} \succ 0$). (In the fixed-$D_c$ $10$-parameter sub-case, $\mathcal{G}_1$ is absent and rank progresses $5 \to 7 \to 9 \to 10$.)
+
+\textbf{Proof of \cref{prop:rcrit}:} In $d\in\{2,3\}$ dimensions, the quasi-steady nutrient balance with boundary condition $c(R_{\text{train}})=c_{\text{ext}}$ reads
+\begin{equation*}
+D_c r^{-(d-1)}\partial_r(r^{d-1}\partial_r c) = \rho_{\text{cell}} V_{\max} \frac{c}{K_m + c}.
+\end{equation*}
+Approximating the sink by $V_{\max} f(c_{\text{ext}})$ ($f(c)=c/(K_m+c)$) yields $\partial_r c(r) \approx \frac{\rho_{\text{cell}} V_{\max} f(c_{\text{ext}})}{d D_c} r$ and $c(0) \approx c_{\text{ext}} - \frac{\rho_{\text{cell}} V_{\max} f(c_{\text{ext}})}{2 d D_c} R_{\text{train}}^2$. Requiring $c(0) < c_{\text{necr}}$ gives
+\begin{equation*}
+R_{\text{train}} > R_{\text{crit}}^{\text{quad}} = \sqrt{\frac{2 d D_c(c_{\text{ext}}-c_{\text{necr}})}{\rho_{\text{cell}} V_{\max} f(c_{\text{ext}})}}.
+\end{equation*}
+In the 2D linear regime $c \ll K_m$ with $\ell_c = \sqrt{D_c K_m / (\rho_{\text{cell}} V_{\max})}$, the modified Bessel BVP $\frac{1}{r}\partial_r(r\partial_r c) = c/\ell_c^2$ has exact solution $c(r) = c_{\text{ext}} I_0(r/\ell_c)/I_0(R_{\text{train}}/\ell_c)$, so $c(0) < c_{\text{necr}} \iff I_0(R_{\text{train}}/\ell_c) > c_{\text{ext}}/c_{\text{necr}}$.
+\end{proof}
+
+\subsection{Proof of \cref{thm:stability_lyapunov} (Patankar Box Invariance, Latent Lyapunov, and $Z=6$ Mechanics)}
+\label{app:proof_stability}
+
+\begin{proof}[Proof of \cref{thm:stability_lyapunov}]
+\textbf{Part~1 (Unconditional Patankar-IMEX RB-GS $[0, C^*]$ Box Invariance).}
+For interior nodes $(i,j)\in\{1,\dots,G-2\}^2$, the Stage~3 linear system \eqref{eq:patankar_pde} is $A_c \mathbf{c}_{\text{int}}^{(m+1)} = \mathbf{b}^{(m)}$ with diagonal $d_{ij} = 1 + \Delta t_{\text{sub}}(\gamma_{ij}+\kappa_{c,ij}) + 4\alpha_c$ and off-diagonal $-\alpha_c \le 0$ for 4-neighbors ($\alpha_c = D_c\Delta t_{\text{sub}}/\Delta x^2 > 0$). Under physics-locked $V_{\max,k} \ge 0$, $V_- \equiv 0 \implies s_{c,-} \equiv 0$ and $\kappa_{c,ij} \ge 0$, $\gamma_{ij} > 0$. The row dominance margin is $d_{ij} - \sum_{(i'j')\neq(ij)}|(A_c)_{(ij),(i'j')}| = 1 + \Delta t_{\text{sub}}(\gamma_{ij}+\kappa_{c,ij}) + (4-n_{\text{int}}(i,j))\alpha_c \ge 1$, so $A_c$ is a strictly diagonally dominant $M$-matrix ($A_c^{-1} > 0$). Moreover, during every single RB-GS sweep $k\in\{1,\dots,K_{\text{rb}}\}$, each red or black node updates via
+\begin{equation*}
+c_{ij}^{\text{new}} = \frac{c_{ij}^{(m)} + \Delta t_{\text{sub}}\gamma_{ij} c_{\text{ext}} + \alpha_c \sum_{\text{nbr}=1}^4 c_{\text{nbr}}^{\text{curr}}}{1 + \Delta t_{\text{sub}}(\gamma_{ij} + \kappa_{c,ij}) + 4\alpha_c}.
+\end{equation*}
+By induction from $0 \le c_{ij}^{(m)}, c_{\text{ext}}, c_{\text{nbr}}^{\text{curr}} \le C^* := c_{\max}(t_{n+1})$ and $\kappa_{c,ij} \ge 0$, the numerator is non-negative and bounded by $(1 + \Delta t_{\text{sub}}\gamma_{ij} + 4\alpha_c)C^*$, which is at most the denominator times $C^*$; hence $0 \le c_{ij}^{\text{new}} \le C^*$ at every sweep for all $\Delta t_{\text{sub}} > 0$. Drug $p$ obeys the identical argument with $\gamma_{ij} + \lambda_p > \gamma_{ij}$ and $s_{p,-}\equiv 0$. By contrast, Explicit Euler weights are non-negative iff $1 - 4\alpha_c - \Delta t_{\text{sub}}(\gamma_{ij}+\kappa_{c,ij}) \ge 0$, and negative $V_{\max}$ creates $s_{c,-} > 0$ raising $c > C^*$.
+
+\textbf{Part~2 (Latent Lyapunov Stability Regimes).}
+In \eqref{eq:tan_ode}, \texttt{state\_mlp} terminates in \texttt{Tanh}, so $|\phi_{e,j}(e_i^n)| < 1$ globally. Define $B_{z,j} = \alpha_{z,j}/\lambda_j$.
+(i)~If $0 < \Delta t\lambda_j \le 1$, writing $z_{i,j}^{n+1} = (1-\Delta t\lambda_j)z_{i,j}^n + \Delta t\lambda_j (B_{z,j}\phi_{e,j})$ gives $|z_{i,j}^{n+1}| - B_{z,j} \le (1-\Delta t\lambda_j)(|z_{i,j}^n|-B_{z,j}) \le (1-\Delta t\lambda_j)\max(|z_{i,j}^n|-B_{z,j},0)$, so $V_j(z_{i,j}^{n+1}) \le (1-\Delta t\lambda_j)V_j(z_{i,j}^n)$ and $\mathcal{B}_z = \prod_j[-B_{z,j}, B_{z,j}]$ is invariant (and preserved under mitosis cloning $z_{\text{new}}=z_{\text{parent}}$).
+(ii)~If $1 < \Delta t\lambda_j < 2$, let $\mu_j = \Delta t\lambda_j - 1 \in (0,1)$ and $R_j^{\text{infl}} = \frac{\Delta t\alpha_{z,j}}{2 - \Delta t\lambda_j} > B_{z,j}$; then $|z_{i,j}^{n+1}| - R_j^{\text{infl}} \le \mu_j|z_{i,j}^n| + \Delta t\alpha_{z,j} - R_j^{\text{infl}} = \mu_j(|z_{i,j}^n| - R_j^{\text{infl}})$.
+(iii)~If $\Delta t\lambda_j \ge 2$, $\mu_j = |1-\Delta t\lambda_j| \ge 1$ and alternating forcing $\phi_{e,j} = (-1)^{n+1}\delta$ ($\delta\in(0,1)$) produces $|z_{i,j}^{n+1}| = \mu_j|z_{i,j}^n| + \Delta t\alpha_{z,j}\delta \to \infty$ (linearly at $\Delta t\lambda_j=2$, exponentially for $>2$). Replacing explicit Euler with exact exponential Euler $z_{i,j}^{n+1} = e^{-\lambda_j\Delta t}z_{i,j}^n + \frac{1-e^{-\lambda_j\Delta t}}{\lambda_j}\alpha_{z,j}\phi_{e,j}$ restores unconditional $0 < e^{-\lambda_j\Delta t} < 1$ contraction onto $\mathcal{B}_z$ for all $\Delta t > 0, \lambda_j > 0$.
+
+\textbf{Part~3 (Bounded Force and $Z=6$ Hexagonal Mechanics Stability).}
+In \eqref{eq:mech_force}, $|f_{\text{scalar}}(r)| \le \max(k_{\text{rep}}, k_{\text{adh}}) = k_{\text{rep}} = 0.80$ for all $r > 0$, bounding single-cell velocity. For two compressed unit-mass cells ($r < r_{\text{eq}}$), equal and opposite forces give $r^{n+1} - r_{\text{eq}} = (1 - \frac{2\Delta t_{\text{mech}}\mu_{\text{mech}} k_{\text{rep}}}{r_{\text{eq}}})(r^n - r_{\text{eq}})$, yielding $\Delta t_{\text{mono,pair}} = \frac{r_{\text{eq}}}{2\mu_{\text{mech}}k_{\text{rep}}} = 0.0875$ and $\Delta t_{\text{stab,pair}} = \frac{r_{\text{eq}}}{\mu_{\text{mech}}k_{\text{rep}}} = 0.175$. On a 2D confluent triangular/hexagonal lattice ($Z=6$, bonds $\mathbf{e}_a = (\cos(a\pi/3),\sin(a\pi/3))^\top$, longitudinal spring stiffness $\kappa_{\text{sp}} = \mu_{\text{mech}} k_{\text{rep}} / r_{\text{eq}}$), the linearized dynamical matrix is $D(\mathbf{q}) = \kappa_{\text{sp}}\sum_{a=0}^5 (1-\cos(\mathbf{q}\cdot \mathbf{e}_a r_{\text{eq}}))\mathbf{e}_a\mathbf{e}_a^\top$. At the Brillouin-zone $M$-point $\mathbf{q}^* r_{\text{eq}} = (0, 2\pi/\sqrt{3})^\top$, modes $a\in\{0,3\}$ vanish while $a\in\{1,2,4,5\}$ yield $1-\cos(\pm\pi)=2$ with $e_{a,x}^2=1/4, e_{a,y}^2=3/4$, giving $D(\mathbf{q}^*) = \kappa_{\text{sp}}\operatorname{diag}(2, 6)$ and maximum eigenvalue $\lambda_{\max,\text{hex}} = 6\kappa_{\text{sp}}$. Forward Euler stability $|1 - \Delta t_{\text{mech}}\lambda_{\max,\text{hex}}| \le 1$ therefore imposes $\Delta t_{\text{stab,hex}} = \frac{2}{\lambda_{\max,\text{hex}}} = \frac{r_{\text{eq}}}{3\mu_{\text{mech}}k_{\text{rep}}} = 0.05833$, mandating $M_{\text{mech}} \ge 5$ substeps at $\Delta t = 0.25$.
+\end{proof}
+
+\subsection{Proof of \cref{lem:radial_w1}, \cref{thm:w1_anti_hacking}, and \cref{prop:breakdown}}
+\label{app:proof_w1_hacking}
+
+\begin{proof}[Proof of \cref{lem:radial_w1}, \cref{thm:w1_anti_hacking}, and \cref{prop:breakdown}]
+\textbf{Proof of \cref{lem:radial_w1}:} For common center of mass $\bar{\mathbf{x}}$, the reverse triangle inequality gives $|r(\mathbf{x}) - r(\mathbf{x}')| = |\|\mathbf{x}-\bar{\mathbf{x}}\|_2 - \|\mathbf{x}'-\bar{\mathbf{x}}\|_2| \le \|\mathbf{x}-\mathbf{x}'\|_2$, so $r(\cdot)$ is $1$-Lipschitz. Consequently, for every $1$-Lipschitz $g: \R \to \R$, the composition $g \circ r$ is $1$-Lipschitz on $\R^2$, yielding $W_1^{\text{1D}}(\nu_1,\nu_2) = \sup_{\|g\|_{\text{Lip}}\le 1}\int_{\R^2}(g\circ r)\,\mathrm{d}(\mu_1-\mu_2) \le \sup_{\|f\|_{\text{Lip}}\le 1}\int_{\R^2} f\,\mathrm{d}(\mu_1-\mu_2) = W_1^{\text{2D}}(\mu_1,\mu_2)$ (with additive shift $\|\bar{\mathbf{x}}_1-\bar{\mathbf{x}}_2\|_2$ for distinct centers).
+
+\textbf{Proof of \cref{thm:w1_anti_hacking} (Mean-Field $W_1$ Convergence and Anti-Hacking Capacity Bound):}
+1.~\emph{$W_1$ Convergence:} Let $\mu_\infty(t)$ denote the McKean--Vlasov continuum limit of the coupled particle--PDE system. By the triangle inequality, $W_1(\mu_{N_0}^{\text{soft}}, \mu_{N_0}^{\text{disc}}) \le W_1(\mu_{N_0}^{\text{soft}}, \mu_\infty) + W_1(\mu_{N_0}^{\text{disc}}, \mu_\infty)$. At $t=0$, empirical sampling in the critical dimension $d=2$ obeys the Ajtai--Komlós--Tusnády / Fournier--Guillin~\citep{fournier2015} optimal transport bound $\E[W_1^{\text{2D}}(\mu_{N_0}(0),\mu_\infty(0))] \le C_2 N_0^{-1/2}\log N_0$ (dropping $\log N_0$ for 1D radial projections via \cref{lem:radial_w1}). Along $[0, T]$, stochastic Poisson birth/death events contribute $O(\sqrt{(r_{\text{prol}}+r_{\text{death}})T/N_0})$ martingale noise; synchronous cohort mitosis from uniform $w_0=0.65$ at $w_{\text{div}}=0.85$ introduces an $N$-independent staircase floor $\delta_{\text{split}}$ (which vanishes under asynchronous cell-cycle phase density $p_{\text{ss}}(w)\propto w^{-2}$ on $[w_{\text{div}}/2, w_{\text{div}})$); and finite-difference CIC gradients contribute $O(\Delta x)$. Under Lipschitz drift \eqref{eq:mech_force}--\eqref{eq:biomass_update} on compact invariant domain $\mathcal{K}$ (guaranteed by \cref{thm:stability_lyapunov}), discrete Grönwall amplification over $n = T/\Delta t$ steps yields the stated $O(e^{L_F T}[N_0^{-1/2}\log N_0 + \delta_{\text{split}} + \Delta t r_{\text{prol,cap}} + \Delta x])$ bound.
+2.~\emph{Anti-Hacking Bound:} Let $\mathcal{F}_P$ be the class of $P$-parameter micro-models with weight radius $R$, step Lipschitz product $L_{\text{net}}$, and horizon-amplified sensitivity $L_{\text{eff}}(T;\mathcal{F}_P) = \sum_{t=0}^{T-1}L_{\text{dyn}}(\mathcal{F}_P)^t$. An $\epsilon$-cover of the rollout objective class $\{\pi \mapsto \hat{J}_\theta(\pi)\}$ has log-cardinality $O(P\log(L_{\text{net}} R L_{\text{eff}}(T)/\epsilon))$; Dudley's entropy integral and McDiarmid's inequality across $n_{\text{traj}}$ training trajectories yield the uniform exploitation bound
+\begin{equation*}
+\begin{aligned}
+\sup_{\pi\in\Pi}\big[\hat{J}_{\text{sim}}(\pi) - J_{\text{true}}(\pi)\big]
+&\le \operatorname{Bias}_{\text{model}}(\mathcal{F}_P) + \Delta_{\text{phys-viol}}(\mathcal{F}_P) \\
+&\quad + C_1 L_{\text{eff}}(T;\mathcal{F}_P)\sqrt{\frac{P\log(L_{\text{net}} R/\epsilon) + \log(1/\delta)}{n_{\text{traj}}}}.
+\end{aligned}
+\end{equation*}
+On \texttt{M3TANCell} ($P=578$), readout locks \eqref{eq:readout_locks} force $V_{\max}\in[0, 0.0040]$, $r_{\text{prol}}\in[0,0.60]$, $r_{\text{death}}\in[0,0.80]$, and $|\chi|\le 0.15$, bounding single-step biomass change in $[-0.20 w_i, +0.15 w_i]$ and forcing $\Delta_{\text{phys-viol}}(\text{M3}) \equiv 0$ ($\mathcal{R}_{\text{cons}}\equiv 0$ via \cref{thm:stability_lyapunov}), while $-\Lambda z$ keeps $L_{\text{eff}}(T)$ bounded. Compared to \texttt{M1OverparamMLP} ($P=68{,}360$), Rademacher capacity scales down by $\sqrt{68{,}360/578} = 10.875 > 10.8$, while FP32 weights ($2{,}312\text{ B}$) remain wholly inside GPU SMEM/register files ($0.9\%$ of $256\text{ KB}$ vs.\ \texttt{M1}'s $273.44\text{ KB}$ overflow), and branchless FiLM LUT indexing executes with invariant warp active mask $M_{\text{active}}\equiv \mathbf{1}_{32}$ ($0\%$ SIMT divergence).
+
+\textbf{Proof of \cref{prop:breakdown}:}
+(1)~In a continuous-time linear birth--death CTMC from $N_0$ cells with rates $(r_{\text{prol}}, r_{\text{death}})$, the probability generating function gives exact asymptotic extinction $P_{\text{ext}}(\infty) = (r_{\text{death}}/r_{\text{prol}})^{N_0}$ when $r_{\text{prol}}>r_{\text{death}}$ (and $1$ when $r_{\text{prol}}\le r_{\text{death}}$; $P_{\text{ext}}(t)=(rt/(1+rt))^{N_0}$ at $r_{\text{prol}}=r_{\text{death}}=r$), whereas deterministic Soft-Biomass satisfies $M_{\text{soft}}(t) = M_0 e^{(r_{\text{prol}}-r_{\text{death}})t} > 0$ for all $t<\infty$ ($0.0\%$ extinction).
+(2)~For rare mutants at fraction $\epsilon_{\text{mut}}$, initial discrete mutant count $K_0 \sim \operatorname{Poisson}(\epsilon_{\text{mut}} N_0)$ has zero-mutant probability $P(K_0=0)=\exp(-\epsilon_{\text{mut}} N_0)$ and establishment failure $\exp(-\epsilon_{\text{mut}} N_0 p_{\text{est}})$ ($81.87\%$ empty at $\epsilon_{\text{mut}}=10^{-3}, N_0=200$), whereas Soft-Biomass deterministically seeds mass $\epsilon_{\text{mut}} M_0$ and grows it to takeover.
+(3)~When \texttt{n\_parents > n\_vacant}, clamping $w_i$ at $1.0$ without daughter creation violates both biomass conservation and the Lipschitz mean-field assumptions of \cref{thm:w1_anti_hacking}.
+\end{proof}
+
+\section{Complete Configuration, Parameterization, and Hyperparameter Tables}
+\label{app:params}
+
+\Cref{tab:simconfig_app} records every physical and numerical constant in \texttt{SimConfig} (\texttt{src/\allowbreak{}tan\_\allowbreak{}tissue/\allowbreak{}config.py}), explicitly noting that baseline \texttt{M3TANCell} simulations (Steps~1--4) use \texttt{lambda\_\allowbreak{}clr = 0.02}, whereas Track~2 Suite~A's 11-parameter analytical identifiability surrogate (\texttt{verification\_\allowbreak{}summary.json}) uses \texttt{lambda\_\allowbreak{}clr = 0.04} as its nominal equilibrium reference. \Cref{tab:p_bridge} reconciles the implemented \texttt{M3TANCell} ($P=578$, $W=5, d_z=4$) with Track~1's theoretical MCTS RG blueprint ($P=560$, $W=6, d_h=9$), and \Cref{tab:t4_psweep} reproduces Track~4's 9-point parametric roofline sweep ($P\in\{300, 1{,}000, 4{,}000\}\times d_z\in\{4,8,16\}$) alongside the \texttt{M3} and \texttt{M1} anchors. Step~1 trains all 4 models for $180$ AdamW iterations ($T_{\text{total}}=24$, $T_{\text{push}}=6$, pool size $24$, $n_{\text{slots}}=1{,}000$, $n_{\text{active,init}}=240$) over 3 seeds; Step~3 trains \texttt{M3TANCell} on Browning WM983b \texttt{\{2500, 5000\}} for $80$ iterations ($N_{\text{slots}}=2{,}000$, $T_{\text{push}}=6$, $l_0=550.0\,\mu\text{m}$, $r_{\text{eq}}=0.038$).
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Exact Simulation Constants (\texttt{SimConfig}, \texttt{src/tan\_tissue/config.py}) and Optimization Configuration.}}
+\label{tab:simconfig_app}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.25cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Subsystem & Symbol & Exact Value & Physical / Numerical Role \\
+\midrule
+Domain & $L, G, \Delta t, l_0$ & $1.0,\ 64,\ 0.25,\ 550.0\ \mu\text{m}$ & $[-L,L]^2$, $\Delta x = 2/63 \approx 0.031746$; $0.5\text{ d/step}$ in Step~3 \\
+PDE & $M_{\text{pde}}, K_{\text{rb}}, D_c, D_p$ & $4,\ 12,\ 0.025,\ 0.025$ & $\Delta t_{\text{sub}} = 0.0625$, Red--Black GS sweeps \\
+Reaction & $K_m, K_{mp}, \lambda_p,$ $V_{p,\max}, \gamma_0, \rho_{\text{seal}}$ & $0.15,\ 0.25,\ 0.05,$ $0.0008,\ 20.0,\ 120.0$ & Michaelis--Menten uptake, drug decay, bath sealing \\
+Mechanics & $r_{\text{eq}}, r_{\text{cut}}, k_{\text{rep}},$ $k_{\text{adh}}, \mu_{\text{mech}}, \epsilon_g$ & $0.035,\ 0.055,\ 0.80,$ $0.04,\ 0.25,\ 0.05$ & Soft-core repulsion/adhesion, regularized chemotaxis \\
+\TANCell{} & $W, d_u, d_z, V_{\max,\text{cap}},$ $r_{\text{prol,cap}}, r_{\text{death,cap}}, \chi_{\text{cap}}$ & $5,\ 4,\ 4,\ 0.0040,$ $0.60,\ 0.80,\ 0.15$ & Sliding window, state dims, sigmoid/tanh readout locks \\
+Mitosis/Obs & $w_{\text{div}}, \eta_{\text{deb}}, \lambda_{\text{clr}}, \beta_{\text{obs}}$ & $0.85,\ 0.85,$ $0.02\ (0.04\text{ in T2-A}),\ 20.0$ & Symmetric split, debris clearance, smooth zone gates \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Reconciliation of Implemented \texttt{M3TANCell} ($P=578$, \texttt{models.py}) vs.\ Track~1 RG Blueprint ($P=560$).}}
+\label{tab:p_bridge}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X r p{0.15cm} >{\raggedright\arraybackslash}X r @{}}
+\toprule
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{7.1cm}}{\texttt{M3TANCell} (\texttt{models.py}, $W=5, d_u=4, d_z=4, n_{\text{heads}}=2, d_v=2$)} & & \multicolumn{2}{>{\raggedright\arraybackslash}p{7.5cm}@{}}{Track~1 Blueprint ($W=6, M_{\text{in}}=6, d_h=9, C_{\text{heads}}=3, d_v=3, K=4, M=4$)} \\
+\cmidrule{1-2}\cmidrule{4-5}
+Block & Params & & Module & Params \\
+\midrule
+1. Surprise threshold \texttt{eps\_raw} & $4$ & & 1. Input encoder \texttt{obs\_proj} & $63$ \\
+2. 2-head P1-A attention (\texttt{q,k,v,gamma}) & $50$ & & 2. Symmetric surprise gate \texttt{surprise} & $18$ \\
+3. Bias-free injection \texttt{W\_s} ($4\times 4$) & $16$ & & 3. 3-head metric attention \texttt{metric\_attn} & $171$ \\
+4. Dissipative ODE (\texttt{state\_mlp} $16\to 16\to 4 + \alpha_z, \lambda$) & $348$ & & 4. Leaky membrane + drift \texttt{membrane} & $180$ \\
+5. Physics-locked readout ($8\to 12\to 4$) & $160$ & & 5. Phenotype + flux heads ($64 + 64$) & $128$ \\
+\midrule
+\textbf{Total Implemented (\texttt{2,312 B} FP32)} & $\mathbf{578}$ & & \textbf{Total Blueprint (\texttt{22/30} in $[300,1200]$)} & $\mathbf{560}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Track~4 Parametric Roofline Sweep ($W=5$, $P\in\{300, 1{,}000, 4{,}000\}\times d_z\in\{4,8,16\}$) vs.\ \texttt{M3} and \texttt{M1} Anchors.} FLOPs follow the \texttt{accounting.py} transcendental convention (\texttt{Acct}); corresponding 1-op counts from \texttt{bench\_t4\_cpu\_results.json} are given in the footnote.}
+\label{tab:t4_psweep}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.15cm} >{\raggedleft\arraybackslash}p{1.4cm} >{\raggedleft\arraybackslash}p{1.45cm} >{\raggedleft\arraybackslash}p{1.55cm} >{\raggedleft\arraybackslash}p{1.45cm} >{\raggedleft\arraybackslash}p{1.6cm} >{\raggedleft\arraybackslash}p{1.45cm} >{\raggedleft\arraybackslash}X @{}}
+\toprule
+Configuration & $(n_{\text{heads}}, d_v,$ $h_{\text{state}}, h_{\text{ro}})$ & Exact $P$ & FP32 Weights & FLOPs (Acct)$^\dagger$ & Fused DRAM & $\text{AI}_{\text{fused}}$ (FP32/16) & Unfused DRAM & $\text{AI}_{\text{unfused}}$ \\
+\midrule
+\textbf{\texttt{M3TANCell} (Anchor)} & $(2, 2, 16, 12)$ & $\mathbf{578}$ & $2{,}312\text{ B}$ & $\mathbf{1{,}688}$ & $224\text{ B}$ & $\mathbf{7.54}$ / $15.07$ & $1{,}536\text{ B}$ & $1.10$ \\
+$P\approx 300,$ $d_z=4/8/16$ & $(1,2,$ $13/8/3,$ $2/2/3)$ & $300/$ $303/299$ & $1.20\text{--}$ $1.21\text{ KB}$ & $902/$ $908/924$ & $224/$ $256/320\text{ B}$ & $4.03/$ $3.55/2.89$ & $1.13\text{--}$ $1.54\text{ KB}$ & $0.80/$ $0.73/0.60$ \\
+$P\approx 1{,}000,$ $d_z=4/8/16$ & $(2,2,$ $33/15/14,$ $17/27/9)$ & $1{,}000/$ $1{,}000/1{,}001$ & $4.00\text{ KB}$ & $2{,}620/$ $2{,}608/2{,}574$ & $224/$ $256/320\text{ B}$ & $11.70/$ $10.19/8.04$ & $1.71\text{--}$ $1.98\text{ KB}$ & $1.53/$ $1.44/1.30$ \\
+$P\approx 4{,}000,$ $d_z=4/8/16$ & $(4,2,$ $104/72/63,$ $64/68/17)$ & $4{,}000$ & $16.00\text{ KB}$ & $9{,}448/$ $9{,}356/9{,}156$ & $224/$ $256/320\text{ B}$ & $42.18/$ $36.55/28.61$ & $3.26\text{--}$ $3.04\text{ KB}$ & $2.89/$ $2.92/3.01$ \\
+\texttt{M1OverparamMLP} & $28\to 192\to 192$ $\to 128\to 8$ & $68{,}360$ & $273.44\text{ KB}$ & $136{,}720$ (MAC) & $240\text{ B}$ (ideal) & --- & $>1{,}000\text{ B}$ & $\ll 137$ \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize $^\dagger$Corresponding 1-op transcendental FLOP counts (\texttt{bench\_t4\_cpu\_results.json}) for $d_z=4/8/16$: \texttt{M3TANCell} $=1{,}520$; $P\approx 300$: $799/806/794$; $P\approx 1{,}000$: $2{,}342/2{,}346/2{,}359$; $P\approx 4{,}000$: $8{,}580/8{,}604/8{,}656$.
+\end{minipage}
+\end{table}
+
+\section{Open Wet-Lab Datasets and Verification Provenance}
+\label{app:datasets}
+
+\Cref{tab:datasets_all} summarizes the nine open multicellular wet-lab benchmarks (plus the intestinal organoid polarity reference~\citep{lukonin2020}) audited in Track~5, and \Cref{tab:browning_conds} details the SHA-256 checksums and per-condition metrics for Step~3~\citep{browning2021}.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Nine Verified Open Wet-Lab Multicellular Datasets for Phases~1--4} (from Track~5 \texttt{track05\_biology\_redteam\_and\_roadmap.md}).}
+\label{tab:datasets_all}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}llXXX@{}}
+\toprule
+ID & Citation & Domain & Scale \& Primary Observables & Phase Role \& Mapping Notes \\
+\midrule
+\textbf{D1} & Browning et al.~\citep{browning2021} & Melanoma MCTS (WM983b, WM793b), 3D & $R\approx 150\text{--}500\,\mu$m, $10^3\text{--}5.1\times 10^4$ cells, $R(t),\phi(t),\eta(t)$ & Active Step~3 baseline + Phase~1a 3D Cell-List (\texttt{IC=10000} $\sim 51{,}106$ cells) \\
+\textbf{D2} & Freyer \& Sutherland~\citep{freyer1986} & EMT6/Ro MCTS ($\text{O}_2\times\text{Glc}$), 3D & $D\approx 100\text{--}1{,}500\,\mu$m, $V(t), N(t), W_{\text{rim}}, D_{\text{necr}}$ & Phase~1a falsification $\to$ Phase~1b $(\text{O}_2,\text{Glc},h_{\text{acid}})$ ($P=727$) \\
+\textbf{D3} & OrganoID~\citep{matthews2022organoid} & Multi-cancer organoids $\pm$ chemo & $50\text{--}600\,\mu$m brightfield masks, $A(t)$, counts & Phase~1a drug memory (\texttt{M3} vs \texttt{M0}), solid vs.\ cystic stratification \\
+\textbf{D4} & Jin~\citep{jin2016scratch,jin2017reproducibility,browning2020} / MDCK~\citep{lachance2022,wolf2022} & Epithelial/PC-3 scratch & $10^4\text{--}10^5$ cells, $\rho(x,t)$, $\mathbf{x}_i(t)$, PIV & Active PC-3 blind $12{,}000$ benchmark + Phase~1a crowding/chemotaxis ($\rho_{\text{seal}}\propto r_{\text{eq}}^{-2}$ rescaling) \\
+\textbf{D5} & CTC (\texttt{CE}, \texttt{MDA231})~\citep{maska2023ctc} & \textit{C.\ elegans} \& 3D collagen invasion & 3D+t centroids, lineage trees, ECM tracks & Phase~1a/2 3D lineage \& Mode~1 $Q_{ij}$ ECM contact guidance \\
+\textbf{D6} & Zebrahub~\citep{lange2024zebrahub} & Zebrafish DaXi + scRNA-seq & $10^4\text{--}10^5$ nuclei ($10\text{--}24$ hpf), 10 scRNA stages ($10$ hpf--$10$ dpf) & Phase~2/3 Teacher priors + 3D morphogenesis holdout \\
+\textbf{D7} & MOSTA~\citep{chen2022mosta} & Mouse organogenesis Stereo-seq & $10^5\text{--}10^6$ spots/cells (E9.5--E16.5 sagittal) & Phase~2/3 spatial niche priors (\texttt{VirTues}/\texttt{State} Teacher) \\
+\textbf{D8} & Schürch CRC CODEX~\citep{schurch2020codex} & Human CRC invasive front iTME & $140$ cores ($600\,\mu$m), $35$ patients, $56$ markers, 9 CNs ($T=1$) & Phase~2 Immune-TME spatial equilibrium anchor \\
+\textbf{D9} & Halpern Liver~\citep{halpern2017liver} & Mouse hepatic lobule MARS-seq & $250\text{--}500\,\mu$m radius, $9\text{--}15$ layers, mid-lobule genes ($T=1$) & Phase~3a Krylov advection ($\text{Pe}\approx 50$) + P1-A mid-lobule anchor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Browning et al.~\citep{browning2021} SHA-256 Manifest and Condition-Level Step~3 Metrics} (\texttt{results/step3\_wetlab.json}, \texttt{N\_slots=2000}). Files: \texttt{AllConfocalData.csv} ($994$ rows, SHA-256 \texttt{ed33ada34fa3bac2...}), \texttt{ConfocalData.csv} ($635$ rows, \texttt{1cca9bf240043374...}), \texttt{IncucyteData.csv} ($14{,}416$ rows, \texttt{f0665a7f45c0e895...}).}
+\label{tab:browning_conds}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Condition ID & Split ($c_{\text{ext}}$) & $n$ & $R$ RMSE ($\mu$m) & $R$ $r$ & $\phi$ MAE & $\phi$ $r$ & $\eta$ MAE & $\eta$ $r$ & Overflow \\
+\midrule
+\texttt{983b\_confocal\_2500} & \texttt{train\_983b} ($1.0$) & $10$ & $18.87$ & $0.982$ & $0.126$ & $0.624$ & $0.042$ & $0.977$ & $0$ \\
+\texttt{983b\_confocal\_5000} & \texttt{train\_983b} ($1.0$) & $10$ & $19.63$ & $0.974$ & $0.184$ & $0.506$ & $0.091$ & $0.947$ & $0$ \\
+\texttt{983b\_confocal\_10000} & \texttt{zeroshot\_983b} ($1.0$) & $10$ & $25.84$ & $0.862$ & $0.298$ & $0.145$ & $0.218$ & $0.889$ & $8{,}626$ \\
+\texttt{983b\_incucyte\_10000} & \texttt{zeroshot\_983b} ($1.0$) & $84$ & $16.21$ & $0.922$ & --- & --- & --- & --- & $16{,}419$ \\
+\texttt{983b\_incucyte\_1250} & \texttt{zeroshot\_983b} ($1.0$) & $66$ & $15.73$ & $0.991$ & --- & --- & --- & --- & $0$ \\
+\texttt{793b\_zeroshot\_2500} & \texttt{zeroshot\_793b} ($1.0$) & $10$ & $40.35$ & $0.861$ & $0.305$ & $0.408$ & $0.217$ & $0.644$ & $0$ \\
+\texttt{793b\_zeroshot\_5000} & \texttt{zeroshot\_793b} ($1.0$) & $10$ & $26.81$ & $0.892$ & $0.170$ & $0.617$ & $0.121$ & $0.910$ & $0$ \\
+\texttt{793b\_zeroshot\_10000} & \texttt{zeroshot\_793b} ($1.0$) & $10$ & $43.03$ & $0.961$ & $0.193$ & $0.612$ & $0.072$ & $0.968$ & $17{,}765$ \\
+\texttt{793b\_calibrated\_2500} & \texttt{calibrated\_793b} ($0.7$) & $10$ & $33.90$ & $0.866$ & $0.309$ & $0.217$ & $0.197$ & $0.552$ & $976$ \\
+\texttt{793b\_calibrated\_5000} & \texttt{calibrated\_793b} ($0.7$) & $10$ & $20.73$ & $0.948$ & $0.217$ & $0.367$ & $0.112$ & $0.850$ & $7{,}685$ \\
+\texttt{793b\_calibrated\_10000} & \texttt{calibrated\_793b} ($0.7$) & $10$ & $37.89$ & $0.942$ & $0.254$ & $0.487$ & $0.108$ & $0.968$ & $24{,}629$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,325 @@
+{
+  "model": {
+    "name": "M3TANCell",
+    "n_params": 578,
+    "checkpoint_source": "results\\checkpoints\\step1_M3_best.pt"
+  },
+  "cpu_scaling": {
+    "quick": false,
+    "scaling_threads": 1,
+    "orig_numba_threads": 12,
+    "benchmarks": [
+      {
+        "N": 1000,
+        "n_threads": 1,
+        "n_active_final": 1267,
+        "L": 1.0,
+        "G": 64,
+        "n_steps": 20,
+        "elapsed_s": 0.05952179990708828,
+        "ms_per_step": 2.976089995354414,
+        "cell_steps_per_sec": 336011.34426746826,
+        "rss_mb": 607.4140625,
+        "peak_rss_mb": 607.4140625,
+        "process_peak_rss_mb": 1082.53125
+      },
+      {
+        "N": 10000,
+        "n_threads": 1,
+        "n_active_final": 10765,
+        "L": 3.1622776601683795,
+        "G": 202,
+        "n_steps": 20,
+        "elapsed_s": 0.6647260000463575,
+        "ms_per_step": 33.236300002317876,
+        "cell_steps_per_sec": 300875.84957719746,
+        "rss_mb": 615.640625,
+        "peak_rss_mb": 615.640625,
+        "process_peak_rss_mb": 1082.53125
+      },
+      {
+        "N": 100000,
+        "n_threads": 1,
+        "n_active_final": 102386,
+        "L": 10.0,
+        "G": 640,
+        "n_steps": 20,
+        "elapsed_s": 6.095024100039154,
+        "ms_per_step": 304.7512050019577,
+        "cell_steps_per_sec": 328136.5204096817,
+        "rss_mb": 714.2890625,
+        "peak_rss_mb": 715.78515625,
+        "process_peak_rss_mb": 1082.53125
+      }
+    ],
+    "multicore_100k": {
+      "N": 100000,
+      "G": 640,
+      "n_threads": 12,
+      "n_steps": 20,
+      "elapsed_s": 2.193469600053504,
+      "parallel_100k_ms_per_step": 109.6734800026752,
+      "parallel_100k_cell_steps_per_sec": 911797.4554793078,
+      "speedup_vs_1thread": 2.7787137327503793,
+      "rss_mb": 709.015625,
+      "peak_rss_mb": 709.015625
+    },
+    "scaling_exponent_alpha": 1.0051496858067648,
+    "linear_scaling_pass": true
+  },
+  "equivalence_and_gpu_ready": {
+    "TRITON_AVAILABLE": false,
+    "torch_tile_vs_M3_max_abs": 5.960464477539063e-08,
+    "torch_tile_vs_M3_by_field": {
+      "z_next": 5.960464477539063e-08,
+      "H_next": 0.0,
+      "V_max": 2.3283064365386963e-10,
+      "r_prol": 2.9802322387695312e-08,
+      "r_death": 5.960464477539063e-08,
+      "chi": 7.450580596923828e-09
+    },
+    "numba_vs_M3_max_abs": 1.0113075488149548e-07,
+    "numba_vs_M3_by_field": {
+      "z_next": 4.977483647472525e-08,
+      "H_next": 2.9799121947782226e-08,
+      "V_max": 5.090866647509962e-10,
+      "r_prol": 4.2771382990913764e-08,
+      "r_death": 1.0113075488149548e-07,
+      "chi": 8.408090806932833e-09
+    },
+    "full_step_soft_vs_hard": {
+      "n_active_soft": 120,
+      "n_active_hard": 120,
+      "x_max_abs": 7.381034200504288e-09,
+      "w_max_abs": 3.544950510914191e-08,
+      "c_grid_max_abs": 3.761080549224971e-07
+    },
+    "passed_1e_5_threshold": true
+  },
+  "accounting_1m": {
+    "2d": {
+      "N": 1000000,
+      "dim": 2,
+      "G": 2024,
+      "grid_points": 4096576,
+      "neighbor_bins": 9,
+      "L": 31.622776601683793,
+      "dx": 0.03126324923547582,
+      "config": {
+        "N": 1000000,
+        "dim": 2,
+        "G": 2024,
+        "grid_points": 4096576,
+        "neighbor_bins": 9,
+        "L": 31.622776601683793,
+        "dx": 0.03126324923547582,
+        "r_eq": 0.035,
+        "r_cut": 0.055,
+        "n_bins_total": 1322500,
+        "M_pde": 4,
+        "K_rb": 12,
+        "W": 5,
+        "d_u": 4,
+        "d_z": 4,
+        "tan_cell_params": 578,
+        "dtype_bytes": 4,
+        "pde_tiled_substeps": false,
+        "avg_candidates_per_cell": 25.662630332551114,
+        "avg_neighbors_per_cell": 8.957947880503687
+      },
+      "flops_per_step": 6723407981.122702,
+      "flops": {
+        "cell_list": 11322500.0,
+        "mechanics": 528942313.12270176,
+        "cic_ops": 106386304.0,
+        "tan_cell": 1688000000.0,
+        "tan_cell_per_cell": 1688.0,
+        "tan_cell_breakdown_per_cell": {
+          "stage1_surprise": 32,
+          "p1a_metric_attention": 432,
+          "surprise_gate_injection": 56,
+          "dissipative_ode": 780,
+          "physics_readout": 388
+        },
+        "pde_rb_gs": 4358756864.0,
+        "state_update": 30000000.0,
+        "total_per_step": 6723407981.122702,
+        "total_gflops": 6.723407981122701
+      },
+      "bytes_per_cell": 156.0,
+      "grid_memory_bytes": 180249344.0,
+      "total_memory_bytes": 354831660.0,
+      "memory_bytes": {
+        "particles": 156000000.0,
+        "persistent_bytes_per_cell": 112.0,
+        "scratch_bytes_per_cell": 44.0,
+        "bytes_per_cell": 156.0,
+        "cell_list": 18580004.0,
+        "pde_grids": 180249344.0,
+        "model_weights": 2312.0,
+        "total_bytes": 354831660.0,
+        "total_mb": 338.3938407897949,
+        "total_gb": 0.3304627351462841
+      },
+      "dram_bytes_per_step": {
+        "binning": 51870000.0,
+        "mechanics": 52000000.0,
+        "cic_ops": 129158912.0,
+        "tan_cell": 224000000.0,
+        "pde_rb_gs": 3965485568.0,
+        "state_update": 64000000.0,
+        "total_bytes": 4486514480.0,
+        "total_gb": 4.48651448
+      },
+      "arithmetic_intensity": 1.4985815851245623,
+      "roofline": {
+        "rtx_4090": {
+          "hardware": "NVIDIA RTX 4090",
+          "peak_tflops_fp32": 82.6,
+          "peak_tflops_fp16": 165.2,
+          "bandwidth_gbs": 1010.0,
+          "bandwidth_tb_s": 1.01,
+          "ridge_point_flops_per_byte": 81.78217821782178,
+          "compute_bound_ms": 0.08139719105475426,
+          "memory_bound_ms": 4.442093544554456,
+          "step_ms": 4.442093544554456,
+          "steps_per_sec": 225.11907729315965,
+          "cell_steps_per_sec": 225119077.29315963,
+          "achieved_fp32_tflops": 1.5135674009758078,
+          "achieved_bandwidth_tb_s": 1.01,
+          "bottleneck": "memory_bandwidth"
+        },
+        "a100_80gb": {
+          "hardware": "NVIDIA A100-80GB SXM",
+          "peak_tflops_fp32": 19.5,
+          "peak_tflops_fp16": 312.0,
+          "bandwidth_gbs": 2000.0,
+          "bandwidth_tb_s": 2.0,
+          "ridge_point_flops_per_byte": 9.75,
+          "compute_bound_ms": 0.3447901528780873,
+          "memory_bound_ms": 2.24325724,
+          "step_ms": 2.24325724,
+          "steps_per_sec": 445.78035107556366,
+          "cell_steps_per_sec": 445780351.07556367,
+          "achieved_fp32_tflops": 2.9971631702491246,
+          "achieved_bandwidth_tb_s": 1.9999999999999998,
+          "bottleneck": "memory_bandwidth"
+        }
+      }
+    },
+    "3d": {
+      "N": 1000000,
+      "dim": 3,
+      "G": 128,
+      "grid_points": 2097152,
+      "neighbor_bins": 27,
+      "L": 9.999999999999998,
+      "dx": 0.1574803149606299,
+      "config": {
+        "N": 1000000,
+        "dim": 3,
+        "G": 128,
+        "grid_points": 2097152,
+        "neighbor_bins": 27,
+        "L": 9.999999999999998,
+        "dx": 0.1574803149606299,
+        "r_eq": 0.035,
+        "r_cut": 0.055,
+        "n_bins_total": 48228544,
+        "M_pde": 4,
+        "K_rb": 12,
+        "W": 5,
+        "d_u": 4,
+        "d_z": 4,
+        "tan_cell_params": 578,
+        "dtype_bytes": 4,
+        "pde_tiled_substeps": false,
+        "avg_candidates_per_cell": 148.1708244635624,
+        "avg_neighbors_per_cell": 22.98727770918866
+      },
+      "flops_per_step": 7445065955.392342,
+      "flops": {
+        "cell_list": 63228544.0,
+        "mechanics": 2826231587.392341,
+        "cic_ops": 197582912.0,
+        "tan_cell": 1688000000.0,
+        "tan_cell_per_cell": 1688.0,
+        "tan_cell_breakdown_per_cell": {
+          "stage1_surprise": 32,
+          "p1a_metric_attention": 432,
+          "surprise_gate_injection": 56,
+          "dissipative_ode": 780,
+          "physics_readout": 388
+        },
+        "pde_rb_gs": 2634022912.0,
+        "state_update": 36000000.0,
+        "total_per_step": 7445065955.392342,
+        "total_gflops": 7.445065955392342
+      },
+      "bytes_per_cell": 164.0,
+      "grid_memory_bytes": 100663296.0,
+      "total_memory_bytes": 658493964.0,
+      "memory_bytes": {
+        "particles": 164000000.0,
+        "persistent_bytes_per_cell": 116.0,
+        "scratch_bytes_per_cell": 48.0,
+        "bytes_per_cell": 164.0,
+        "cell_list": 393828356.0,
+        "pde_grids": 100663296.0,
+        "model_weights": 2312.0,
+        "total_bytes": 658493964.0,
+        "total_mb": 627.9887809753418,
+        "total_gb": 0.6132702939212322
+      },
+      "dram_bytes_per_step": {
+        "binning": 618742528.0,
+        "mechanics": 64000000.0,
+        "cic_ops": 165554432.0,
+        "tan_cell": 224000000.0,
+        "pde_rb_gs": 2030043136.0,
+        "state_update": 80000000.0,
+        "total_bytes": 3182340096.0,
+        "total_gb": 3.182340096
+      },
+      "arithmetic_intensity": 2.339494124072508,
+      "roofline": {
+        "rtx_4090": {
+          "hardware": "NVIDIA RTX 4090",
+          "peak_tflops_fp32": 82.6,
+          "peak_tflops_fp16": 165.2,
+          "bandwidth_gbs": 1010.0,
+          "bandwidth_tb_s": 1.01,
+          "ridge_point_flops_per_byte": 81.78217821782178,
+          "compute_bound_ms": 0.09013397040426564,
+          "memory_bound_ms": 3.150831778217822,
+          "step_ms": 3.150831778217822,
+          "steps_per_sec": 317.37651210488343,
+          "cell_steps_per_sec": 317376512.10488343,
+          "achieved_fp32_tflops": 2.362889065313233,
+          "achieved_bandwidth_tb_s": 1.0099999999999998,
+          "bottleneck": "memory_bandwidth"
+        },
+        "a100_80gb": {
+          "hardware": "NVIDIA A100-80GB SXM",
+          "peak_tflops_fp32": 19.5,
+          "peak_tflops_fp16": 312.0,
+          "bandwidth_gbs": 2000.0,
+          "bandwidth_tb_s": 2.0,
+          "ridge_point_flops_per_byte": 9.75,
+          "compute_bound_ms": 0.3817982541226842,
+          "memory_bound_ms": 1.5911700480000002,
+          "step_ms": 1.5911700480000002,
+          "steps_per_sec": 628.4683408017494,
+          "cell_steps_per_sec": 628468340.8017493,
+          "achieved_fp32_tflops": 4.678988248145017,
+          "achieved_bandwidth_tb_s": 2.0,
+          "bottleneck": "memory_bandwidth"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "json": "results\\step4_scaling.json",
+    "figure": "results\\fig_step4_scaling.png"
+  }
+}

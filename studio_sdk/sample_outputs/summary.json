@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_name": "spheroid_3d_compact",
+  "description": "3D spherical tissue diffusion and 27-bin CSR mechanics exhibiting 3-layer concentric morphology.",
+  "backend": "3d_m3",
+  "fast_mode": true,
+  "checkpoint_source": "results/checkpoints/step1_M3_best.pt",
+  "seed": 20261226,
+  "domain": {
+    "L": 0.9,
+    "G": 40,
+    "dt": 0.25,
+    "M_mech": 5,
+    "latent_integrator": "exp_euler",
+    "rho_seal": 120.0
+  },
+  "guardrails": {
+    "M_mech_ok": true,
+    "exp_euler_ok": true,
+    "R_cons_zero": true,
+    "zero_nan_inf": true,
+    "all_passed": true
+  },
+  "invariants": {
+    "max_R_cons": 0.0,
+    "max_D_OOD": 1.4883613795008857,
+    "max_sigma_ens": 0.0,
+    "max_z_inf": 0.9453353557157341,
+    "B_z": 1.3757337075831293,
+    "slot_overflow_count": 0,
+    "all_trusted": true
+  },
+  "final_metrics": {
+    "n_active": 1222,
+    "M_alive": 1005.3908128648244,
+    "M_necr": 0.0,
+    "M_tot": 1005.3908128648244,
+    "R_eff": 0.21169420703463568,
+    "c_min": 0.5631839208066461,
+    "c_max": 1.0,
+    "p_min": 0.0,
+    "p_max": 0.0,
+    "core_tcell_infiltration": null,
+    "tumor_survival": null,
+    "angular_gap_fill": null,
+    "scratch_gap_um": null
+  },
+  "events_applied": [],
+  "artifacts": {
+    "summary": "summary.json",
+    "timeseries": "timeseries.csv",
+    "final_cells": "final_cells.csv",
+    "snapshots": "snapshots.npz"
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "seed": 20261225,
+  "overall_status": "PASS",
+  "total_elapsed_sec": 32.012,
+  "verify_mori_zwanzig": {
+    "module": "verify_mori_zwanzig",
+    "status": "PASS",
+    "elapsed_sec": 31.25,
+    "symbolic_mz": {
+      "symbolic_ds1_df2_laplace_residual": 0,
+      "rational_ds2_df2_Kz_laplace_zero": true,
+      "rational_ds2_df2_Ku_laplace_zero": true,
+      "rational_ds2_df2_eta_laplace_zero": true,
+      "K_u_time_formula_entry0": "(9*exp(t) + 7)*exp(-3*t)/24"
+    },
+    "linear_ode_vs_mz_equivalence": {
+      "T_end": 4.0,
+      "dt_eval": 0.005,
+      "h_quadrature": 0.00125,
+      "max_abs_error": 1.1507631514362515e-09,
+      "rms_error": 3.5045332146135287e-10
+    },
+    "nonlinear_fast_slow_benchmark": {
+      "seed": 20261225,
+      "dt": 0.05,
+      "d_slow": 2,
+      "d_fast": 10,
+      "W_grid": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12,
+        16
+      ],
+      "results_by_gap": {
+        "5": {
+          "markov_rmse": 0.0019425251160106495,
+          "leaky_rmse": 0.0010630042604071435,
+          "tan_rmse_by_W": {
+            "1": 0.0013979702169770033,
+            "2": 0.0007987428091182864,
+            "4": 0.0007719217800973829,
+            "6": 0.0007760414654811738,
+            "8": 0.0007847301013998865,
+            "12": 0.0008056764748585501,
+            "16": 0.0007996478317345914
+          },
+          "tan_w16_reduction_vs_markov_pct": 58.83462071384577
+        },
+        "15": {
+          "markov_rmse": 0.002145158986677302,
+          "leaky_rmse": 0.0010081933179643932,
+          "tan_rmse_by_W": {
+            "1": 0.0012740128125329807,
+            "2": 0.0006621772066091849,
+            "4": 0.0006206994031583116,
+            "6": 0.000623491367788328,
+            "8": 0.0006358414671822998,
+            "12": 0.0006800792044129387,
+            "16": 0.0007195294759855262
+          },
+          "tan_w16_reduction_vs_markov_pct": 66.45798840765522
+        },
+        "40": {
+          "markov_rmse": 0.0017401688926435334,
+          "leaky_rmse": 0.001036850048699741,
+          "tan_rmse_by_W": {
+            "1": 0.0012032268927232835,
+            "2": 0.0007236539070340467,
+            "4": 0.0007015384659694135,
+            "6": 0.0007326528079523506,
+            "8": 0.0007746204056786333,
+            "12": 0.0008236955927949324,
+            "16": 0.0008540377162971938
+          },
+          "tan_w16_reduction_vs_markov_pct": 50.92213635655766
+        }
+      },
+      "natural_collision": {
+        "n_pairs": 200,
+        "K_collision_mean": 7.096630728022787,
+        "K_collision_median": 5.555246217635837,
+        "K_markov_mean": 0.2093635045052543,
+        "K_markov_median": 0.21972444149770154,
+        "mean_dz_before": 0.016067973906456808,
+        "mean_dz_rate_diff": 0.08878309690637742
+      }
+    }
+  },
+  "verify_kernel_compression": {
+    "module": "verify_kernel_compression",
+    "status": "PASS",
+    "elapsed_sec": 0.246,
+    "tail_truncation_and_gap_scaling": {
+      "dt": 0.05,
+      "lambda_slow": 0.25,
+      "eps_target": 0.01,
+      "results_by_gap": {
+        "5": {
+          "gamma_fast": 1.25,
+          "expected_log_slope_per_step": -0.0625,
+          "fitted_log_slope_per_step": -0.06479603746798475,
+          "rel_slope_error": 0.03673659948775598,
+          "W_req_eps_1e-2": 73.68272297580947,
+          "W_req_times_Delta_gap": 368.4136148790474,
+          "trunc_exp_error_by_W": {
+            "2": 0.8709750754438409,
+            "4": 0.7596595912404824,
+            "6": 0.6629616086172562,
+            "8": 0.5800137411508957,
+            "12": 0.44438015193583974,
+            "16": 0.3420410202502837,
+            "24": 0.2037387654112812,
+            "32": 0.1223328607533673
+          },
+          "trunc_osc_error_by_W": {
+            "2": 0.8644211720115584,
+            "4": 0.7475150644838557,
+            "6": 0.6483794838350898,
+            "8": 0.5668925772001299,
+            "12": 0.44364551914601824,
+            "16": 0.35757813494624757,
+            "24": 0.23083786900170533,
+            "32": 0.1345405499148121
+          }
+        },
+        "10": {
+          "gamma_fast": 2.5,
+          "expected_log_slope_per_step": -0.125,
+          "fitted_log_slope_per_step": -0.12666184505946398,
+          "rel_slope_error": 0.013294760475711875,
+          "W_req_eps_1e-2": 36.841361487904734,
+          "W_req_times_Delta_gap": 368.4136148790474,
+          "trunc_exp_error_by_W": {
+            "2": 0.7596596516075215,
+            "4": 0.5800138484452458,
+            "6": 0.44408718359796334,
+            "8": 0.34204119242924264,
+            "12": 0.20360822995388858,
+            "16": 0.12233309601657442,
+            "24": 0.04447461488076759,
+            "32": 0.016317840832658293
+          },
+          "trunc_osc_error_by_W": {
+            "2": 0.7529794175480505,
+            "4": 0.5649635695983651,
+            "6": 0.4242736811160493,
+            "8": 0.32220986155738796,
+            "12": 0.19320093131251984,
+            "16": 0.1231596022026656,
+            "24": 0.05132904088159035,
+            "32": 0.0181484333992052
+          }
+        },
+        "20": {
+          "gamma_fast": 5.0,
+          "expected_log_slope_per_step": -0.25,
+          "fitted_log_slope_per_step": -0.2505799020372286,
+          "rel_slope_error": 0.0023196081489142983,
+          "W_req_eps_1e-2": 18.420680743952367,
+          "W_req_times_Delta_gap": 368.4136148790474,
+          "trunc_exp_error_by_W": {
+            "2": 0.5800138208236539,
+            "4": 0.34204116551450503,
+            "6": 0.2033469739551315,
+            "8": 0.12233308247272766,
+            "12": 0.044418708112651105,
+            "16": 0.01631783875170436,
+            "24": 0.0021985127143710893,
+            "32": 0.00029820145473681786
+          },
+          "trunc_osc_error_by_W": {
+            "2": 0.5835221745656477,
+            "4": 0.3365294849861466,
+            "6": 0.19260966168745994,
+            "8": 0.11128972366928891,
+            "12": 0.03867230185966071,
+            "16": 0.014843029114762096,
+            "24": 0.002445246299380451,
+            "32": 0.0003322018296096204
+          }
+        },
+        "40": {
+          "gamma_fast": 10.0,
+          "expected_log_slope_per_step": -0.5,
+          "fitted_log_slope_per_step": -0.5000588692090795,
+          "rel_slope_error": 0.00011773841815898578,
+          "W_req_eps_1e-2": 9.210340371976184,
+          "W_req_times_Delta_gap": 368.4136148790474,
+          "trunc_exp_error_by_W": {
+            "2": 0.342041057855827,
+            "4": 0.12233302829729562,
+            "6": 0.04430709569197311,
+            "8": 0.016317830427599263,
+            "12": 0.002193020466332178,
+            "16": 0.0002982012994830887,
+            "24": 5.4342830158656386e-06,
+            "32": 1.0003119835843689e-07
+          },
+          "trunc_osc_error_by_W": {
+            "2": 0.3564784658694296,
+            "4": 0.12478780682271348,
+            "6": 0.04291505888982068,
+            "8": 0.014859624280264376,
+            "12": 0.0018123389573009513,
+            "16": 0.00024798192689964074,
+            "24": 5.7001627771355e-06,
+            "32": 1.1174116942085824e-07
+          }
+        }
+      },
+      "invariant_W_req_times_Delta_gap": 368.4136148790474
+    },
+    "within_window_discretization": {
+      "T_W": 1.0,
+      "dt_grid": [
+        0.2,
+        0.1,
+        0.05,
+        0.025,
+        0.0125
+      ],
+      "exact_integral": 0.6060654731702914,
+      "riemann_errors": [
+        0.11723607760124682,
+        0.05927497132899762,
+        0.029795055768955914,
+        0.014936518134006871,
+        0.007477981699897107
+      ],
+      "trapezoidal_errors": [
+        0.0025670779678934608,
+        0.0006266064555723316,
+        0.00015573312332906042,
+        3.8876312135616153e-05,
+        9.715523174080865e-06
+      ],
+      "empirical_order_riemann": 0.9929826889479576,
+      "empirical_order_trapezoidal": 2.0101835784889173
+    },
+    "effective_horizon_extension": {
+      "W": 6,
+      "horizon_scaling": [
+        {
+          "lambda_max": 0.5,
+          "W": 6,
+          "W_eff_empirical_mass": 7.0,
+          "W_eff_exact_W_plus_lam_over_1_minus_lam": 7.0,
+          "W_plus_inv_1_minus_lam": 8.0
+        },
+        {
+          "lambda_max": 0.8,
+          "W": 6,
+          "W_eff_empirical_mass": 9.999999999964166,
+          "W_eff_exact_W_plus_lam_over_1_minus_lam": 10.0,
+          "W_plus_inv_1_minus_lam": 11.0
+        },
+        {
+          "lambda_max": 0.9,
+          "W": 6,
+          "W_eff_empirical_mass": 14.999945312435134,
+          "W_eff_exact_W_plus_lam_over_1_minus_lam": 15.000000000000002,
+          "W_plus_inv_1_minus_lam": 16.0
+        },
+        {
+          "lambda_max": 0.95,
+          "W": 6,
+          "W_eff_empirical_mass": 24.945141414686276,
+          "W_eff_exact_W_plus_lam_over_1_minus_lam": 24.999999999999982,
+          "W_plus_inv_1_minus_lam": 25.999999999999982
+        }
+      ]
+    },
+    "hypoxia_hysteresis_addressing": {
+      "n_trials": 3000,
+      "n_intermediate_trials": 1000,
+      "keys": [
+        0.2,
+        1.0,
+        2.0
+      ],
+      "values": [
+        0.1,
+        1.0,
+        -1.0
+      ],
+      "delta_min": 0.8,
+      "M_val": 2.0,
+      "PositiveScalarKernel": {
+        "overall_acc_pct": 33.33333333333333,
+        "intermediate_hit_pct": 0.0
+      },
+      "SignedScalarKernel": {
+        "overall_acc_pct": 66.66666666666666,
+        "intermediate_hit_pct": 0.0
+      },
+      "ScalarMetricAttention": {
+        "overall_acc_pct": 100.0,
+        "intermediate_hit_pct": 100.0
+      },
+      "soft_attention_leakage_bounds": [
+        {
+          "gamma": 1,
+          "max_empirical_error": 0.6386344617060085,
+          "mean_empirical_error": 0.4892049906966818,
+          "theoretical_p1a_upper_bound": 1.0265673370155262,
+          "bound_satisfied": true
+        },
+        {
+          "gamma": 3,
+          "max_empirical_error": 0.19351517706639754,
+          "mean_empirical_error": 0.1344787306171073,
+          "theoretical_p1a_upper_bound": 0.4534654611429793,
+          "bound_satisfied": true
+        },
+        {
+          "gamma": 5,
+          "max_empirical_error": 0.047887227063302173,
+          "mean_empirical_error": 0.032174026124834866,
+          "theoretical_p1a_upper_bound": 0.1507583321411159,
+          "bound_satisfied": true
+        },
+        {
+          "gamma": 10,
+          "max_empirical_error": 0.0015834984413113373,
+          "mean_empirical_error": 0.0010557383836243346,
+          "theoretical_p1a_upper_bound": 0.006624216063935514,
+          "bound_satisfied": true
+        },
+        {
+          "gamma": 20,
+          "max_empirical_error": 2.4888107460485642e-06,
+          "mean_empirical_error": 1.6592071694714698e-06,
+          "theoretical_p1a_upper_bound": 1.1043029313563894e-05,
+          "bound_satisfied": true
+        }
+      ]
+    }
+  },
+  "verify_tan_cell_budget": {
+    "module": "verify_tan_cell_budget",
+    "status": "PASS",
+    "elapsed_sec": 0.517,
+    "parameter_accounting": {
+      "canonical_config": {
+        "M": 4,
+        "N_mech": 2,
+        "M_in": 6,
+        "K": 4,
+        "d_h": 9,
+        "C_heads": 3,
+        "d_v": 3,
+        "W": 6
+      },
+      "layer_breakdown": {
+        "obs_proj": 63,
+        "surprise": 18,
+        "metric_attn": 171,
+        "membrane": 180,
+        "phenotype_head": 64,
+        "flux_head": 64,
+        "total": 560
+      },
+      "P_explicit": 560,
+      "P_closed_form": 560,
+      "sweep_total_configs": 30,
+      "sweep_viable_in_300_1200": 22,
+      "sweep_samples": [
+        {
+          "K": 4,
+          "M": 4,
+          "M_in": 6,
+          "d_h": 6,
+          "C_heads": 2,
+          "P": 320,
+          "in_budget_300_1200": true,
+          "W_invariant": true
+        },
+        {
+          "K": 4,
+          "M": 4,
+          "M_in": 6,
+          "d_h": 9,
+          "C_heads": 3,
+          "P": 560,
+          "in_budget_300_1200": true,
+          "W_invariant": true
+        },
+        {
+          "K": 4,
+          "M": 4,
+          "M_in": 6,
+          "d_h": 12,
+          "C_heads": 3,
+          "P": 833,
+          "in_budget_300_1200": true,
+          "W_invariant": true
+        },
+        {
+          "K": 4,
+          "M": 4,
+          "M_in": 6,
+          "d_h": 12,
+          "C_heads": 4,
+          "P": 872,
+          "in_budget_300_1200": true,
+          "W_invariant": true
+        },
+        {
+          "K": 4,
+          "M": 4,
+          "M_in": 6,
+          "d_h": 16,
+          "C_heads": 4,
+          "P": 1332,
+          "in_budget_300_1200": false,
+          "W_invariant": true
+        }
+      ]
+    },
+    "radial_mcts_five_checks": {
+      "n_shells": 50,
+      "n_steps": 120,
+      "check1_metabolic_zoning": {
+        "rim_O2": 0.9663516181501751,
+        "core_O2": 0.09473048856837281,
+        "rim_Lactate": 0.06167285096192423,
+        "core_Lactate": 0.8607555593861286,
+        "zone_shell_counts": {
+          "Proliferating": 4,
+          "Quiescent": 4,
+          "Hypoxic": 14,
+          "Necrotic": 28
+        },
+        "passed": true
+      },
+      "check2_michaelis_menten_positivity": {
+        "min_concentration_all_shells_steps": 0.0,
+        "uptake_at_zero_conc": [
+          -0.0,
+          -0.0
+        ],
+        "secretion_at_zero_conc": [
+          0.10462907998966059,
+          0.04245799423273735
+        ],
+        "passed": true
+      },
+      "check3_stationary_differentiation_S0": {
+        "normoxic_S_max": 0.0,
+        "hypoxic_S_max": 0.0,
+        "pi_l2_separation": 1.3157823251712033,
+        "h_l2_separation": 2.024772642957073,
+        "normoxic_top_phenotype": 0,
+        "hypoxic_top_phenotype": 2,
+        "passed": true
+      },
+      "check4_hypoxia_hysteresis_vs_markov_collapse": {
+        "tan_h_l2_gap": 2.0667669318774506,
+        "tan_pi_l2_gap": 1.1204244275675384,
+        "tan_hypoxic_prob_primed": 0.9971782135026598,
+        "tan_hypoxic_prob_normoxic": 0.08244441023618526,
+        "markov_ablation_pi_l2_gap": 0.0,
+        "passed": true
+      },
+      "check5_surprise_gate_homeostasis": {
+        "max_S_under_subthreshold_noise": 0.0,
+        "max_gate_abs_under_subthreshold_noise": 0.0,
+        "passed": true
+      }
+    }
+  }
+}

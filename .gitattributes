@@ -1,0 +1,34 @@
+# Enforce LF line endings across platforms so SHA-256 digests and Lean 4 / shell checks
+# match bit-for-bit on Windows, macOS, and Linux clones.
+* text=auto eol=lf
+
+*.lean text eol=lf
+lean-toolchain text eol=lf
+*.toml text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.cff text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.vtk text eol=lf
+*.cu text eol=lf
+
+# Preserve exact raw bytes of SHA-256-verified real wet-lab datasets (no EOL rewriting)
+data/** -text -eol
+wetlab_extra/data_real/** -text -eol
+
+# Binary assets
+*.png binary
+*.gif binary
+*.pdf binary
+*.pt binary
+*.npz binary
+*.olean binary

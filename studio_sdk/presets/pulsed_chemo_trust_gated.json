@@ -1,0 +1,68 @@
+{
+  "name": "pulsed_chemo_trust_gated",
+  "description": "Multi-pulse chemotherapy and hypoxia challenge with per-step TriModalTrustMonitor verification.",
+  "backend": "2d_m3",
+  "L": 1.0,
+  "G": 64,
+  "dt": 0.25,
+  "M_pde": 4,
+  "K_rb": 12,
+  "M_mech": 5,
+  "latent_integrator": "exp_euler",
+  "lambda_max": 4.0,
+  "n_steps": 28,
+  "seed": 20261226,
+  "c_ext": 1.0,
+  "p_ext": 0.0,
+  "rho_seal": 120.0,
+  "r_eq": 0.035,
+  "r_cut": 0.055,
+  "w_init": 0.65,
+  "l0_um": 550.0,
+  "init_mode": "disk",
+  "n_cells": 240,
+  "init_radius": 0.25,
+  "max_cells": 2048,
+  "model_name": "M3",
+  "checkpoint_path": "results/checkpoints/step1_M3_best.pt",
+  "enable_trust_monitor": true,
+  "tau_cons": 1e-06,
+  "tau_ood": 3.0,
+  "tau_ens": 0.25,
+  "tme_params": {},
+  "scratch_params": {},
+  "events": [
+    {
+      "step": 4,
+      "event_type": "drug_pulse",
+      "params": {
+        "p_ext": 1.1,
+        "duration_steps": 4
+      }
+    },
+    {
+      "step": 4,
+      "event_type": "hypoxia_step",
+      "params": {
+        "c_ext": 0.42,
+        "duration_steps": 5
+      }
+    },
+    {
+      "step": 14,
+      "event_type": "drug_pulse",
+      "params": {
+        "p_ext": 1.1,
+        "duration_steps": 4
+      }
+    },
+    {
+      "step": 14,
+      "event_type": "hypoxia_step",
+      "params": {
+        "c_ext": 0.4,
+        "duration_steps": 5
+      }
+    }
+  ]
+}

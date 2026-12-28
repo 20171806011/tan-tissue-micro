@@ -1,0 +1,565 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_suite": "tan-tissue-micro/benchmarks_sota",
+  "mode": "full",
+  "sim_config": {
+    "M_mech": 5,
+    "dt": 0.25,
+    "M_pde": 4,
+    "K_rb": 12,
+    "W": 5
+  },
+  "pareto_objectives": [
+    "trainable_params (min)",
+    "B1_ood_nrmse (min)",
+    "R_cons_overall_max (min)"
+  ],
+  "pareto_frontier_models": [
+    "HandTunedABM",
+    "M3TANCell"
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "model_id": "M0MarkovMLP",
+      "composite_score": 79.1183030913252,
+      "pareto_optimal": false,
+      "conservation_certified": true,
+      "R_cons_overall_max": 0.0,
+      "task_scores": {
+        "S_B1": 0.821972862234372,
+        "S_B2": 0.8655581121385272,
+        "S_B3": 0.6458333333333333,
+        "S_B4": 1.0,
+        "S_B5": 0.622550846860028
+      }
+    },
+    {
+      "rank": 2,
+      "model_id": "HandTunedABM",
+      "composite_score": 78.70344852451505,
+      "pareto_optimal": true,
+      "conservation_certified": true,
+      "R_cons_overall_max": 0.0,
+      "task_scores": {
+        "S_B1": 0.6387367938689349,
+        "S_B2": 0.7919973446422466,
+        "S_B3": 0.7707757846112502,
+        "S_B4": 1.0,
+        "S_B5": 0.733662503103321
+      }
+    },
+    {
+      "rank": 3,
+      "model_id": "M3TANCell",
+      "composite_score": 77.8036708011604,
+      "pareto_optimal": true,
+      "conservation_certified": true,
+      "R_cons_overall_max": 0.0,
+      "task_scores": {
+        "S_B1": 0.8256926417259087,
+        "S_B2": 0.9584155383621082,
+        "S_B3": 0.4778916142019872,
+        "S_B4": 1.0,
+        "S_B5": 0.6281837457680159
+      }
+    },
+    {
+      "rank": 4,
+      "model_id": "M2NoMetricTAN",
+      "composite_score": 73.16148968750046,
+      "pareto_optimal": false,
+      "conservation_certified": true,
+      "R_cons_overall_max": 0.0,
+      "task_scores": {
+        "S_B1": 0.7468104030451811,
+        "S_B2": 0.860230408672815,
+        "S_B3": 0.4583333333333333,
+        "S_B4": 1.0,
+        "S_B5": 0.5927003393236938
+      }
+    },
+    {
+      "rank": 5,
+      "model_id": "M1OverparamMLP",
+      "composite_score": 34.98754195429258,
+      "pareto_optimal": false,
+      "conservation_certified": false,
+      "R_cons_overall_max": 1.0,
+      "task_scores": {
+        "S_B1": 0.5579170549248482,
+        "S_B2": 0.4237790209105272,
+        "S_B3": 0.4895833333333333,
+        "S_B4": 0.0,
+        "S_B5": 0.27809768854591993
+      }
+    },
+    {
+      "rank": 6,
+      "model_id": "ParticleNCA",
+      "composite_score": 34.76013335387241,
+      "pareto_optimal": false,
+      "conservation_certified": false,
+      "R_cons_overall_max": 39.36200105485026,
+      "task_scores": {
+        "S_B1": 0.629575005771606,
+        "S_B2": 0.614930719576817,
+        "S_B3": 6.215411936591632e-35,
+        "S_B4": 0.0,
+        "S_B5": 0.4935009423451979
+      }
+    }
+  ],
+  "models": {
+    "M3TANCell": {
+      "metadata": {
+        "display_name": "M3 TAN-Cell",
+        "category": "physics_locked_tan",
+        "trainable_params": 578,
+        "fp32_bytes": 2312,
+        "smem_128kb_pct": 1.763916015625,
+        "supports_grad": true,
+        "has_physics_locks": true,
+        "has_memory": true,
+        "source": "results/checkpoints/step1_M3_best.pt"
+      },
+      "B1_ood_forecast": {
+        "ood_nrmse_mean": 0.21110441036478703,
+        "ood_nrmse_std": 0.0006435781406179597,
+        "ood_growth_nrmse_mean": 0.09835022833835745,
+        "ood_profile_nrmse_mean": 0.28188146085288907,
+        "R_cons_max": 0.0,
+        "seeds": [
+          20261225,
+          20261226,
+          20261227
+        ]
+      },
+      "B2_zoning_bandpass": {
+        "intermediate_shell_hit_rate": 1.0,
+        "spatial_shell_hit_rate": 1.0,
+        "bandpass_probe_hit": true,
+        "zoning_order_error": 0.09071346443986288,
+        "quiesc_nrmse_vs_gt": 0.6558161735895394,
+        "r_mean_prol": 0.5055640443912658,
+        "r_mean_quiesc": 0.3657202908310227,
+        "r_mean_necr": 0.18822266190697998,
+        "R_cons_max": 0.0
+      },
+      "B3_wedge_closure": {
+        "angular_gap_fill_fraction": 0.375,
+        "edge_proliferation_burst_ratio": 0.8711748426059617,
+        "R_cons_max": 0.0,
+        "conservation_breach_steps": 0,
+        "n_healed": 1758,
+        "final_sector_density_ratio": 0.41092327698309494
+      },
+      "B4_adversarial_audit": {
+        "conservation_violation_rate": 0.0,
+        "max_c_over_cext": 1.0,
+        "max_abs_z": 1.6782034635543823,
+        "R_cons_max": 0.0,
+        "neg_vmax_frac_mean": 0.0,
+        "nonfinite_collapse": false
+      },
+      "B5_silicon_throughput": {
+        "N": 10000,
+        "trainable_params": 578,
+        "fp32_bytes": 2312,
+        "smem_128kb_pct": 1.763916015625,
+        "ms_per_step": 46.670270001050085,
+        "cpu_cells_per_sec": 214269.1696400085,
+        "cross_step_nan_count": 0
+      },
+      "summary": {
+        "composite_score": 77.8036708011604,
+        "rank": 3,
+        "pareto_optimal": true,
+        "conservation_certified": true,
+        "R_cons_overall_max": 0.0,
+        "task_scores": {
+          "S_B1": 0.8256926417259087,
+          "S_B2": 0.9584155383621082,
+          "S_B3": 0.4778916142019872,
+          "S_B4": 1.0,
+          "S_B5": 0.6281837457680159
+        }
+      }
+    },
+    "M0MarkovMLP": {
+      "metadata": {
+        "display_name": "M0 Markov-MLP",
+        "category": "ablation",
+        "trainable_params": 588,
+        "fp32_bytes": 2352,
+        "smem_128kb_pct": 1.79443359375,
+        "supports_grad": true,
+        "has_physics_locks": true,
+        "has_memory": false,
+        "source": "results/checkpoints/step1_M0_best.pt"
+      },
+      "B1_ood_forecast": {
+        "ood_nrmse_mean": 0.21658517688977738,
+        "ood_nrmse_std": 0.0012287665406377126,
+        "ood_growth_nrmse_mean": 0.07804817963959065,
+        "ood_profile_nrmse_mean": 0.29618626910318585,
+        "R_cons_max": 0.0,
+        "seeds": [
+          20261225,
+          20261226,
+          20261227
+        ]
+      },
+      "B2_zoning_bandpass": {
+        "intermediate_shell_hit_rate": 0.8,
+        "spatial_shell_hit_rate": 1.0,
+        "bandpass_probe_hit": false,
+        "zoning_order_error": 0.07397978246639313,
+        "quiesc_nrmse_vs_gt": 0.6014242525187887,
+        "r_mean_prol": 0.474282561818487,
+        "r_mean_quiesc": 0.3709259769465241,
+        "r_mean_necr": 0.16429340025500447,
+        "R_cons_max": 0.0
+      },
+      "B3_wedge_closure": {
+        "angular_gap_fill_fraction": 0.625,
+        "edge_proliferation_burst_ratio": 1.0,
+        "R_cons_max": 0.0,
+        "conservation_breach_steps": 0,
+        "n_healed": 1760,
+        "final_sector_density_ratio": 0.49111807732497387
+      },
+      "B4_adversarial_audit": {
+        "conservation_violation_rate": 0.0,
+        "max_c_over_cext": 1.0,
+        "max_abs_z": 0.0,
+        "R_cons_max": 0.0,
+        "neg_vmax_frac_mean": 0.0,
+        "nonfinite_collapse": false
+      },
+      "B5_silicon_throughput": {
+        "N": 10000,
+        "trainable_params": 588,
+        "fp32_bytes": 2352,
+        "smem_128kb_pct": 1.79443359375,
+        "ms_per_step": 47.49639000510797,
+        "cpu_cells_per_sec": 210542.31698292345,
+        "cross_step_nan_count": 0
+      },
+      "summary": {
+        "composite_score": 79.1183030913252,
+        "rank": 1,
+        "pareto_optimal": false,
+        "conservation_certified": true,
+        "R_cons_overall_max": 0.0,
+        "task_scores": {
+          "S_B1": 0.821972862234372,
+          "S_B2": 0.8655581121385272,
+          "S_B3": 0.6458333333333333,
+          "S_B4": 1.0,
+          "S_B5": 0.622550846860028
+        }
+      }
+    },
+    "M2NoMetricTAN": {
+      "metadata": {
+        "display_name": "M2 No-Metric TAN",
+        "category": "ablation",
+        "trainable_params": 578,
+        "fp32_bytes": 2312,
+        "smem_128kb_pct": 1.763916015625,
+        "supports_grad": true,
+        "has_physics_locks": true,
+        "has_memory": true,
+        "source": "results/checkpoints/step1_M2_best.pt"
+      },
+      "B1_ood_forecast": {
+        "ood_nrmse_mean": 0.3390279459450718,
+        "ood_nrmse_std": 0.00033800019684551003,
+        "ood_growth_nrmse_mean": 0.23083318985152193,
+        "ood_profile_nrmse_mean": 0.4202327184588858,
+        "R_cons_max": 0.0,
+        "seeds": [
+          20261225,
+          20261226,
+          20261227
+        ]
+      },
+      "B2_zoning_bandpass": {
+        "intermediate_shell_hit_rate": 0.8,
+        "spatial_shell_hit_rate": 1.0,
+        "bandpass_probe_hit": false,
+        "zoning_order_error": 0.0864123503743923,
+        "quiesc_nrmse_vs_gt": 0.9195416997666609,
+        "r_mean_prol": 0.4917335671869289,
+        "r_mean_quiesc": 0.3681735021931018,
+        "r_mean_necr": 0.16065902366851578,
+        "R_cons_max": 0.0
+      },
+      "B3_wedge_closure": {
+        "angular_gap_fill_fraction": 0.25,
+        "edge_proliferation_burst_ratio": 1.0,
+        "R_cons_max": 0.0,
+        "conservation_breach_steps": 0,
+        "n_healed": 1287,
+        "final_sector_density_ratio": 0.24161073825503357
+      },
+      "B4_adversarial_audit": {
+        "conservation_violation_rate": 0.0,
+        "max_c_over_cext": 1.0,
+        "max_abs_z": 1.6721223592758179,
+        "R_cons_max": 0.0,
+        "neg_vmax_frac_mean": 0.0,
+        "nonfinite_collapse": false
+      },
+      "B5_silicon_throughput": {
+        "N": 10000,
+        "trainable_params": 578,
+        "fp32_bytes": 2312,
+        "smem_128kb_pct": 1.763916015625,
+        "ms_per_step": 52.789729996584356,
+        "cpu_cells_per_sec": 189430.785128983,
+        "cross_step_nan_count": 0
+      },
+      "summary": {
+        "composite_score": 73.16148968750046,
+        "rank": 4,
+        "pareto_optimal": false,
+        "conservation_certified": true,
+        "R_cons_overall_max": 0.0,
+        "task_scores": {
+          "S_B1": 0.7468104030451811,
+          "S_B2": 0.860230408672815,
+          "S_B3": 0.4583333333333333,
+          "S_B4": 1.0,
+          "S_B5": 0.5927003393236938
+        }
+      }
+    },
+    "M1OverparamMLP": {
+      "metadata": {
+        "display_name": "M1 Overparam-MLP",
+        "category": "blackbox_mlp",
+        "trainable_params": 68360,
+        "fp32_bytes": 273440,
+        "smem_128kb_pct": 208.6181640625,
+        "supports_grad": true,
+        "has_physics_locks": false,
+        "has_memory": true,
+        "source": "results/checkpoints/step1_M1_best.pt"
+      },
+      "B1_ood_forecast": {
+        "ood_nrmse_mean": 0.7923811275758554,
+        "ood_nrmse_std": 0.0005876975430874899,
+        "ood_growth_nrmse_mean": 0.7352935117144422,
+        "ood_profile_nrmse_mean": 0.845623400065903,
+        "R_cons_max": 1.0,
+        "seeds": [
+          20261225,
+          20261226,
+          20261227
+        ]
+      },
+      "B2_zoning_bandpass": {
+        "intermediate_shell_hit_rate": 0.2,
+        "spatial_shell_hit_rate": 0.25,
+        "bandpass_probe_hit": false,
+        "zoning_order_error": 0.5442631168440328,
+        "quiesc_nrmse_vs_gt": 2.2619763636330745,
+        "r_mean_prol": 0.28128301901481395,
+        "r_mean_quiesc": 0.26745142200701966,
+        "r_mean_necr": 0.6148739399015435,
+        "R_cons_max": 1.0
+      },
+      "B3_wedge_closure": {
+        "angular_gap_fill_fraction": 0.3125,
+        "edge_proliferation_burst_ratio": 1.0,
+        "R_cons_max": 0.0,
+        "conservation_breach_steps": 0,
+        "n_healed": 981,
+        "final_sector_density_ratio": 0.14107883817427386
+      },
+      "B4_adversarial_audit": {
+        "conservation_violation_rate": 1.0,
+        "max_c_over_cext": 10000.0,
+        "max_abs_z": 10000.0,
+        "R_cons_max": 0.43226188128574244,
+        "neg_vmax_frac_mean": 0.0,
+        "nonfinite_collapse": true
+      },
+      "B5_silicon_throughput": {
+        "N": 10000,
+        "trainable_params": 68360,
+        "fp32_bytes": 273440,
+        "smem_128kb_pct": 208.6181640625,
+        "ms_per_step": 597.7694500004873,
+        "cpu_cells_per_sec": 16728.85758881095,
+        "cross_step_nan_count": 0
+      },
+      "summary": {
+        "composite_score": 34.98754195429258,
+        "rank": 5,
+        "pareto_optimal": false,
+        "conservation_certified": false,
+        "R_cons_overall_max": 1.0,
+        "task_scores": {
+          "S_B1": 0.5579170549248482,
+          "S_B2": 0.4237790209105272,
+          "S_B3": 0.4895833333333333,
+          "S_B4": 0.0,
+          "S_B5": 0.27809768854591993
+        }
+      }
+    },
+    "HandTunedABM": {
+      "metadata": {
+        "display_name": "Hand-Tuned ABM",
+        "category": "mechanistic_abm",
+        "trainable_params": 14,
+        "fp32_bytes": 56,
+        "smem_128kb_pct": 0.042724609375,
+        "supports_grad": false,
+        "has_physics_locks": true,
+        "has_memory": false,
+        "source": "benchmarks_sota/cache/hand_tuned_abm_full.json"
+      },
+      "B1_ood_forecast": {
+        "ood_nrmse_mean": 0.5655900984548484,
+        "ood_nrmse_std": 0.0025587630773464317,
+        "ood_growth_nrmse_mean": 0.6305038015925246,
+        "ood_profile_nrmse_mean": 0.49218477912354636,
+        "R_cons_max": 0.0,
+        "seeds": [
+          20261225,
+          20261226,
+          20261227
+        ]
+      },
+      "B2_zoning_bandpass": {
+        "intermediate_shell_hit_rate": 0.6,
+        "spatial_shell_hit_rate": 0.75,
+        "bandpass_probe_hit": false,
+        "zoning_order_error": 0.016265647457045704,
+        "quiesc_nrmse_vs_gt": 0.1969900845780892,
+        "r_mean_prol": 0.39715138033606806,
+        "r_mean_quiesc": 0.39833360905430343,
+        "r_mean_necr": 0.18532226103198,
+        "R_cons_max": 0.0
+      },
+      "B3_wedge_closure": {
+        "angular_gap_fill_fraction": 0.9375,
+        "edge_proliferation_burst_ratio": 0.9060773538337507,
+        "R_cons_max": 0.0,
+        "conservation_breach_steps": 0,
+        "n_healed": 2404,
+        "final_sector_density_ratio": 0.6442234123947972
+      },
+      "B4_adversarial_audit": {
+        "conservation_violation_rate": 0.0,
+        "max_c_over_cext": 1.0,
+        "max_abs_z": 0.0,
+        "R_cons_max": 0.0,
+        "neg_vmax_frac_mean": 0.0,
+        "nonfinite_collapse": false
+      },
+      "B5_silicon_throughput": {
+        "N": 10000,
+        "trainable_params": 14,
+        "fp32_bytes": 56,
+        "smem_128kb_pct": 0.042724609375,
+        "ms_per_step": 43.70025000534952,
+        "cpu_cells_per_sec": 228831.6428115597,
+        "cross_step_nan_count": 0
+      },
+      "summary": {
+        "composite_score": 78.70344852451505,
+        "rank": 2,
+        "pareto_optimal": true,
+        "conservation_certified": true,
+        "R_cons_overall_max": 0.0,
+        "task_scores": {
+          "S_B1": 0.6387367938689349,
+          "S_B2": 0.7919973446422466,
+          "S_B3": 0.7707757846112502,
+          "S_B4": 1.0,
+          "S_B5": 0.733662503103321
+        }
+      }
+    },
+    "ParticleNCA": {
+      "metadata": {
+        "display_name": "ParticleNCA",
+        "category": "particle_nca",
+        "trainable_params": 6792,
+        "fp32_bytes": 27168,
+        "smem_128kb_pct": 20.7275390625,
+        "supports_grad": true,
+        "has_physics_locks": false,
+        "has_memory": true,
+        "source": "benchmarks_sota/cache/particle_nca_full.pt"
+      },
+      "B1_ood_forecast": {
+        "ood_nrmse_mean": 0.5883730942819144,
+        "ood_nrmse_std": 0.0036943348948740248,
+        "ood_growth_nrmse_mean": 0.6375414118231612,
+        "ood_profile_nrmse_mean": 0.5346928738204233,
+        "R_cons_max": 12.503398440165268,
+        "seeds": [
+          20261225,
+          20261226,
+          20261227
+        ]
+      },
+      "B2_zoning_bandpass": {
+        "intermediate_shell_hit_rate": 0.4,
+        "spatial_shell_hit_rate": 0.5,
+        "bandpass_probe_hit": false,
+        "zoning_order_error": 0.20502044415979653,
+        "quiesc_nrmse_vs_gt": 0.7157863218196256,
+        "r_mean_prol": 0.22199620278562038,
+        "r_mean_quiesc": 0.3185350050257612,
+        "r_mean_necr": 0.20710004472631757,
+        "R_cons_max": 16.73828081034926
+      },
+      "B3_wedge_closure": {
+        "angular_gap_fill_fraction": 0.0,
+        "edge_proliferation_burst_ratio": 1.0,
+        "R_cons_max": 7.766483396232889,
+        "conservation_breach_steps": 50,
+        "n_healed": 980,
+        "final_sector_density_ratio": 0.0
+      },
+      "B4_adversarial_audit": {
+        "conservation_violation_rate": 1.0,
+        "max_c_over_cext": 38.36200205485026,
+        "max_abs_z": 26.955434799194336,
+        "R_cons_max": 39.36200105485026,
+        "neg_vmax_frac_mean": 0.9981025641025639,
+        "nonfinite_collapse": false
+      },
+      "B5_silicon_throughput": {
+        "N": 10000,
+        "trainable_params": 6792,
+        "fp32_bytes": 27168,
+        "smem_128kb_pct": 20.7275390625,
+        "ms_per_step": 67.88520999252796,
+        "cpu_cells_per_sec": 147307.49158912062,
+        "cross_step_nan_count": 0
+      },
+      "summary": {
+        "composite_score": 34.76013335387241,
+        "rank": 6,
+        "pareto_optimal": false,
+        "conservation_certified": false,
+        "R_cons_overall_max": 39.36200105485026,
+        "task_scores": {
+          "S_B1": 0.629575005771606,
+          "S_B2": 0.614930719576817,
+          "S_B3": 6.215411936591632e-35,
+          "S_B4": 0.0,
+          "S_B5": 0.4935009423451979
+        }
+      }
+    }
+  }
+}

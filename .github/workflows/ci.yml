@@ -1,0 +1,411 @@
+name: TAN-Cell CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tan-cell-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-and-web:
+    name: Core Python Suite, CLIs, Web Parity & Hygiene (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    env:
+      NUMBA_THREADING_LAYER: workqueue
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install -e . --no-build-isolation
+          pip install pytest pyyaml psutil
+
+      - name: Run full core pytest suite (68 tests)
+        run: python -m pytest tests/ -v
+
+      - name: Verify turnkey CLIs (tan-tissue, tan-studio, tan-spatial)
+        run: |
+          tan-tissue info
+          tan-tissue verify
+          tan-tissue studio
+          tan-tissue weblab
+          tan-studio doctor
+          tan-studio list-presets
+          tan-spatial --help
+
+      - name: Verify browser JS vs PyTorch equivalence (< 1e-5)
+        run: python demo_web/test_web_equivalence.py
+
+      - name: Root governance, zero-leak path hygiene & strict finite-JSON audit
+        run: |
+          python - <<'PY'
+          import glob
+          import json
+          import math
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          governance_files = [
+              Path("README.md"),
+              Path("CITATION.cff"),
+              Path("CONTRIBUTING.md"),
+              Path("REPRODUCIBILITY.md"),
+              Path("CHANGELOG.md"),
+              Path(".github/workflows/ci.yml"),
+              Path(".github/workflows/lean4-verify.yml"),
+              Path("pyproject.toml"),
+              Path("src/tan_tissue/cli.py"),
+              Path("tests/test_cli_and_diagnostics.py"),
+          ]
+
+          bs = chr(92)
+          win_drive_re = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:(?:/|" + bs + bs + r")")
+          unix_home_re = re.compile(r"/(?:" + "Us" + "ers|" + "ho" + r"me)/[^\s\"'`<>|]+")
+          unc_users_re = re.compile(bs * 4 + "Us" + "ers" + bs * 4)
+
+          generic_os_words = {"runner", "root", "ubuntu", "user"}
+          candidate_users = [
+              "\u674e\u5219\u5f90",
+              "qaz" + "wsx",
+          ]
+          for env_key in ("USER", "USERNAME"):
+              val = os.environ.get(env_key, "").strip()
+              if val and len(val) >= 3 and val.lower() not in generic_os_words:
+                  candidate_users.append(val)
+
+          ascii_user_patterns = []
+          non_ascii_tokens = []
+          for tok in sorted(set(candidate_users)):
+              if tok.isascii():
+                  ascii_user_patterns.append(
+                      (tok, re.compile(r"(?<![A-Za-z0-9_])" + re.escape(tok) + r"(?![A-Za-z0-9_])", re.IGNORECASE))
+                  )
+              else:
+                  non_ascii_tokens.append(tok)
+
+          failures = []
+          for path in governance_files:
+              if not path.is_file():
+                  failures.append(f"Missing governance/integrated file: {path.as_posix()}")
+                  continue
+              raw = path.read_bytes()
+              if len(raw) == 0:
+                  failures.append(f"Empty file: {path.as_posix()}")
+                  continue
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  failures.append(f"UTF-8 BOM detected in {path.as_posix()}")
+                  continue
+              try:
+                  text = raw.decode("utf-8", errors="strict")
+              except UnicodeDecodeError as exc:
+                  failures.append(f"Invalid UTF-8 in {path.as_posix()}: {exc}")
+                  continue
+
+              if path.suffix.lower() in {".cff", ".yml", ".yaml"} and "\t" in text:
+                  failures.append(f"Tab character detected in YAML file {path.as_posix()}")
+
+              for lineno, line in enumerate(text.splitlines(), 1):
+                  if win_drive_re.search(line):
+                      failures.append(f"{path.as_posix()}:{lineno}: Windows drive-letter path pattern detected")
+                  if unix_home_re.search(line):
+                      failures.append(f"{path.as_posix()}:{lineno}: Unix home/user path pattern detected")
+                  if unc_users_re.search(line):
+                      failures.append(f"{path.as_posix()}:{lineno}: UNC user path pattern detected")
+                  for tok, pat in ascii_user_patterns:
+                      if pat.search(line):
+                          failures.append(f"{path.as_posix()}:{lineno}: local user token leak detected")
+                  for tok in non_ascii_tokens:
+                      if tok in line:
+                          failures.append(f"{path.as_posix()}:{lineno}: non-ASCII personal identifier leak detected")
+
+          json_globs = [
+              "results/*.json",
+              "data/**/*.json",
+              "demo_web/*.json",
+              "web_lab/*.json",
+              "docs/*.json",
+              "formal_lean4/*.json",
+              "studio_sdk/presets/*.json",
+              "studio_sdk/sample_outputs/*.json",
+              "benchmarks_sota/*.json",
+              "spatial_omics_bridge/*.json",
+              "immune_tme_demo/*.json",
+              "wetlab_extra/**/*.json",
+              "experiments_extended/*.json",
+              "research_phase1b_metabolism/*.json",
+              "research_phase2_ecm_vascular/*.json",
+              "research_phase3_cardiac_bocf/*.json",
+              "research_phase3a_liver_pk/*.json",
+              "research_million_cell_scale/*.json",
+              "research_virtual_clinical_trial/*.json",
+              "research_fm_distillation/*.json",
+              "research_organoid_morphogenesis/*.json",
+              "research_evolutionary_resistance/*.json",
+          ]
+          json_paths = sorted({Path(p) for pat in json_globs for p in glob.glob(pat, recursive=True) if Path(p).is_file()})
+          if not json_paths:
+              failures.append("No JSON files matched for finiteness check")
+
+          def _reject_nonfinite(val: str):
+              raise ValueError(f"Non-finite JSON constant '{val}'")
+
+          def _assert_finite(obj, loc: str = "$") -> None:
+              if isinstance(obj, float):
+                  if not math.isfinite(obj):
+                      raise ValueError(f"Non-finite float at {loc}: {obj}")
+              elif isinstance(obj, dict):
+                  for k, v in obj.items():
+                      _assert_finite(v, f"{loc}.{k}")
+              elif isinstance(obj, list):
+                  for idx, v in enumerate(obj):
+                      _assert_finite(v, f"{loc}[{idx}]")
+
+          for jp in json_paths:
+              raw = jp.read_bytes()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  failures.append(f"{jp.as_posix()}: UTF-8 BOM detected")
+                  continue
+              try:
+                  data = json.loads(raw.decode("utf-8", errors="strict"), parse_constant=_reject_nonfinite)
+                  _assert_finite(data)
+                  json.dumps(data, allow_nan=False)
+              except Exception as exc:
+                  failures.append(f"{jp.as_posix()}: strict finite JSON check failed ({exc})")
+
+          if failures:
+              for item in failures:
+                  print("FAIL:", item)
+              sys.exit(1)
+          print(
+              f"PASS: audited {len(governance_files)} root/integrated files (0 BOM, 0 leaks) "
+              f"and {len(json_paths)} JSON files across all modules (strict allow_nan=False finite)."
+          )
+          PY
+
+  platform-and-web-e2e:
+    name: Platform SDK, 5-Mode WebLab, Deploy & Docs E2E (py3.12)
+    runs-on: ubuntu-latest
+    env:
+      NUMBA_THREADING_LAYER: workqueue
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install package, test tools, and Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install -e . --no-build-isolation
+          pip install pytest pyyaml psutil playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run studio_sdk test suite and doctor
+        run: |
+          python -m pytest studio_sdk/test_studio_sdk.py -v
+          tan-studio doctor
+
+      - name: Run 5-mode web_lab verification suite (incl. Chromium file:// E2E)
+        run: python -m pytest web_lab/test_web_lab.py -v
+
+      - name: Run deploy launcher & kit verification suite
+        run: |
+          python deploy/launch_tan_lab.py --self-test
+          python -m pytest deploy/test_deploy.py -v
+
+      - name: Run Docs Portal v2.1, mobile overflow & isolated wheel packaging suite
+        run: python -m pytest docs/test_docs_and_packaging.py -v
+
+  core-research-suites:
+    name: Immune-TME, Wet-Lab PC-3, Extended E1-E3, SOTA & Spatial Bridge (py3.12)
+    runs-on: ubuntu-latest
+    env:
+      NUMBA_THREADING_LAYER: workqueue
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install -e . --no-build-isolation
+          pip install pytest pyyaml psutil
+
+      - name: Run immune_tme_demo verification suite
+        run: python -m pytest immune_tme_demo/test_immune_tme.py -v
+
+      - name: Run wetlab_extra PC-3 scratch verification suite
+        run: python -m pytest wetlab_extra/test_wetlab_extra.py -v
+
+      - name: Run experiments_extended (E1-E3) verification suite
+        run: python -m pytest experiments_extended/test_extended.py -v
+
+      - name: Run 6-model benchmarks_sota verification suite
+        run: python -m pytest benchmarks_sota/test_benchmarks_sota.py -v
+
+      - name: Run spatial_omics_bridge verification suite
+        run: python -m pytest spatial_omics_bridge/test_spatial_bridge.py -v
+
+  multiphysics-organ-suites:
+    name: Multi-Physics Organ Suites (Phases 1b, 2, 3a Liver, 3b Cardiac) (py3.12)
+    runs-on: ubuntu-latest
+    env:
+      NUMBA_THREADING_LAYER: workqueue
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install -e . --no-build-isolation
+          pip install pytest pyyaml psutil
+
+      - name: Run Phase 1b Warburg metabolism & PK verification suite
+        run: python -m pytest research_phase1b_metabolism/test_phase1b.py -v
+
+      - name: Run Phase 2 3D nematic ECM & vascular advection suite
+        run: python -m pytest research_phase2_ecm_vascular/test_phase2.py -v
+
+      - name: Run Phase 3b Cardiac 4V BOCF electrophysiology suite
+        run: python -m pytest research_phase3_cardiac_bocf/test_cardiac_bocf.py -v
+
+      - name: Run Phase 3a Liver PBPK & hepatic zonation suite
+        run: python -m pytest research_phase3a_liver_pk/test_phase3a.py -v
+
+  frontier-scale-twin-suites:
+    name: Frontier Suites (1M-Cell, Virtual Trial, FM Distill, Organoid, Evolution) (py3.12)
+    runs-on: ubuntu-latest
+    env:
+      NUMBA_THREADING_LAYER: workqueue
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install -e . --no-build-isolation
+          pip install pytest pyyaml psutil
+
+      - name: Run 1M-cell SoA scaling verification suite
+        run: python -m pytest research_million_cell_scale/test_million_scale.py -v
+
+      - name: Run synthetic 100-patient Virtual Clinical Trial suite
+        run: python -m pytest research_virtual_clinical_trial/test_virtual_trial.py -v
+
+      - name: Run FM Distillation & Active Learning verification suite
+        run: python -m pytest research_fm_distillation/test_fm_distillation.py -v
+
+      - name: Run 3D Organoid Morphogenesis verification suite
+        run: python -m pytest research_organoid_morphogenesis/test_organoid.py -v
+
+      - name: Run Clonal Evolution & Adaptive Therapy verification suite
+        run: python -m pytest research_evolutionary_resistance/test_evolution.py -v
+
+  lean4-static-audit:
+    name: Lean 4 Static Integrity Audit (18/18 Modules, Zero sorry/axiom, UTF-8 No-BOM)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 18-module Lean 4 static & certificate audit
+        run: python formal_lean4/ci_verify_lean.py --static-only
+
+  paper-static-qa:
+    name: Paper v2.1 Static, Ground-Truth & Web Parity QA
+    runs-on: ubuntu-latest
+    env:
+      NUMBA_THREADING_LAYER: workqueue
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install package for accounting and parity checks
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install -e . --no-build-isolation
+
+      - name: Run Paper v2.1 static & ground-truth QA gate
+        run: python paper/qa_paper.py --skip-compile

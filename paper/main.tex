@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{siunitx}
+
+\usepackage{amsthm}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\graphicspath{{figures/}}
+\emergencystretch=1.5em
+\setlength{\bibsep}{2pt}
+\renewcommand{\bibfont}{\footnotesize}
+
+% Shared mathematical and stylistic macros
+\newcommand{\TANCell}{\textsc{TAN-Cell}}
+\newcommand{\TAN}{\textsc{Tan}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eg}{\emph{e.g.}}
+\newcommand{\ie}{\emph{i.e.}}
+\newcommand{\cf}{\emph{cf.}}
+
+\title{\textbf{Tiny Shared-Weight Non-Markovian Cellular Micro-Models for\\
+Scalable, Physics-Locked Multicellular Tissue Simulation}}
+
+\author{Li Zexu\\
+School of Physics and Astronomy, University of Leeds\\
+\texttt{correspondence: [correspondence email pending submission]}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+
+\input{sections/01_intro}
+\input{sections/02_formulation}
+\input{sections/03_theory_lean4}
+\input{sections/04_experiments}
+\input{sections/05_redteam_limitations}
+\input{sections/06_conclusion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/appendix}
+
+\end{document}

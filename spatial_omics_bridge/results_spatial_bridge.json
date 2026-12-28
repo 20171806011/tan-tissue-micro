@@ -1,0 +1,934 @@
+{
+  "all_passed": true,
+  "models": {
+    "m3_checkpoint": "results/checkpoints/step1_M3_best.pt",
+    "m3_params": 578,
+    "film_params": 802
+  },
+  "conservation_audit": {
+    "max_R_cons": 0.0,
+    "min_c": 0.024084995147137456,
+    "max_c": 1.0,
+    "min_pH": 6.304569126003843,
+    "max_pH": 7.4,
+    "nan_count": 0
+  },
+  "visium_melanoma_slice": {
+    "dataset_summary": {
+      "sample_id": "visium_melanoma_slice",
+      "platform": "visium",
+      "n_obs": 420,
+      "n_genes": 23,
+      "gene_names": [
+        "VEGFA",
+        "CA9",
+        "LDHA",
+        "SLC2A1",
+        "HIF1A",
+        "MKI67",
+        "TOP2A",
+        "PCNA",
+        "CDK1",
+        "HMGB1",
+        "DDIT3",
+        "HSPA5",
+        "BAX",
+        "CD8A",
+        "CD3E",
+        "GZMB",
+        "IFNG",
+        "PRF1",
+        "COL1A1",
+        "COL3A1",
+        "FAP",
+        "ACTA2",
+        "TGFB1"
+      ],
+      "canonical_genes_present": 23,
+      "panel_coverage": {
+        "hypoxia": 5,
+        "proliferation": 4,
+        "necrosis": 4,
+        "immune": 5,
+        "stroma": 5
+      },
+      "coords_range_um": {
+        "x_min": -378.330571641328,
+        "x_max": 381.2183277790127,
+        "y_min": -376.9715469376064,
+        "y_max": 375.7114022920306
+      },
+      "total_counts_summary": {
+        "min": 191.0,
+        "median": 292.0,
+        "mean": 310.54761904761904,
+        "max": 545.0
+      },
+      "metadata_columns": [
+        "barcode",
+        "in_tissue",
+        "array_row",
+        "array_col",
+        "pxl_row_in_fullres",
+        "pxl_col_in_fullres",
+        "x_um",
+        "y_um",
+        "region",
+        "cell_type_hint"
+      ],
+      "attrs": {
+        "source_format": "visium_2x_headered",
+        "positions_file": "tissue_positions.csv",
+        "expression_file": "spot_gene_expression.csv"
+      }
+    },
+    "biophysical_mapping": {
+      "n_obs": 420,
+      "grid_size": 64,
+      "R_core": 0.5847251453154074,
+      "scale_um_per_unit": 477.459681003895,
+      "c_0_range": [
+        0.25911953163615387,
+        0.8753299808866872
+      ],
+      "pH_0_range": [
+        6.504430512646197,
+        7.29181053113299
+      ],
+      "m3_checkpoint_params": 578,
+      "m3_B_z": 1.375733733177185
+    },
+    "calibrated_params": {
+      "acidosis_severity": 0.36058091659241237,
+      "acid_flux_scale": 1.1252489706736866,
+      "caf_frac": 0.36428571428571427,
+      "stroma_ring_score": 0.7193204961383985,
+      "caf_barrier_base": 20.733483216205457,
+      "caf_rep_base": 2.3037203573561618,
+      "chemokine_base": 1.006102675687697,
+      "tumor_frac": 0.5928571428571429,
+      "cd8_frac": 0.04285714285714286,
+      "mean_hypoxia": 0.500112275227906,
+      "mean_pH_0": 6.825109858960157
+    },
+    "arms": {
+      "untreated_control": {
+        "arm_name": "untreated_control",
+        "display_name": "Untreated Control",
+        "n_seeds": 5,
+        "n_steps": 40,
+        "dt": 0.25,
+        "tumor_survival": 2.0429610506170883,
+        "tumor_survival_mean": 2.0429610506170883,
+        "tumor_survival_std": 0.006024298058888518,
+        "tumor_reduction_pct": -104.29610506170886,
+        "tumor_reduction_pct_mean": -104.29610506170886,
+        "tumor_reduction_pct_std": 0.6024298058888535,
+        "core_tcell_infiltration": 1.0,
+        "core_tcell_infiltration_mean": 1.0,
+        "core_tcell_infiltration_std": 0.0,
+        "mean_tcell_radius": 0.12145963321126388,
+        "mean_c": 0.9289819967711314,
+        "min_c": 0.2912323015797523,
+        "max_c": 1.0,
+        "mean_pH": 7.203936590999495,
+        "min_pH": 6.523451681100143,
+        "max_pH": 7.4,
+        "mean_p_int_tumor": 0.0,
+        "max_R_cons": 0.0,
+        "nan_count": 0,
+        "seed_survivals": [
+          2.034867604378151,
+          2.0415880823261228,
+          2.051702311227402,
+          2.0440676683344265,
+          2.042579586819341
+        ],
+        "seed_reductions_pct": [
+          -103.48676043781508,
+          -104.15880823261227,
+          -105.17023112274022,
+          -104.40676683344266,
+          -104.2579586819341
+        ]
+      },
+      "chemo_monotherapy": {
+        "arm_name": "chemo_monotherapy",
+        "display_name": "Chemo Monotherapy",
+        "n_seeds": 5,
+        "n_steps": 40,
+        "dt": 0.25,
+        "tumor_survival": 0.2758266516187529,
+        "tumor_survival_mean": 0.2758266516187529,
+        "tumor_survival_std": 0.0004984850872406379,
+        "tumor_reduction_pct": 72.41733483812472,
+        "tumor_reduction_pct_mean": 72.41733483812472,
+        "tumor_reduction_pct_std": 0.049848508724064315,
+        "core_tcell_infiltration": 1.0,
+        "core_tcell_infiltration_mean": 1.0,
+        "core_tcell_infiltration_std": 0.0,
+        "mean_tcell_radius": 0.09667088941127802,
+        "mean_c": 0.9887006972589834,
+        "min_c": 0.2912323015797523,
+        "max_c": 1.0,
+        "mean_pH": 7.373893527321225,
+        "min_pH": 6.523451681100143,
+        "max_pH": 7.4,
+        "mean_p_int_tumor": 1.292787894591441,
+        "max_R_cons": 0.0,
+        "nan_count": 0,
+        "seed_survivals": [
+          0.27638264300375204,
+          0.2758797423320927,
+          0.27611149775642,
+          0.27506242316532853,
+          0.27569695183617116
+        ],
+        "seed_reductions_pct": [
+          72.3617356996248,
+          72.41202576679073,
+          72.388850224358,
+          72.49375768346715,
+          72.43030481638289
+        ]
+      },
+      "alkalization_plus_chemo": {
+        "arm_name": "alkalization_plus_chemo",
+        "display_name": "Alkalization + Chemo",
+        "n_seeds": 5,
+        "n_steps": 40,
+        "dt": 0.25,
+        "tumor_survival": 0.15615158261988932,
+        "tumor_survival_mean": 0.15615158261988932,
+        "tumor_survival_std": 0.00013400952744010232,
+        "tumor_reduction_pct": 84.38484173801108,
+        "tumor_reduction_pct_mean": 84.38484173801108,
+        "tumor_reduction_pct_std": 0.013400952744011272,
+        "core_tcell_infiltration": 1.0,
+        "core_tcell_infiltration_mean": 1.0,
+        "core_tcell_infiltration_std": 0.0,
+        "mean_tcell_radius": 0.09582863955870422,
+        "mean_c": 0.990837368085311,
+        "min_c": 0.2912323015797523,
+        "max_c": 1.0,
+        "mean_pH": 7.396700267430505,
+        "min_pH": 6.523451681100143,
+        "max_pH": 7.4,
+        "mean_p_int_tumor": 1.6416933244424274,
+        "max_R_cons": 0.0,
+        "nan_count": 0,
+        "seed_survivals": [
+          0.15637484087739184,
+          0.15604464155105738,
+          0.15608055934282988,
+          0.15617628277030007,
+          0.15608158855786744
+        ],
+        "seed_reductions_pct": [
+          84.36251591226082,
+          84.39553584489427,
+          84.39194406571701,
+          84.38237172296999,
+          84.39184114421326
+        ]
+      },
+      "stromal_priming_plus_chemo": {
+        "arm_name": "stromal_priming_plus_chemo",
+        "display_name": "Stromal Priming + Chemo",
+        "n_seeds": 5,
+        "n_steps": 40,
+        "dt": 0.25,
+        "tumor_survival": 0.21347320419711951,
+        "tumor_survival_mean": 0.21347320419711951,
+        "tumor_survival_std": 0.0011169805453246715,
+        "tumor_reduction_pct": 78.65267958028805,
+        "tumor_reduction_pct_mean": 78.65267958028805,
+        "tumor_reduction_pct_std": 0.11169805453246535,
+        "core_tcell_infiltration": 1.0,
+        "core_tcell_infiltration_mean": 1.0,
+        "core_tcell_infiltration_std": 0.0,
+        "mean_tcell_radius": 0.04953181755387892,
+        "mean_c": 0.9903095643368826,
+        "min_c": 0.2912323015797523,
+        "max_c": 1.0,
+        "mean_pH": 7.380580127517834,
+        "min_pH": 6.523451681100143,
+        "max_pH": 7.4,
+        "mean_p_int_tumor": 1.4017119783136924,
+        "max_R_cons": 0.0,
+        "nan_count": 0,
+        "seed_survivals": [
+          0.21477649555561715,
+          0.213200379208118,
+          0.2142867943258975,
+          0.21320515577669208,
+          0.21189719611927274
+        ],
+        "seed_reductions_pct": [
+          78.52235044443829,
+          78.6799620791882,
+          78.57132056741025,
+          78.67948442233079,
+          78.81028038807273
+        ]
+      }
+    },
+    "ranked_interventions": [
+      "alkalization_plus_chemo",
+      "stromal_priming_plus_chemo",
+      "chemo_monotherapy",
+      "untreated_control"
+    ],
+    "recommended_intervention": "alkalization_plus_chemo",
+    "spatial_correlations": {
+      "untreated_control": {
+        "hypoxia_score": {
+          "pearson": {
+            "r": 0.31587441211133116,
+            "p": 3.482640187314063e-11
+          },
+          "spearman": {
+            "r": 0.32861669931721343,
+            "p": 4.938828196562585e-12
+          }
+        },
+        "stroma_score": {
+          "pearson": {
+            "r": -0.38004327107728425,
+            "p": 7.021635687422795e-16
+          },
+          "spearman": {
+            "r": -0.4051751184206583,
+            "p": 5.027204141005308e-18
+          }
+        },
+        "immune_score": {
+          "pearson": {
+            "r": -0.37948405329316826,
+            "p": 7.800238224303619e-16
+          },
+          "spearman": {
+            "r": -0.41096993585159614,
+            "p": 1.5145219957617798e-18
+          }
+        },
+        "prolif_score": {
+          "pearson": {
+            "r": 0.44935019529963927,
+            "p": 2.90212173634126e-22
+          },
+          "spearman": {
+            "r": 0.5155450346738278,
+            "p": 6.805596875518738e-30
+          }
+        }
+      },
+      "chemo_monotherapy": {
+        "hypoxia_score": {
+          "pearson": {
+            "r": -0.7408855824954256,
+            "p": 2.892098231720904e-74
+          },
+          "spearman": {
+            "r": -0.6600100583660581,
+            "p": 7.075560071990508e-54
+          }
+        },
+        "stroma_score": {
+          "pearson": {
+            "r": 0.8241160386214481,
+            "p": 3.0680687853034928e-105
+          },
+          "spearman": {
+            "r": 0.7044978389090316,
+            "p": 3.1117640757078474e-64
+          }
+        },
+        "immune_score": {
+          "pearson": {
+            "r": 0.8205919860323218,
+            "p": 1.2997146500430547e-103
+          },
+          "spearman": {
+            "r": 0.7210449038826751,
+            "p": 1.3471593678843105e-68
+          }
+        },
+        "prolif_score": {
+          "pearson": {
+            "r": 0.0383319300784641,
+            "p": 0.4333232359052823
+          },
+          "spearman": {
+            "r": -0.029591680548885523,
+            "p": 0.5453291328529957
+          }
+        }
+      },
+      "alkalization_plus_chemo": {
+        "hypoxia_score": {
+          "pearson": {
+            "r": -0.7448963867725856,
+            "p": 1.785655232665579e-75
+          },
+          "spearman": {
+            "r": -0.7720117773591116,
+            "p": 2.7288813957677567e-84
+          }
+        },
+        "stroma_score": {
+          "pearson": {
+            "r": 0.8256161759128844,
+            "p": 6.070268202361639e-106
+          },
+          "spearman": {
+            "r": 0.8003683532530703,
+            "p": 6.392824416328156e-95
+          }
+        },
+        "immune_score": {
+          "pearson": {
+            "r": 0.8223029179608432,
+            "p": 2.1303341685832084e-104
+          },
+          "spearman": {
+            "r": 0.8130456203203953,
+            "p": 3.0242880962296944e-100
+          }
+        },
+        "prolif_score": {
+          "pearson": {
+            "r": 0.005474012920845359,
+            "p": 0.910942039833657
+          },
+          "spearman": {
+            "r": 0.10207622257642474,
+            "p": 0.036512782601043625
+          }
+        }
+      },
+      "stromal_priming_plus_chemo": {
+        "hypoxia_score": {
+          "pearson": {
+            "r": -0.7601668364329515,
+            "p": 2.6990614633541645e-80
+          },
+          "spearman": {
+            "r": -0.715168790370459,
+            "p": 5.183694416389592e-67
+          }
+        },
+        "stroma_score": {
+          "pearson": {
+            "r": 0.8365523924465186,
+            "p": 2.76039783368785e-111
+          },
+          "spearman": {
+            "r": 0.7353721505319312,
+            "p": 1.2234859911972015e-72
+          }
+        },
+        "immune_score": {
+          "pearson": {
+            "r": 0.840072691765354,
+            "p": 4.331967556813318e-113
+          },
+          "spearman": {
+            "r": 0.7587368968833581,
+            "p": 7.903601146712749e-80
+          }
+        },
+        "prolif_score": {
+          "pearson": {
+            "r": 0.07092819986187213,
+            "p": 0.14675437740834818
+          },
+          "spearman": {
+            "r": 0.05566261961895077,
+            "p": 0.2550256495329116
+          }
+        }
+      }
+    },
+    "conservation_audit": {
+      "max_R_cons": 0.0,
+      "min_c": 0.2912323015797523,
+      "max_c": 1.0,
+      "min_pH": 6.523451681100143,
+      "max_pH": 7.4,
+      "nan_count": 0
+    },
+    "artifacts": {
+      "vtk_polydata": "visium_melanoma_slice.vtk",
+      "html_report": "counterfactual_report.html",
+      "figure_png": "fig_spatial_omics_bridge.png"
+    },
+    "alkalization_vs_chemo_reduction_pct": 43.387782977650126,
+    "statistical_separation": {
+      "welch_t": 518.4228541925243,
+      "welch_p": 4.352830066700078e-12,
+      "mwu_u": 25.0,
+      "mwu_p": 0.007936507936507936,
+      "n_seeds": 5,
+      "comparison": "alkalization_plus_chemo vs chemo_monotherapy"
+    }
+  },
+  "merfish_cold_tme": {
+    "dataset_summary": {
+      "sample_id": "merfish_cold_tme",
+      "platform": "merfish",
+      "n_obs": 460,
+      "n_genes": 23,
+      "gene_names": [
+        "VEGFA",
+        "CA9",
+        "LDHA",
+        "SLC2A1",
+        "HIF1A",
+        "MKI67",
+        "TOP2A",
+        "PCNA",
+        "CDK1",
+        "HMGB1",
+        "DDIT3",
+        "HSPA5",
+        "BAX",
+        "CD8A",
+        "CD3E",
+        "GZMB",
+        "IFNG",
+        "PRF1",
+        "COL1A1",
+        "COL3A1",
+        "FAP",
+        "ACTA2",
+        "TGFB1"
+      ],
+      "canonical_genes_present": 23,
+      "panel_coverage": {
+        "hypoxia": 5,
+        "proliferation": 4,
+        "necrosis": 4,
+        "immune": 5,
+        "stroma": 5
+      },
+      "coords_range_um": {
+        "x_min": -375.2470021716863,
+        "x_max": 378.6502193873607,
+        "y_min": -367.9959679103406,
+        "y_max": 377.9966342412906
+      },
+      "total_counts_summary": {
+        "min": 191.0,
+        "median": 279.5,
+        "mean": 307.58478260869566,
+        "max": 440.0
+      },
+      "metadata_columns": [
+        "cell_id",
+        "center_x",
+        "center_y",
+        "x_um",
+        "y_um",
+        "region",
+        "cell_type_hint"
+      ],
+      "attrs": {
+        "source_format": "merfish_tabular",
+        "metadata_file": "cell_metadata.csv",
+        "expression_file": "cell_by_gene.csv"
+      }
+    },
+    "biophysical_mapping": {
+      "n_obs": 460,
+      "grid_size": 64,
+      "R_core": 0.34301290427721426,
+      "scale_um_per_unit": 472.72723781424224,
+      "c_0_range": [
+        0.27768165442858594,
+        0.8250749434036755
+      ],
+      "pH_0_range": [
+        6.528148780658749,
+        7.227595761015808
+      ],
+      "m3_checkpoint_params": 578,
+      "m3_B_z": 1.375733733177185
+    },
+    "calibrated_params": {
+      "acidosis_severity": 0.31533110752076954,
+      "acid_flux_scale": 1.0279618811696545,
+      "caf_frac": 0.25,
+      "stroma_ring_score": 0.7800760095272454,
+      "caf_barrier_base": 16.341368171490416,
+      "caf_rep_base": 1.8157075746100462,
+      "chemokine_base": 0.9944922230100831,
+      "tumor_frac": 0.4782608695652174,
+      "cd8_frac": 0.21739130434782608,
+      "mean_hypoxia": 0.5067941593780284,
+      "mean_pH_0": 6.819057439111956
+    },
+    "arms": {
+      "untreated_control": {
+        "arm_name": "untreated_control",
+        "display_name": "Untreated Control",
+        "n_seeds": 5,
+        "n_steps": 40,
+        "dt": 0.25,
+        "tumor_survival": 1.1253559762063774,
+        "tumor_survival_mean": 1.1253559762063774,
+        "tumor_survival_std": 0.0074922549938095055,
+        "tumor_reduction_pct": -12.535597620637727,
+        "tumor_reduction_pct_mean": -12.535597620637727,
+        "tumor_reduction_pct_std": 0.7492254993809505,
+        "core_tcell_infiltration": 0.0,
+        "core_tcell_infiltration_mean": 0.0,
+        "core_tcell_infiltration_std": 0.0,
+        "mean_tcell_radius": 0.9190151112189036,
+        "mean_c": 0.9369041675706942,
+        "min_c": 0.26746503637472274,
+        "max_c": 1.0,
+        "mean_pH": 7.2748926805910825,
+        "min_pH": 6.304569126003843,
+        "max_pH": 7.4,
+        "mean_p_int_tumor": 0.0,
+        "max_R_cons": 0.0,
+        "nan_count": 0,
+        "seed_survivals": [
+          1.1285010773694726,
+          1.1299338955646223,
+          1.1274703433347193,
+          1.1120459509510097,
+          1.1288286138120625
+        ],
+        "seed_reductions_pct": [
+          -12.850107736947258,
+          -12.993389556462231,
+          -12.74703433347193,
+          -11.204595095100967,
+          -12.882861381206245
+        ]
+      },
+      "chemo_monotherapy": {
+        "arm_name": "chemo_monotherapy",
+        "display_name": "Chemo Monotherapy",
+        "n_seeds": 5,
+        "n_steps": 40,
+        "dt": 0.25,
+        "tumor_survival": 0.589787662067318,
+        "tumor_survival_mean": 0.589787662067318,
+        "tumor_survival_std": 0.00115502018243919,
+        "tumor_reduction_pct": 41.021233793268195,
+        "tumor_reduction_pct_mean": 41.021233793268195,
+        "tumor_reduction_pct_std": 0.11550201824391781,
+        "core_tcell_infiltration": 0.0,
+        "core_tcell_infiltration_mean": 0.0,
+        "core_tcell_infiltration_std": 0.0,
+        "mean_tcell_radius": 0.9199815276554768,
+        "mean_c": 0.9691493079814707,
+        "min_c": 0.2729508940308558,
+        "max_c": 1.0,
+        "mean_pH": 7.338452078437482,
+        "min_pH": 6.318299396286697,
+        "max_pH": 7.4,
+        "mean_p_int_tumor": 0.38881854098878943,
+        "max_R_cons": 0.0,
+        "nan_count": 0,
+        "seed_survivals": [
+          0.5886224342474227,
+          0.5914361805082382,
+          0.5900286416292231,
+          0.5887397563265618,
+          0.5901112976251446
+        ],
+        "seed_reductions_pct": [
+          41.13775657525773,
+          40.85638194917618,
+          40.99713583707769,
+          41.12602436734382,
+          40.98887023748554
+        ]
+      },
+      "alkalization_plus_chemo": {
+        "arm_name": "alkalization_plus_chemo",
+        "display_name": "Alkalization + Chemo",
+        "n_seeds": 5,
+        "n_steps": 40,
+        "dt": 0.25,
+        "tumor_survival": 0.3863640814139648,
+        "tumor_survival_mean": 0.3863640814139648,
+        "tumor_survival_std": 0.0014735021129214127,
+        "tumor_reduction_pct": 61.36359185860351,
+        "tumor_reduction_pct_mean": 61.36359185860351,
+        "tumor_reduction_pct_std": 0.1473502112921429,
+        "core_tcell_infiltration": 0.0,
+        "core_tcell_infiltration_mean": 0.0,
+        "core_tcell_infiltration_std": 0.0,
+        "mean_tcell_radius": 0.9204541348153137,
+        "mean_c": 0.9737445381322001,
+        "min_c": 0.2730245316761226,
+        "max_c": 1.0,
+        "mean_pH": 7.385462475786767,
+        "min_pH": 6.5803427865940955,
+        "max_pH": 7.4,
+        "mean_p_int_tumor": 0.8322021113258915,
+        "max_R_cons": 0.0,
+        "nan_count": 0,
+        "seed_survivals": [
+          0.3852429556832531,
+          0.38738264501140923,
+          0.38790629840483104,
+          0.3844244788215364,
+          0.3868640291487944
+        ],
+        "seed_reductions_pct": [
+          61.47570443167469,
+          61.26173549885907,
+          61.209370159516894,
+          61.557552117846356,
+          61.31359708512056
+        ]
+      },
+      "stromal_priming_plus_chemo": {
+        "arm_name": "stromal_priming_plus_chemo",
+        "display_name": "Stromal Priming + Chemo",
+        "n_seeds": 5,
+        "n_steps": 40,
+        "dt": 0.25,
+        "tumor_survival": 0.06804265734410646,
+        "tumor_survival_mean": 0.06804265734410646,
+        "tumor_survival_std": 0.0014536638664686022,
+        "tumor_reduction_pct": 93.19573426558937,
+        "tumor_reduction_pct_mean": 93.19573426558937,
+        "tumor_reduction_pct_std": 0.14536638664685647,
+        "core_tcell_infiltration": 1.0,
+        "core_tcell_infiltration_mean": 1.0,
+        "core_tcell_infiltration_std": 0.0,
+        "mean_tcell_radius": 0.058421015572026835,
+        "mean_c": 0.9726290922151811,
+        "min_c": 0.024084995147137456,
+        "max_c": 1.0,
+        "mean_pH": 7.380610914663722,
+        "min_pH": 6.312129181139051,
+        "max_pH": 7.4,
+        "mean_p_int_tumor": 0.9682133925591602,
+        "max_R_cons": 0.0,
+        "nan_count": 0,
+        "seed_survivals": [
+          0.06817835367783502,
+          0.06740510475355199,
+          0.06923399558261356,
+          0.06591316311458903,
+          0.06948266959194273
+        ],
+        "seed_reductions_pct": [
+          93.1821646322165,
+          93.2594895246448,
+          93.07660044173865,
+          93.40868368854109,
+          93.05173304080573
+        ]
+      }
+    },
+    "ranked_interventions": [
+      "stromal_priming_plus_chemo",
+      "alkalization_plus_chemo",
+      "chemo_monotherapy",
+      "untreated_control"
+    ],
+    "recommended_intervention": "stromal_priming_plus_chemo",
+    "spatial_correlations": {
+      "untreated_control": {
+        "hypoxia_score": {
+          "pearson": {
+            "r": -0.09265333709103732,
+            "p": 0.04702667862216369
+          },
+          "spearman": {
+            "r": -0.31768157858886903,
+            "p": 3.026093978291674e-12
+          }
+        },
+        "stroma_score": {
+          "pearson": {
+            "r": -0.1419474186483945,
+            "p": 0.0022761336708020394
+          },
+          "spearman": {
+            "r": -0.18220099256653843,
+            "p": 8.491470460338502e-05
+          }
+        },
+        "immune_score": {
+          "pearson": {
+            "r": 0.04853434158372226,
+            "p": 0.29893232917097723
+          },
+          "spearman": {
+            "r": 0.2879374994991552,
+            "p": 3.1235246218035417e-10
+          }
+        },
+        "prolif_score": {
+          "pearson": {
+            "r": 0.25769012561646343,
+            "p": 2.0614289138018226e-08
+          },
+          "spearman": {
+            "r": 0.40064108135630633,
+            "p": 3.654913252613031e-19
+          }
+        }
+      },
+      "chemo_monotherapy": {
+        "hypoxia_score": {
+          "pearson": {
+            "r": -0.8624051353462681,
+            "p": 1.667733277709149e-137
+          },
+          "spearman": {
+            "r": -0.9056371393223895,
+            "p": 9.392225396628775e-173
+          }
+        },
+        "stroma_score": {
+          "pearson": {
+            "r": 0.34734319674463676,
+            "p": 1.7267640951899002e-14
+          },
+          "spearman": {
+            "r": 0.15544213346943983,
+            "p": 0.0008223922618157408
+          }
+        },
+        "immune_score": {
+          "pearson": {
+            "r": 0.537526307760763,
+            "p": 8.430881128304735e-36
+          },
+          "spearman": {
+            "r": 0.45629914828643275,
+            "p": 4.901518780118905e-25
+          }
+        },
+        "prolif_score": {
+          "pearson": {
+            "r": -0.6948928875349696,
+            "p": 1.3851856393690325e-67
+          },
+          "spearman": {
+            "r": -0.5598620195665428,
+            "p": 2.6286159660043143e-39
+          }
+        }
+      },
+      "alkalization_plus_chemo": {
+        "hypoxia_score": {
+          "pearson": {
+            "r": -0.8450013654662424,
+            "p": 1.3879081792702372e-126
+          },
+          "spearman": {
+            "r": -0.8617499425184266,
+            "p": 4.569931947468514e-137
+          }
+        },
+        "stroma_score": {
+          "pearson": {
+            "r": 0.40703119610351923,
+            "p": 8.76712315813271e-20
+          },
+          "spearman": {
+            "r": 0.1452972675756461,
+            "p": 0.0017817037854229313
+          }
+        },
+        "immune_score": {
+          "pearson": {
+            "r": 0.52247122367269,
+            "p": 1.3975497601223525e-33
+          },
+          "spearman": {
+            "r": 0.4441449854801238,
+            "p": 1.1669357945958175e-23
+          }
+        },
+        "prolif_score": {
+          "pearson": {
+            "r": -0.792081594395478,
+            "p": 3.0786143813664216e-100
+          },
+          "spearman": {
+            "r": -0.600365046518466,
+            "p": 2.1791809201819705e-46
+          }
+        }
+      },
+      "stromal_priming_plus_chemo": {
+        "hypoxia_score": {
+          "pearson": {
+            "r": -0.795257107862739,
+            "p": 1.355322314017696e-101
+          },
+          "spearman": {
+            "r": -0.7222350182765893,
+            "p": 2.3935312312508633e-75
+          }
+        },
+        "stroma_score": {
+          "pearson": {
+            "r": 0.5187573965744189,
+            "p": 4.742363431634964e-33
+          },
+          "spearman": {
+            "r": 0.520776839274387,
+            "p": 2.4449534878410487e-33
+          }
+        },
+        "immune_score": {
+          "pearson": {
+            "r": 0.42345906688381596,
+            "p": 1.9335020678536277e-21
+          },
+          "spearman": {
+            "r": 0.04341863314526989,
+            "p": 0.3528214725482133
+          }
+        },
+        "prolif_score": {
+          "pearson": {
+            "r": -0.8610434153850292,
+            "p": 1.3473397455057381e-136
+          },
+          "spearman": {
+            "r": -0.7438784503380409,
+            "p": 3.4704318731208476e-82
+          }
+        }
+      }
+    },
+    "conservation_audit": {
+      "max_R_cons": 0.0,
+      "min_c": 0.024084995147137456,
+      "max_c": 1.0,
+      "min_pH": 6.304569126003843,
+      "max_pH": 7.4,
+      "nan_count": 0
+    },
+    "artifacts": {
+      "vtk_polydata": "merfish_cold_tme.vtk",
+      "html_report": "counterfactual_report.html",
+      "figure_png": "fig_spatial_omics_bridge.png"
+    },
+    "stromal_vs_chemo_reduction_pct": 88.46319417642547,
+    "infiltration_gain": 1.0,
+    "statistical_separation": {
+      "welch_t": 628.36127922214,
+      "welch_p": 3.1884366374149545e-19,
+      "mwu_u": 25.0,
+      "mwu_p": 0.007936507936507936,
+      "n_seeds": 5,
+      "comparison": "stromal_priming_plus_chemo vs chemo_monotherapy"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+\section{Biological Red-Team Audit, SOTA Comparison, and Validation Roadmap}
+\label{sec:redteam}
+
+\subsection{Codebase Structural Gaps and Nine Biological Failure Modes}
+\label{subsec:redteam_modes}
+
+While \texttt{M3TANCell} ($P=578$) excels on transport- and crowding-dominated 2D surrogates, a rigorous biological red-team audit across nine open wet-lab datasets~\citep{browning2021,freyer1986,matthews2022organoid,jin2016scratch,jin2017reproducibility,lachance2022,wolf2022,maska2023ctc,lange2024zebrahub,chen2022mosta,schurch2020codex,halpern2017liver,lukonin2020} exposes two codebase-wide structural mismatches (\textbf{G1}, \textbf{G2}) and nine biological failure modes (\cref{tab:redteam_modes}). We classify every defect into \textbf{(A)}~mechanisms solvable by compact physics primitives keeping $P \in [300, 2{,}000]$ and \textbf{(B)}~regimes fundamentally unidentifiable from macroscopic imaging or static omics alone, mandating coupled wet-lab active learning.
+
+\paragraph{Codebase-Wide Structural Mismatches (\textbf{G1} and \textbf{G2}).}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{G1 (2D-vs-3D Geometry, $O(N^2)$ Autodiff Trap, and Grid Cliff):} The reference simulators (\texttt{SoftTissueSimulator}, \texttt{HardDiscreteSimulator}, \texttt{mechanics.py}) operate in 2D ($N_{\text{slots}}=2{,}000$), whereas real spheroids are 3D ($3/R$ vs.\ $2/R$ diffusive supply shifts necrotic onset by $\sqrt{1.5}\approx 1.225\times$, with $22.99$ vs.\ $8.96$ neighbors). Worse, \texttt{mechanics.py} evaluates all-pairs $O(N^2)$ displacements, allocating $29.18\text{ GB/step}$ at the true 3D cell count ($\sim 51{,}106$ cells) of Browning \texttt{IC=10000}~\citep{browning2021}. Furthermore, a $10^6$-cell 3D grid at $G=128$ has coarse spacing $\Delta x = 0.1575 = 4.50\,r_{\text{eq}}$, whereas cellular resolution ($\Delta x \approx r_{\text{eq}} \implies G=572$) requires $29.28\text{ GB}$ for 7 diffusive fields, forcing 2-level Patch-AMR. Extending \TANCell{} to 3D with differentiable $O(N)$ Cell-List mechanics incurs $\Delta P = 0$ ($578$ params) and $+8\text{ B/cell}$ ($156 \to 164\text{ B/cell}$).
+    \item \textbf{G2 (Global Drug PK and Brightfield Gauge):} Hardcoding global $(V_{p,\max}, K_{mp}, \lambda_p)$ outside \TANCell{} prevents modeling efflux or quiescence resistance. Adding cell-autonomous $p_{\text{int},i}$ and $(V_{p,\max,i}, k_{\text{eff},i})$ yields $P=645$ ($+36\text{ B/cell}$), but under brightfield-only assays~\citep{matthews2022organoid} $(V_{p,\max,i}, k_{\text{eff},i}, \text{kill})$ admits an exact multiplicative gauge unless calibrated via bath LC-MS or uptake probes~\textbf{(B)}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Biological Red-Team Audit of Codebase Gaps and 9 Failure Modes} (reconciled from \texttt{budget\_verification\_summary.json}). \textbf{(A)} denotes compact architectural extensions ($P \le 2{,}000$); \textbf{(B)} denotes mandatory wet-lab active learning.}
+\label{tab:redteam_modes}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.85cm} >{\centering\arraybackslash}p{1.65cm} >{\centering\arraybackslash}p{1.75cm} >{\raggedleft\arraybackslash}p{2.1cm} @{}}
+\toprule
+Gap / Mode & Primary Quantitative Breakdown & Verdict & $\Delta d_u /$ $\Delta d_z /$ $\Delta d_{\text{out}}$ & $\Delta M_{\text{fields}}$ (3D) & $\Delta P$ ($P_{\text{tot}}$) / $\Delta$B \\
+\midrule
+\textbf{G1:} 3D + Cell-List & $3/R$ flux; $O(N^2)$ $29.18\text{ GB}$; $G{=}572$ $29.28\text{ GB}$ & \textbf{(A)} & $0 / 0 / 0$ & $0$ & $+0$ ($578$) / $+8\text{ B}$ \\
+\textbf{G2:} Cell-Auto PK & Uniform $V_{p,\max}$; brightfield multiplicative gauge & \textbf{(A)} (+ \textbf{(B)} probe) & $+1 / 0 / +2$ & $0$ & $+67$ ($645$) / $+36\text{ B}$ \\
+\textbf{M1:} ECM $Q_{ij}$ & $S_{\text{ECM}}>0.4$, $\sigma \sim 1$--$10\text{ kPa}$; $\mathbf{n}\leftrightarrow -\mathbf{n}$ symmetry & \textbf{(A) + (B)} & $+2 / 0 / +2$ & $+6$ ($\rho+5\,Q_{ij}$) & $+108$ ($686$) / $+56\text{ B}$ \\
+\textbf{M2:} Vascular/Angio & $\text{Pe}\sim 50$--$10^4$, $\text{CFL}_{\text{adv}}=81{,}000$ stalls RB-GS & \textbf{(A)} Krylov / \textbf{(B)} Angio & $+1 / 0 / +1$ & $+2$ ($+3$ vel) & $+54$ ($632$) / $+28\text{ B}$ \\
+\textbf{M3:} Clones/Bursts & $\mu\sim 10^{-5}$ Luria--Delbrück; non-diff.\ jumps & \textbf{(A)} Carrier + \textbf{(B)} & $0 / 0 / 0$ & $0$ & $+232$ ($810$) / $+8\text{ B}$ \\
+\textbf{M4:} Immune-TME & $\tau_{\text{syn}}\sim 30\text{ min}$; $100\times$ speed; CXCL9/10 homing & \textbf{(A) + (B)} & $+3 / 0 / +2$ & $+1$ (CXCL) & $+717$ ($1{,}295$) / $+84\text{ B}$ \\
+\textbf{M5:} Systemic PK & $t_{1/2}\sim 1$--$24\text{ h}$; hepatic/cardiac off-target tox & \textbf{(A)} ODE / \textbf{(B)} MPS & $0 / 0 / 0$ & $0$ & $+12$ ($590$) / $+0\text{ B}$ \\
+\textbf{M6:} Cardiac 4V & $8.64\times 10^8\times$ gap ($0.05\text{ ms}$); $I_{\text{CaL}}$ EADs & \textbf{(A)} L2-Brick + \textbf{(B)} & $+2 / +1 / +1$ & $0$ (+CSR) & $+152$ ($730$) / $+264\text{ B}$ \\
+\textbf{M7:} Epigenetic & $\lambda \ge 0.10 \implies \tau_z \le 20\text{ d}$; $30$--$90\text{ d}$ SASP drift & \textbf{(A)} Latch + \textbf{(B)} & $+1 / +1 / +1$ & $+1$ (sasp) & $+107$ ($685$) / $+36\text{ B}$ \\
+\textbf{M8:} Warburg pH & $\text{pH}_e \approx 6.2$--$6.6$; weak-base trapping & \textbf{(A)} Stoich-Locked & $+1 / 0 / 0$ & $+1$ ($h_{\text{acid}}$) & $+41$ ($619$) / $+24\text{ B}$ \\
+\textbf{M9:} Polarity/Lumen & Hollow cysts ($R^2$ shell) vs.\ solid ($R^3$)~\citep{lukonin2020} & \textbf{(A) + (B)} & $+1 / 0 / +1$ & $+1$ ($P_{\text{lum}}$) & $+56$ ($634$) / $+40\text{ B}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three domain-critical findings emerge from \cref{tab:redteam_modes}. First, naive vector splatting of 3D ECM collagen fibers cancels antiparallel alignment ($\mathbf{n} \leftrightarrow -\mathbf{n}$), requiring a 5-component traceless symmetric nematic tensor $Q_{ij} = n_i n_j - \frac{1}{3}\delta_{ij}$ (\textbf{M1}, $P=686$); moreover, compressive stress growth arrest and hypoxic arrest are strictly collinear without SHG/TFM microscopy~\textbf{(B)}. Second, in hepatic lobules ($U \approx 300\ \mu\text{m/s}, \Delta x \approx 20\ \mu\text{m}$) at $\Delta t_{\text{sub}}=1.5\text{ h}$, the advective Courant number reaches $\text{CFL}_{\text{adv}}=81{,}000$, stalling RB-GS and requiring implicit Krylov/Multigrid advection (\textbf{M2}, $P=632$), while sprouting angiogenesis strictly requires perfused chip experiments~\textbf{(B)}. Third, cardiac electro-mechanics (\textbf{M6}) faces an $8.64\times 10^8\times$ timescale ratio ($12\text{ h}$ vs.\ $0.05\text{ ms}$) and requires the 4-variable Bueno--Orovio--Cherry--Fenton (BOCF)~\citep{bueno2008cardiac} model ($I_{\text{CaL}}$ EAD-capable) over an anisotropic myofibril CSR graph ($192\text{ B/cell}$) partitioned into $16$ L2-resident spatial bricks ($53.39\text{ ms/step}$ on RTX~4090 vs.\ $8{,}241.7\text{ ms/step}$ untiled DRAM). Likewise, Warburg acidification (\textbf{M8}, $P=619$) avoids glucose-depletion collinearity only via zero-free-parameter glycolytic stoichiometry and Henderson--Hasselbalch $\text{p}K_a$ locking, whereas \emph{de novo} resistant clones (\textbf{M3}), T-cell exhaustion (\textbf{M4}), multi-organ toxicity (\textbf{M5}), and senescence (\textbf{M7}) all mandate Tier~3 wet-lab active learning~\textbf{(B)}. Note also that open 2D monolayer dishes~\citep{jin2016scratch,jin2017reproducibility,lachance2022,wolf2022} at $r_{\text{eq}}=0.020$ reach $\rho_m = 2{,}886.8$, collapsing unscaled $\gamma_{\text{bath}} = 20 e^{-2886.8/120} = 7.14\times 10^{-10}$ unless $\rho_{\text{seal}} \propto r_{\text{eq}}^{-2}$ is rescaled.
+
+\subsection{Comparison with 2025--2026 State-of-the-Art and Teacher Distillation}
+\label{subsec:sota_compare}
+
+\Cref{tab:sota_compare} positions \TANCell{} against seven contemporary multicellular and virtual-cell paradigms~\citep{adduri2025arcstate,scout2026,virtues2026,ghaffarizadeh2018physicell,breitwieser2021biodynamo,kim2026npa,beker2026waxmorph}. Rather than competing with billion-parameter static foundation models, \TANCell{} occupies the complementary Pareto corner of $(N \ge 10^6) \times (T \ge 10^3) \times (\text{End-to-End Inversion}) \times (\text{Hard Conservation})$. Static foundation models (\texttt{Arc State} SE-600M, \texttt{VirTues}, and \texttt{SCOUT}, whose exact $P$ is undisclosed) lack spatial PDE conservation and forward rollouts, while classical C++/CUDA ABMs (\texttt{PhysiCell}, \texttt{BioDynaMo}) are non-differentiable and require $10^4$--$10^5$ evaluations for ABC parameter fitting. Differentiable neural particle/morphogenesis simulators (\texttt{NPA}, \texttt{waxMorph}) omit Patankar-IMEX biochemical PDEs, P1-A band-pass memory, and sub-$2{,}000$-parameter SRAM locks. Consequently, \texttt{Arc State}, \texttt{VirTues}, and \texttt{SCOUT} act naturally as \emph{offline $t=0$ Teachers} distilling baseline scRNA-seq or multiplex biopsy embeddings $(\mathbf{h}_{\text{pert}}, \mathbf{h}_{\text{img}})$ into initial states $z_i(0)$, FiLM type vectors $\mathbf{e}_{\text{type}}^{(k)}$, and soft rate priors $\mathbf{y}_{\text{FM},i}^{\star}$, while the physics-locked \TANCell{} \emph{Student} executes rapid, conservation-safe $10^6$-agent rollouts.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Quantitative and Architectural Comparison Against 2025--2026 State-of-the-Art.} Standardized throughput or undisclosed parameter counts (e.g., \texttt{SCOUT}~\citep{scout2026}) are marked \textit{N/R} (not reported).}
+\label{tab:sota_compare}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{2.15cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.0cm} @{}}
+\toprule
+System / Ref & Paradigm & Params $P$ & Max $N$ & Spatial / PDE & Diff.\ / Hard Locks \\
+\midrule
+\textbf{\TANCell{} (Ours)} & Physics-locked ODE + P1-A ABM+PDE & $\mathbf{578}$ ($645$--$1{,}767$) & $10^6$--$10^8$ & CIC + Patankar-IMEX / Krylov & Yes / \textbf{Hard} \\
+\texttt{Arc State}~\citep{adduri2025arcstate} & Cross-sectional perturb.\ transformer & $600\text{M}$ (SE-600M) & $10^3$--$10^5$ (batch) & None (static distribution) & Yes / None \\
+\texttt{SCOUT}~\citep{scout2026} & Spatial causal omics transformer & Multi-billion (\textit{N/R}) & Tissue ROI & Spatial omics + H\&E & Heads / None \\
+\texttt{VirTues}~\citep{virtues2026} & Spatial proteomics MAE (+ESM-2) & Foundation ViT (\textit{N/R}) & $10^3$--$10^5$/ROI & Static multiplex patch tokens & Yes / None \\
+\texttt{PhysiCell}~\citep{ghaffarizadeh2018physicell} & C++/OpenMP off-lattice ABM & $\sim 20$--$200$ hand-tuned & $10^5$--$10^6$ & BioFVM reaction-diffusion & \textbf{No} / Mech.\ ODE \\
+\texttt{BioDynaMo}~\citep{breitwieser2021biodynamo} & NUMA C++/CUDA HPC ABM & Hand-coded rules & $10^7$--$10^9$ & Uniform-grid mechanics + FD & \textbf{No} / Mech.\ rules \\
+\texttt{NPA}~\citep{kim2026npa} & Differentiable SPH particle NCA & $\sim 10^3$--$10^5$ & $10^3$--$10^5$ & SPH hash-grid (no PDE) & Yes / Soft/None \\
+\texttt{waxMorph}~\citep{beker2026waxmorph} & NVIDIA Warp 3D GNN morphogenesis & $\sim 10^4$--$10^6$ & $10^3$--$10^5$ & Polarized 3D mechanics & Yes / Geom.\ forces \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Five Mandatory Cross-Track Engineering Guardrails}
+\label{subsec:guardrails}
+
+Synthesizing Tracks~1--5 yields five non-negotiable engineering invariants for 3D $10^6$-cell deployment:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Mechanical Sub-Stepping ($M_{\text{mech}} \ge 5$):} Because $Z=6$ hexagonal packing restricts stability to $\Delta t_{\text{stab,hex}} \approx 0.05833$ ($4.29\times$ tighter than $\Delta t = 0.25$), mechanics must run $M_{\text{mech}} \ge 5$ sub-steps ($\Delta t_{\text{mech}} \le 0.05$, or $M_{\text{mech}}=9$ for monotonic contraction), alongside crowding/starvation arrest.
+    \item \textbf{Latent Damping Cap / Exponential Euler and Steady Drift:} Cap $\lambda_j \le 1/\Delta t$ (or use exact exponential Euler $e^{-\lambda \Delta t}$) to forbid $\Delta t\,\lambda_j \ge 2$ instability (\cref{thm:stability_lyapunov}), enforce $W \ge 2$, and retain direct steady drift $\mathbf{W}_{\text{drift}}\mathbf{u}_t$ under adiabatic ramps ($S_t = 0$).
+    \item \textbf{$O(N)$ Differentiable Cell-List + Morton-RLE + 2-Level Patch-AMR:} Eliminate $O(N^2)$ mechanics ($29.18\text{ GB}$ trap) and dense $G_{\text{bin}}^3$ bin arrays ($38.48\text{ GB}$ OOM at $N=10^8$) via Morton-RLE and 2-level Patch-AMR ($128^3$ coarse + $256\times 32^3$ fine tiles, $\Delta x_{\text{fine}}\approx 1.1\,r_{\text{eq}}$, $2.43\text{ GB}$ VRAM).
+    \item \textbf{Tri-Modal Verifier Trust Gating and Discrete Branching Wrapper:} Never gate RL/search on $\mathcal{R}_{\text{cons}}$ or $\sigma_{\text{ens}}$ alone; enforce $(\mathcal{R}_{\text{cons}} \le 10^{-6},\, \mathcal{D}_{\text{OOD}} \le \tau_{\text{OOD}},\, \sigma_{\text{ens}} \le \tau_{\text{ens}})$ and switch to stochastic discrete branching whenever $N_{\text{active}} \lesssim 20$ or $\epsilon_{\text{mut}} N \lesssim 10$ (\cref{prop:breakdown}).
+    \item \textbf{Minimal Perturbation Protocol $\mathcal{P}_{\min}$:} Macro-to-micro training must span two boundary supply levels, dynamic pulsing, and symmetry-breaking geometry (\cref{thm:identifiability_gauges}) with $R_{\text{train}} > R_{\text{crit}}$ (\cref{prop:rcrit}).
+\end{enumerate}
+
+\subsection{2026--2029 Composed Resource Budgets and Falsifiable Roadmap}
+\label{subsec:roadmap}
+
+\Cref{tab:roadmap_phases} compiles the Track~5 composed $N=10^6$ resource budgets across Phases~0--4 (from \texttt{budget\_verification\_summary.json}) alongside hard falsification gates. Modular tissue adapters keep Phase~4 strictly within the RG envelope ($P = 1{,}767 \le 2{,}000$, $2.43\text{ GB}$ VRAM, $35.57\text{ ms/step}$ RTX~4090, $17.96\text{ ms/step}$ A100-80GB), whereas an unpartitioned superset crosses the budget ceiling ($P = 2{,}549 > 2{,}000$). Each phase carries explicit kill/pivot criteria: Phase~1a/1b triggers metabolic-ODE replacement if 3D Cell-List fails Browning \texttt{IC=10000} ($R\text{ RMSE}\le 25\ \mu\text{m}, \eta\text{ MAE}\le 0.06$) or Freyer--Sutherland~\citep{freyer1986} blind OOD ($V_{\text{sat}}$ error $>30\%$); Phase~2 freezes autonomous TME claims if Schürch CODEX~\citep{schurch2020codex} neighborhood JSD $>0.18$ or anti-PD-1 responder AUROC $<0.75$; Phase~3 decouples electrophysiology if Halpern~\citep{halpern2017liver} mid-lobule $R^2<0.65$ or cardiac reentry AUROC $<0.75$; and Phase~4 restricts the verifier to flagged ID screening if unflagged OOD failure exceeds $15\%$ across Tier~3 organoid/MPS loops.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{2026--2029 Composed Phase Resource Budgets ($N=10^6$) and Falsifiable Gates} (verbatim from \texttt{budget\_verification\_summary.json}). All GPU timings are analytical roofline projections.}
+\label{tab:roadmap_phases}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{2.05cm} r c >{\raggedleft\arraybackslash}p{1.55cm} >{\raggedleft\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Phase (Year) & Dim / Grid & $P$ & $M_{\text{tot}}$ & VRAM & 4090 / A100 (ms) & Primary Anchors & Pass Gate / Kill Trigger \\
+\midrule
+Phase 0 (2D/3D) & 2D $2024^2$ / 3D $128^3$ & $578$ & $2$ & $0.33 / 0.61\text{ GB}$ & $4.44 / 2.24$ (2D) & Step~1--4 baseline & Linear $O(N)$ + anti-hacking \\
+Phase 1a (2026) & 3D $128^3$ & $645$ & $2$ & $0.65\text{ GB}$ & $3.21 / 1.62$ & D1, D3, D4, D5 (\texttt{CE}) & D1 OOD $R\le 25\,\mu$m, $\eta\le 0.06$ \\
+Phase 1b (2026) & 3D $128^3$ & $727$ & $4$ & $0.79\text{ GB}$ & $5.49 / 2.77$ & D2 ($\text{O}_2\times\text{Glc}\times\text{pH}$) & D2 blind $V_{\text{sat}}\le 20\%$ (kill $>30\%$) \\
+Phase 2 (2027) & 3D $128^3$ & $1{,}568$ & $11$ & $1.06\text{ GB}$ & $7.63 / 3.85$ & D8 CODEX, D5, D6/D7 & JSD $<0.08$, $\text{CD8}\le 35\,\mu$m (kill $>0.18$) \\
+Phase 3a (2028) & 3D $128^3$ & $1{,}741$ & $14$ & $1.33\text{ GB}$ & $7.66 / 3.87$ & D9 Liver + MPS & Mid-lobule $>40\%$ drop (kill $R^2<0.65$) \\
+Phase 3b (2028) & 3D $128^3$ (L2-brick) & $1{,}130$ & $8$ & $1.01\text{ GB}$ & $53.39 / 226.14^\dagger$ & Cardiac hiPSC-CM MEA & $\text{APD}_{90}\le 15\text{ ms}$, $\text{AUROC}\ge 0.85$ \\
+Phase 4 (2029) & $128^3 + 256\times 32^3$ & $\mathbf{1{,}767}$ & $14$ & $\mathbf{2.43\text{ GB}}$ & $\mathbf{35.57 / 17.96}$ & Closed-loop Tier~3 & $\ge 25\%$ TI gain, $<5\%$ unflagged OOD \\
+\textit{Unpartitioned} & $128^3 + \text{AMR}$ & $\mathit{2{,}549}$ & $15$ & $2.88\text{ GB}$ & $54.53 / 230.98$ & Exceeds $P\le 2{,}000$ & Rejected; modular adapters enforced \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize $^\dagger$Untiled DRAM streaming baseline requires $8{,}241.7\text{ ms/step}$ (RTX~4090) / $4{,}162.1\text{ ms/step}$ (A100); 16-brick L2 tiling yields $154\times$ speedup on RTX~4090.
+\end{minipage}
+\end{table}
+
+\paragraph{Reconciling Track~5 Theoretical Ceilings with Implemented Frontier Prototypes.}
+The parameter budgets in \cref{tab:redteam_modes,tab:roadmap_phases} represent Track~5 analytical upper-bound allocations assuming worst-case modular feature sets ($P=686$ for Mode~1 ECM, $P=632$ for Mode~2 vascular/advection, $P=730$ for Mode~6 cardiac, $P=619$ for Mode~8 Warburg, $P=727$ for composed Phase~1b, and $P=1{,}130$ for composed Phase~3b). By contrast, our implemented standalone prototypes (\cref{tab:frontier_prototypes}) instantiate targeted subsets strictly inside those ceilings: the 4-type branchless FiLM Immune-TME uses $P=802$ ($578$ shared backbone $+ 224$ FiLM LUT, well below the $1{,}295$ Mode~4 upper bound), Phase~1b Warburg/PK uses $P=699$ ($<727$, formally verified in \texttt{MetabolismAndPK.lean}), Phase~2 3D nematic ECM/vascular perfusion uses $P=692$ (verified in \texttt{ECMVascular.lean}), Phase~3a hepatic lobule/PBPK uses $P=632{+}12$ (verified in \texttt{LiverPBPKAndMultiorgan.lean}), Phase~3b 4V BOCF cardiac uses $P=709$ (verified in \texttt{CardiacElectroMechanics.lean}), spatial clonal evolution uses $P=690$ (verified in \texttt{EvolutionaryAdaptiveTherapy.lean}), and 3D stem-cell organoid morphogenesis uses $P=772$ (verified in \texttt{OrganoidMorphogenesisAndSpatialPatterns.lean}). Every implemented prototype remains strictly compliant with the $P \le 2{,}000$ RG envelope while eliminating the parameter overhead of unexercised auxiliary channels, and every Tier~2 \emph{in silico} prototype is explicitly separated from Tier~1 wet-lab benchmarks (\cref{tab:data_provenance}) until prospectively calibrated on wet-lab organoid and microphysiological assays.

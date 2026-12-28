@@ -1,0 +1,282 @@
+{
+  "dataset": "Jin et al. (2016) / Browning et al. (2020) PC-3 Scratch Assay (scratchIBM)",
+  "repository": "https://github.com/ap-browning/scratchIBM",
+  "commit_or_branch": "master",
+  "citations": [
+    {
+      "authors": "Browning AP, Jin W, Plank MJ, Simpson MJ",
+      "title": "Identifying density-dependent interactions in collective cell behaviour",
+      "journal": "J. R. Soc. Interface",
+      "year": 2020,
+      "volume": 17,
+      "article": "20200143",
+      "doi": "10.1098/rsif.2020.0143"
+    },
+    {
+      "authors": "Jin W, Shah ET, Penington CJ, McCue SW, Chopin LK, Simpson MJ",
+      "title": "Reproducibility of scratch assays is affected by the initial degree of confluence: Experiments, modelling and model selection",
+      "journal": "J. Theor. Biol.",
+      "year": 2016,
+      "volume": 390,
+      "pages": "136-145",
+      "doi": "10.1016/j.jtbi.2015.10.040"
+    }
+  ],
+  "downloaded_at_utc": "2026-12-26T10:14:58Z",
+  "units": {
+    "coordinates": "micrometers (um)",
+    "width_parallel_um": 1440.0,
+    "height_perpendicular_um": 1900.0,
+    "fov_area_mm2": 2.736,
+    "timepoints_hours_post_scratch": {
+      "12h": 0.0,
+      "30h": 18.0,
+      "48h": 36.0
+    }
+  },
+  "files": {
+    "Data/8000_E2/PC3_8000_E2_12h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/8000_E2/PC3_8000_E2_12h.csv",
+      "sha256": "4b261c8247ee7a0a0a616c707e85dd94c5576853839a47ffb091cb5afcc6d63e",
+      "bytes": 2511,
+      "n_cells": 183,
+      "well": "8000_E2",
+      "seeding_density": 8000,
+      "time_hours": 0.0
+    },
+    "Data/8000_E2/PC3_8000_E2_30h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/8000_E2/PC3_8000_E2_30h.csv",
+      "sha256": "bbd6df05c737fe9496119a7bc23663a7ae3533f325b73c73de589627afa1ae8e",
+      "bytes": 4385,
+      "n_cells": 322,
+      "well": "8000_E2",
+      "seeding_density": 8000,
+      "time_hours": 18.0
+    },
+    "Data/8000_E2/PC3_8000_E2_48h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/8000_E2/PC3_8000_E2_48h.csv",
+      "sha256": "f48aaa345b95200d53ca7b0717d56a5f9d43d8365a1d3b82879b36cc194ce6eb",
+      "bytes": 8935,
+      "n_cells": 652,
+      "well": "8000_E2",
+      "seeding_density": 8000,
+      "time_hours": 36.0
+    },
+    "Data/8000_F2/PC3_8000_F2_12h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/8000_F2/PC3_8000_F2_12h.csv",
+      "sha256": "3d899aa3026fc457eefd289c3107447fa9f5520cbf20568ff779ea920cd3d756",
+      "bytes": 5852,
+      "n_cells": 427,
+      "well": "8000_F2",
+      "seeding_density": 8000,
+      "time_hours": 0.0
+    },
+    "Data/8000_F2/PC3_8000_F2_30h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/8000_F2/PC3_8000_F2_30h.csv",
+      "sha256": "cc023d58262cf1831d817ea68c7851fa243775c876a9eb6eac4b48a999cb4f49",
+      "bytes": 8999,
+      "n_cells": 657,
+      "well": "8000_F2",
+      "seeding_density": 8000,
+      "time_hours": 18.0
+    },
+    "Data/8000_F2/PC3_8000_F2_48h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/8000_F2/PC3_8000_F2_48h.csv",
+      "sha256": "1822cd341db37cd6f5062e49d3251831cf9ce0843b050402e46ceee07d913b1f",
+      "bytes": 14750,
+      "n_cells": 1077,
+      "well": "8000_F2",
+      "seeding_density": 8000,
+      "time_hours": 36.0
+    },
+    "Data/8000_G2/PC3_8000_G2_12h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/8000_G2/PC3_8000_G2_12h.csv",
+      "sha256": "7bf93be55970c615d97fc8f94c9e56de9295a1a9ad03201cba75e10d94ca8088",
+      "bytes": 4661,
+      "n_cells": 299,
+      "well": "8000_G2",
+      "seeding_density": 8000,
+      "time_hours": 0.0
+    },
+    "Data/8000_G2/PC3_8000_G2_30h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/8000_G2/PC3_8000_G2_30h.csv",
+      "sha256": "7da8c86b77eea55047e3ffd0902d7d648a534322915bd68fdae5354d2125fb77",
+      "bytes": 7206,
+      "n_cells": 528,
+      "well": "8000_G2",
+      "seeding_density": 8000,
+      "time_hours": 18.0
+    },
+    "Data/8000_G2/PC3_8000_G2_48h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/8000_G2/PC3_8000_G2_48h.csv",
+      "sha256": "e3999b4c9203f42ae54efad576a80ab441aa5104d81e80ae122624adb7d9a984",
+      "bytes": 12693,
+      "n_cells": 927,
+      "well": "8000_G2",
+      "seeding_density": 8000,
+      "time_hours": 36.0
+    },
+    "Data/10000_A2/PC3_10000_A2_12h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/10000_A2/PC3_10000_A2_12h.csv",
+      "sha256": "89db679e248b7a6bfa3705f92a7fcd341685c0c413b9cc57cf0afd472b4a1a6b",
+      "bytes": 7131,
+      "n_cells": 522,
+      "well": "10000_A2",
+      "seeding_density": 10000,
+      "time_hours": 0.0
+    },
+    "Data/10000_A2/PC3_10000_A2_30h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/10000_A2/PC3_10000_A2_30h.csv",
+      "sha256": "a2a9ebf1917d42179969a6fc9d6730f56858c46d9ed3b64d3de27c9eb8fc7772",
+      "bytes": 11671,
+      "n_cells": 849,
+      "well": "10000_A2",
+      "seeding_density": 10000,
+      "time_hours": 18.0
+    },
+    "Data/10000_A2/PC3_10000_A2_48h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/10000_A2/PC3_10000_A2_48h.csv",
+      "sha256": "46472e0d5cc6601be9b80269f9beb350c571ecd28890f3a2e0db22f9f483c7a6",
+      "bytes": 19377,
+      "n_cells": 1414,
+      "well": "10000_A2",
+      "seeding_density": 10000,
+      "time_hours": 36.0
+    },
+    "Data/10000_H1/PC3_10000_H1_12h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/10000_H1/PC3_10000_H1_12h.csv",
+      "sha256": "7adf4e8abf296406cc921acd0e3016bdf7aadd2924f334a8929c3d7b196b2cb7",
+      "bytes": 4845,
+      "n_cells": 354,
+      "well": "10000_H1",
+      "seeding_density": 10000,
+      "time_hours": 0.0
+    },
+    "Data/10000_H1/PC3_10000_H1_30h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/10000_H1/PC3_10000_H1_30h.csv",
+      "sha256": "94ce634590df031f94667e027bb1e56017085ed1214e0075c20e178ae57c1155",
+      "bytes": 7523,
+      "n_cells": 549,
+      "well": "10000_H1",
+      "seeding_density": 10000,
+      "time_hours": 18.0
+    },
+    "Data/10000_H1/PC3_10000_H1_48h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/10000_H1/PC3_10000_H1_48h.csv",
+      "sha256": "42a8601102c3666f110a10f261137aae5366019a1b25a9ea9bc5013766274c63",
+      "bytes": 12263,
+      "n_cells": 893,
+      "well": "10000_H1",
+      "seeding_density": 10000,
+      "time_hours": 36.0
+    },
+    "Data/10000_H2/PC3_10000_H2_12h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/10000_H2/PC3_10000_H2_12h.csv",
+      "sha256": "e5a37f7b842dd666885b66af025f45dfcba6315f2c640ed0046a06980229e97e",
+      "bytes": 5522,
+      "n_cells": 404,
+      "well": "10000_H2",
+      "seeding_density": 10000,
+      "time_hours": 0.0
+    },
+    "Data/10000_H2/PC3_10000_H2_30h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/10000_H2/PC3_10000_H2_30h.csv",
+      "sha256": "a335ace0922d70e1527e490c6a25a01abb3af54d8670caf17274cc799b3907da",
+      "bytes": 8678,
+      "n_cells": 636,
+      "well": "10000_H2",
+      "seeding_density": 10000,
+      "time_hours": 18.0
+    },
+    "Data/10000_H2/PC3_10000_H2_48h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/10000_H2/PC3_10000_H2_48h.csv",
+      "sha256": "f7245839563df5d35179df0b9e18977936b597b04084c3bc92860bef425d3ddc",
+      "bytes": 15344,
+      "n_cells": 1121,
+      "well": "10000_H2",
+      "seeding_density": 10000,
+      "time_hours": 36.0
+    },
+    "Data/12000_D2/PC3_12000_D2_12h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/12000_D2/PC3_12000_D2_12h.csv",
+      "sha256": "5d22ad2f13a03f23c22f9e8e1cdeee5e3752f05737ba349204318c063030ef9e",
+      "bytes": 9989,
+      "n_cells": 731,
+      "well": "12000_D2",
+      "seeding_density": 12000,
+      "time_hours": 0.0
+    },
+    "Data/12000_D2/PC3_12000_D2_30h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/12000_D2/PC3_12000_D2_30h.csv",
+      "sha256": "47e1696bdf0f00c0c6eabc20a3bb508eabfb2d5c48629b0e44891c2cff9cf60e",
+      "bytes": 15811,
+      "n_cells": 1155,
+      "well": "12000_D2",
+      "seeding_density": 12000,
+      "time_hours": 18.0
+    },
+    "Data/12000_D2/PC3_12000_D2_48h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/12000_D2/PC3_12000_D2_48h.csv",
+      "sha256": "cb2e768a444ba0f621469548f6ea7d568dc5b641afdafdaa188f73deea812c0e",
+      "bytes": 27060,
+      "n_cells": 1974,
+      "well": "12000_D2",
+      "seeding_density": 12000,
+      "time_hours": 36.0
+    },
+    "Data/12000_F3/PC3_12000_F3_12h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/12000_F3/PC3_12000_F3_12h.csv",
+      "sha256": "256a9dff7780101ca71b5bdc76120a803fca5652e840e855fa6a0cc43545a109",
+      "bytes": 9440,
+      "n_cells": 692,
+      "well": "12000_F3",
+      "seeding_density": 12000,
+      "time_hours": 0.0
+    },
+    "Data/12000_F3/PC3_12000_F3_30h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/12000_F3/PC3_12000_F3_30h.csv",
+      "sha256": "ea559a1a7303f9467e27e10f129c8739c92ea0a8d78259a123f80b1c2ddca12b",
+      "bytes": 18239,
+      "n_cells": 1336,
+      "well": "12000_F3",
+      "seeding_density": 12000,
+      "time_hours": 18.0
+    },
+    "Data/12000_F3/PC3_12000_F3_48h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/12000_F3/PC3_12000_F3_48h.csv",
+      "sha256": "fec62c3900abc03a06104296580c32e3d6b86d77dd499a964146c302bb928cc5",
+      "bytes": 25389,
+      "n_cells": 1853,
+      "well": "12000_F3",
+      "seeding_density": 12000,
+      "time_hours": 36.0
+    },
+    "Data/12000_H3/PC3_12000_H3_12h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/12000_H3/PC3_12000_H3_12h.csv",
+      "sha256": "d805dc8b019a48ab901192b721fec5265b4eb2abe6db64ccc3bfe94ad03f8dcc",
+      "bytes": 9272,
+      "n_cells": 677,
+      "well": "12000_H3",
+      "seeding_density": 12000,
+      "time_hours": 0.0
+    },
+    "Data/12000_H3/PC3_12000_H3_30h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/12000_H3/PC3_12000_H3_30h.csv",
+      "sha256": "9d96172db162e69420e69bdc6df92cc155b66e7f6114b62569465e9431ce2f4a",
+      "bytes": 16393,
+      "n_cells": 1200,
+      "well": "12000_H3",
+      "seeding_density": 12000,
+      "time_hours": 18.0
+    },
+    "Data/12000_H3/PC3_12000_H3_48h.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/scratchIBM/master/Data/12000_H3/PC3_12000_H3_48h.csv",
+      "sha256": "0477cd2756e82d3ef051cfc852af55bdd9c8f2cbf05ce3dbeab1ba1147948055",
+      "bytes": 27537,
+      "n_cells": 2013,
+      "well": "12000_H3",
+      "seeding_density": 12000,
+      "time_hours": 36.0
+    }
+  }
+}

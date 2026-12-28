@@ -1,0 +1,1847 @@
+{
+  "schema_version": "1.0.0",
+  "release_version": "1.0.0",
+  "package_version": "0.2.0",
+  "generated_at_utc": "2026-12-26T11:53:44Z",
+  "overall_passed": true,
+  "hard_gates": [
+    {
+      "gate_id": 1,
+      "name": "File Existence & Non-Empty Gate",
+      "passed": true,
+      "summary": "Verified 97 required core + release_bundle files exist and are non-empty (src/*.py=15, tests/*.py=8).",
+      "details": []
+    },
+    {
+      "gate_id": 2,
+      "name": "Lean 4 Static Integrity Gate",
+      "passed": true,
+      "summary": "Audited 10 Lean 4 files (468,590 B total; 8 tracked modules = 376,192 B): strict UTF-8, 0 BOM, 0 sorry/admit/axiom.",
+      "details": []
+    },
+    {
+      "gate_id": 3,
+      "name": "Core Deliverable SHA-256 & Cross-Check Gate",
+      "passed": true,
+      "summary": "Verified 48/48 core SHA-256 digests, 3 Browning CSVs, 27 PC-3 scratch CSVs, weights_m3_578.json (<f4 578 params / 2,312 B), and 7 sibling bundle files.",
+      "details": []
+    },
+    {
+      "gate_id": 4,
+      "name": "Strict JSON Finiteness Gate",
+      "passed": true,
+      "summary": "Verified 11 core & release JSON files strictly finite (0 NaN/Infinity).",
+      "details": []
+    },
+    {
+      "gate_id": 5,
+      "name": "Secret / Token / Credential Leak Gate",
+      "passed": true,
+      "summary": "Scanned 180 non-binary workspace files across tracked & untracked trees: 0 credential leaks.",
+      "details": []
+    },
+    {
+      "gate_id": 6,
+      "name": "Core-Tree Hardcoded Windows / Local-User Path Gate",
+      "passed": true,
+      "summary": "Scanned core directories & release_bundle/ (180 workspace files inspected, including JSON decoded \\uXXXX strings): 0 core runtime/code/test/web/Lean4/release_bundle hardcoded paths or local user IDs (7 Windows-only .ps1 toolchain defaults & 2 generated extended report entries logged in Advisory Hygiene).",
+      "details": []
+    },
+    {
+      "gate_id": 7,
+      "name": "Release Governance Metadata Schema Gate",
+      "passed": true,
+      "summary": "Validated CITATION.cff (CFF v1.2.0), zenodo_metadata.json (REST v1 payload), and ci.yml (GitHub Actions CI workflow) via pure-stdlib schema checks.",
+      "details": []
+    }
+  ],
+  "core_deliverables_count": 48,
+  "core_deliverables": [
+    {
+      "path": "pyproject.toml",
+      "bytes": 596,
+      "sha256": "78b4ee15328d3f4552ebfcda0b3faa85e5864b385a37dcfb61a2102d5a506379"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1064,
+      "sha256": "404e512fd6c13dfe19e7fc0908b07996e78a95c3d77ca8a91ea887bfa81b1263"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14826,
+      "sha256": "d97cd89784d272a7e8ed00b86601da6d77d46d839e1be8b83cb5f126e6e6b1e2"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 2237,
+      "sha256": "0b02681e3841744902e00a431db0814eb73395bd9e0966afdf9fbf68e3ad6d96"
+    },
+    {
+      "path": "results/VERIFICATION_REPORT.md",
+      "bytes": 5351,
+      "sha256": "2f9def4b30bb10f630dbb664c81f990d12afdf230fcb0e82563819ff038b4ce4"
+    },
+    {
+      "path": "results/step1_ablation.json",
+      "bytes": 12102,
+      "sha256": "16420a72174ea55271176c6edbede30f6437c03687477a9dbf7fcd9b7f6cf7dd"
+    },
+    {
+      "path": "results/step1_ablation.csv",
+      "bytes": 2459,
+      "sha256": "84fafce5930515e31cc671c6e74c6c2891002be13ff5e6c49c44b4283410923e"
+    },
+    {
+      "path": "results/step2_generalization.json",
+      "bytes": 19245,
+      "sha256": "4fabc074b336b946686fbeec9f53162d4331c6b727640a446a4680d51fd47a50"
+    },
+    {
+      "path": "results/step3_wetlab.json",
+      "bytes": 12073,
+      "sha256": "5248ff4c3f55c8bdb77ec3bdccdcafc6604e7bdaacf7eeaf89dccc5b13e3d7de"
+    },
+    {
+      "path": "results/step3_wetlab.csv",
+      "bytes": 32773,
+      "sha256": "a9328eb9925a06ad2921e460c807b7e173e9e6a4dae0e113a88ccc6cbacab54a"
+    },
+    {
+      "path": "results/step4_scaling.json",
+      "bytes": 10557,
+      "sha256": "af1525df2e068ef30f8c182f3732bbecb8230171fb1d02dc160ec4c034c28d36"
+    },
+    {
+      "path": "results/fig_step1_ablation.png",
+      "bytes": 540610,
+      "sha256": "d8ebebf197d3c17da90371b6ecd3e8946eb517dbab2ac80cf5503cd4ad650ab9"
+    },
+    {
+      "path": "results/fig_step2_healing_and_hack.png",
+      "bytes": 632226,
+      "sha256": "9ab776164cf03079b0a4ba649889f74d2b6c79a12e2a68a35d7729e8123ea3bb"
+    },
+    {
+      "path": "results/fig_step3_browning.png",
+      "bytes": 493647,
+      "sha256": "7cdc6bb051f1648814efd0178e4f6a7e832bdebedee686ebb48c7c6b1095fdc3"
+    },
+    {
+      "path": "results/fig_step4_scaling.png",
+      "bytes": 231868,
+      "sha256": "43fede28443db377f1a5ada0fa7ebaf25c472a11b2a13003b54d52d4d6e56328"
+    },
+    {
+      "path": "results/checkpoints/step1_M0_best.pt",
+      "bytes": 5405,
+      "sha256": "827ccf9e8332513e94b329ca92184f44bb2b97dab25ac0ed8e7b8be01deb3493"
+    },
+    {
+      "path": "results/checkpoints/step1_M1_best.pt",
+      "bytes": 277089,
+      "sha256": "995f205ae221e5cdaa5b0e912833ccaf0f56dbee25efc5a2389c0e9d46a8ff6f"
+    },
+    {
+      "path": "results/checkpoints/step1_M2_best.pt",
+      "bytes": 10258,
+      "sha256": "938deadb7a7a54f54365e537bacf16353ef01ca8b22537dfaea86a3eeb1698b2"
+    },
+    {
+      "path": "results/checkpoints/step1_M3_best.pt",
+      "bytes": 10258,
+      "sha256": "afcd87c20f00c3cc66e3bfc5705a82982ae7a0bfe8d7a478f21ae75bf5538c47"
+    },
+    {
+      "path": "results/checkpoints/step3_M3_browning.pt",
+      "bytes": 11598,
+      "sha256": "34db3eaa4c5a9daaa2a7b5da7afb4701d4978d9b1b988fe8d0ee531eb722d819"
+    },
+    {
+      "path": "assets/hero_overview.png",
+      "bytes": 528207,
+      "sha256": "6734b68da8a78db5ef906832e4de5ad2f5e1f8ee5f7ff933ea9343e1ea2800d4"
+    },
+    {
+      "path": "assets/spheroid_healing_demo.gif",
+      "bytes": 1287830,
+      "sha256": "03d5131c7310fc651540631946c256361cc874276afe9bd145fd66362b52e4ef"
+    },
+    {
+      "path": "data/browning_elife2021/AllConfocalData.csv",
+      "bytes": 61309,
+      "sha256": "ed33ada34fa3bac2e3dd6d460f295c5e48f26ad6a710f918972dcbb48e4a6682"
+    },
+    {
+      "path": "data/browning_elife2021/ConfocalData.csv",
+      "bytes": 39045,
+      "sha256": "1cca9bf24004337450a4856debb6ee57c33714f0adb8b30bc2133b991b119d56"
+    },
+    {
+      "path": "data/browning_elife2021/IncucyteData.csv",
+      "bytes": 455516,
+      "sha256": "f0665a7f45c0e895d87ca5812698369309693caecb1ba810d7059352c9dc91e1"
+    },
+    {
+      "path": "data/browning_elife2021/manifest.json",
+      "bytes": 1674,
+      "sha256": "611dfc6489520beb72bfdeb0c5adfda66f9e791e68c3f96bb0a70bc2c1e61492"
+    },
+    {
+      "path": "demo_web/index.html",
+      "bytes": 91402,
+      "sha256": "da469c54e5532a6d647be95f0b20d06579d823fa355387ec40199ca83d559bf0"
+    },
+    {
+      "path": "demo_web/tan_engine.js",
+      "bytes": 60181,
+      "sha256": "a61b978661f5318cb10aecae8bd1f38bfada3b282a76cc9a51abb3b548dea399"
+    },
+    {
+      "path": "demo_web/weights_m3_578.json",
+      "bytes": 20054,
+      "sha256": "36e64ae20152bb9633d91bcde4460a534c3fd348035253b6793888b42f361d40"
+    },
+    {
+      "path": "demo_web/ref_step_fixture.json",
+      "bytes": 24872,
+      "sha256": "048b93c91fd965609e5c2990400203b8c3cd109a5a56195fedcf677661239c4e"
+    },
+    {
+      "path": "demo_web/test_web_equivalence.py",
+      "bytes": 34009,
+      "sha256": "d25c59012c230c1b783adcb76bf07473901e95188268820bec2d23a2bd0b1ec4"
+    },
+    {
+      "path": "immune_tme_demo/results_tme.json",
+      "bytes": 138247,
+      "sha256": "0b6aa31ce79227be29b4dc5885ae5f2a0cb7356c92d97c7fba284cac2a3a02a2"
+    },
+    {
+      "path": "immune_tme_demo/IMMUNE_TME_REPORT.md",
+      "bytes": 11993,
+      "sha256": "eaadeb4d7c78290aa00d0f359e4dcdc4223ae242f5b955f6f6618b5be1e10846"
+    },
+    {
+      "path": "immune_tme_demo/fig_immune_tme_regimes.png",
+      "bytes": 1452382,
+      "sha256": "ff3c5ae56981ac0330fa5b082bcc54d9bf646c121364a4ce2cbfaba8f678fb4c"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 2048,
+      "sha256": "ec3d5d9d21e54a3ddf31f6b173679e3002e38a453d224f8895c278c2aa33f782"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 1134011,
+      "sha256": "f53b627ba052b7119f20704d124b28f50ddba2937e10e707d810903135048bc9"
+    },
+    {
+      "path": "paper/references.bib",
+      "bytes": 13890,
+      "sha256": "b2327fe1468744b5a000b8f6d7be68e4e64efe609b6e4f664592cef99ac79094"
+    },
+    {
+      "path": "paper/qa_paper.py",
+      "bytes": 55862,
+      "sha256": "0f9149ab4e4c0414bc49a7720d1444e90f872cce310f4bb7c476d6e9c9ecc935"
+    },
+    {
+      "path": "theory_teamwork/MASTER_THEORY_SYNTHESIS.md",
+      "bytes": 9465,
+      "sha256": "22c44cb3d6e850fb1cb4c8fab96e72aa820faddcda3873d4b25b20db386979f7"
+    },
+    {
+      "path": "wetlab_extra/data_real/manifest.json",
+      "bytes": 11616,
+      "sha256": "c369de2331080b342bd3465baf917334268c99fc935e9ce77c141f14f2fd1257"
+    },
+    {
+      "path": "formal_lean4/AntiRewardHacking.lean",
+      "bytes": 48409,
+      "sha256": "f66a302b346145f82f76f933e03fa4fb14a70f0ea3abdb545c5bb8bfe447d65c"
+    },
+    {
+      "path": "formal_lean4/BiologicalControlAnd3D.lean",
+      "bytes": 37279,
+      "sha256": "572102c1bca4dabd91bb2410c8d03d80d5ee46895578a29a14c020cc73f8e357"
+    },
+    {
+      "path": "formal_lean4/CoupledAndScaling.lean",
+      "bytes": 78395,
+      "sha256": "cbb411535ccdfbee32378ca0c02427e8a776e5f0a9fe196e31db87568f44402e"
+    },
+    {
+      "path": "formal_lean4/DynamicsStability.lean",
+      "bytes": 50284,
+      "sha256": "bcebdef95925c5f5179de15cbbeef8cb1a40b5dc9da711ca83ded60cde852b8b"
+    },
+    {
+      "path": "formal_lean4/Expressivity.lean",
+      "bytes": 35180,
+      "sha256": "887dbf9e09316c95bb6ed9a9e903baa439476d35479955442fd9b21a42333416"
+    },
+    {
+      "path": "formal_lean4/Identifiability.lean",
+      "bytes": 41327,
+      "sha256": "cea2ee7dcd7ae8486815267d1c7a7a7167c461d44f25c55e850f46cb29589fc7"
+    },
+    {
+      "path": "formal_lean4/MoriZwanzig.lean",
+      "bytes": 22065,
+      "sha256": "17c0b507a5968e6b845b3807c6886d6140dd2edea1975025c9894122df6ccac0"
+    },
+    {
+      "path": "formal_lean4/PDESolver.lean",
+      "bytes": 63253,
+      "sha256": "673d48d902f73ba7143c04ec83fa767d405a4b9e09b3231731efac9d1bfb4bc5"
+    }
+  ],
+  "release_bundle_files_count": 7,
+  "release_bundle_files": [
+    {
+      "path": "release_bundle/CITATION.cff",
+      "bytes": 4142,
+      "sha256": "b6c93e043dfbe5939b1e21f9772e03e4442c82ef305d99774e11db476e0a89ce"
+    },
+    {
+      "path": "release_bundle/zenodo_metadata.json",
+      "bytes": 9689,
+      "sha256": "451be193849296e9febf9ff163f5634e8226b4a5e86090cdc72e580e6d557d78"
+    },
+    {
+      "path": "release_bundle/ci.yml",
+      "bytes": 7319,
+      "sha256": "2e94b590b61d1f7cd01e50966835f47b9752df751338282b91ece76a938d9bbf"
+    },
+    {
+      "path": "release_bundle/REPRODUCIBILITY.md",
+      "bytes": 23093,
+      "sha256": "3c7766c056310ca7fa723184f9643c3e43c704e0af9e526964f9a0a50998c3a4"
+    },
+    {
+      "path": "release_bundle/CONTRIBUTING.md",
+      "bytes": 7970,
+      "sha256": "5a3d993cf078b5f639c9e9660cdb1d7fa69e25c33cbc2f86c5976ba5a4840ae1"
+    },
+    {
+      "path": "release_bundle/audit_release_integrity.py",
+      "bytes": 61895,
+      "sha256": "b3e7cd1c1c0dfabd2a0fc176505e14e72d4591b6b542d5a830d0bd0c4654282b"
+    },
+    {
+      "path": "release_bundle/RELEASE_CHECKLIST.md",
+      "bytes": 10588,
+      "sha256": "85d86947881c1cdc02837c8eaa628af3c947a1f33abc6dd3d42aa9592ea33264"
+    }
+  ],
+  "advisory_hygiene": {
+    "windows_paths_auxiliary_count": 233,
+    "windows_paths_auxiliary": [
+      {
+        "path": "paper/qa_paper.py",
+        "line": 141,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "LEAN4_EXTERNAL_ROOT = Path(r\"<WIN_DRIVE>:/<REDACTED_PATH>\")"
+      },
+      {
+        "path": "paper/sections/03_theory_lean4.tex",
+        "line": 5,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "This section establishes the six core theorems and supporting propositions governing \\TANCell{}'s expressivity, macroscopic identifiability, numerical stabil..."
+      },
+      {
+        "path": "paper/sections/03_theory_lean4.tex",
+        "line": 40,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "\\item \\textbf{Markov and 1D-State Collapse:} Any memoryless rule (\\texttt{M0}) yields $\\Delta \\mathbf{y}_T \\equiv 0$ identically. Any 1D contracting state $z..."
+      },
+      {
+        "path": "paper/sections/03_theory_lean4.tex",
+        "line": 104,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "\\caption{\\textbf{Formal Lean~4 Specification Traceability Registry.} All six Lean~4 modules ($261\\text{ KB}$ total, containing all 50 specified theorem ident..."
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 3,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "团队正在后台推进 Mori-Zwanzig 投影推导、RG 慢流形参数界定、构造蓝图与失败边界分析，以及 `theory_teamwork/scripts_t1/` 数值验证脚本，完成后会直接产出报告至 [track01_rg_minimal_params.md](file:///<WIN_DRIVE>:/<RE..."
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 8,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **Deliverable target**: [track01_rg_minimal_params.md](file:///<WIN_DRIVE>:/<REDACTED_PATH> 和 [scripts_t1/](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 12,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **核心理论报告**：[track01_rg_minimal_params.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 14,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [verify_mori_zwanzig.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 15,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [verify_kernel_compression.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 16,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [verify_tan_cell_budget.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 17,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [run_all_t1.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [t1_results_summary.json](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **闸门验证证据**：[GATE_RESULT.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track01.txt",
+        "line": 30,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `python -W error::Warning .../scripts_t1/run_all_t1.py` 两次确定性运行全部通过（退出码 `0`、零警告）；三个独立验证脚本全部通过；报告数值与 [t1_results_summary.json](file:///<WIN_DRIVE>:/<REDACTE..."
+      },
+      {
+        "path": "theory_teamwork/logs/out_track02.txt",
+        "line": 4,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 产出报告：[track02_identifiability_and_tan_theorems.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track02.txt",
+        "line": 12,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **理论推导与可行性报告**：[track02_identifiability_and_tan_theorems.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track02.txt",
+        "line": 14,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 核心反应-扩散/Greenspan 物理与前向算子：[models_rd.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track02.txt",
+        "line": 15,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- FIM/SVD 秩检与定理数值验真脚本：[verify_identifiability.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track02.txt",
+        "line": 16,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 机器可读验证汇总：[verification_summary.json](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track02.txt",
+        "line": 17,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 自动化测试集：[test_track02_verification.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track03_resume.txt",
+        "line": 1,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "已将 Track 3 收尾与双门禁审计任务（含 `[skip-interview]`）移交给 `teamwork` 多智能体团队执行，正在针对 [track03_stability_and_anti_hacking.md](file:///<WIN_DRIVE>:/<REDACTED_PATH> 及 [scrip..."
+      },
+      {
+        "path": "theory_teamwork/logs/out_track04.txt",
+        "line": 1,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "已将 Track 4（$10^5 \\to 10^6 \\to 10^8$ 多智能体组织模拟硬件 Roofline 与软硬件协同设计架构）任务原样交由 Teamwork 多智能体团队执行（跳过访谈阶段，`[skip-interview]`），团队将完成理论推导、本地 i7-1255U 实测微基准脚本（`theory_..."
+      },
+      {
+        "path": "theory_teamwork/logs/out_track05.txt",
+        "line": 1,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "已将 Track 5 的多细胞生物学可行性审计、红队剖析与 2026–2029 湿实验锚定路线图任务直接交由 `teamwork` 多智能体团队执行（跳过访谈，目标报告路径已锁定为 [track05_biology_redteam_and_roadmap.md](file:///<WIN_DRIVE>:/<RED..."
+      },
+      {
+        "path": "theory_teamwork/logs/out_track05.txt",
+        "line": 8,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **主审计报告（72.2 KB）**：[track05_biology_redteam_and_roadmap.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/logs/out_track05.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **程序化参数/显存/Roofline 校验脚本**：[verify_track05_budgets.py](file:///<WIN_DRIVE>:/<REDACTED_PATH> `0`，直接对齐 `src/tan_tissue/` 基线：`M3=578, M2=578, M0=588, M1=68,36..."
+      },
+      {
+        "path": "theory_teamwork/logs/out_track05.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **结构化校验汇总 JSON**：[budget_verification_summary.json](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track01.txt",
+        "line": 5,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Reference prior TAN codebase & verified baseline (read-only reference): `<WIN_DRIVE>:/<REDACTED_PATH>` (especially `README.md` and `CURRENT_RESEARCH_STATE.md`)."
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track01.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "`<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track01.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "(Do NOT modify files outside `<WIN_DRIVE>:/<REDACTED_PATH>` to avoid colliding with sibling tracks or the core implementation team.)"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track02.txt",
+        "line": 5,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Reference prior TAN codebase & verified baseline (read-only reference): `<WIN_DRIVE>:/<REDACTED_PATH>` (specifically TAN-I Natural State Collisions, TAN-I Pr..."
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track02.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "`<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track02.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "(Do NOT modify files outside `<WIN_DRIVE>:/<REDACTED_PATH>`.)"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track03.txt",
+        "line": 5,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Reference prior TAN codebase (read-only): `<WIN_DRIVE>:/<REDACTED_PATH>`."
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track03.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "`<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track03.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "(Do NOT modify files outside `<WIN_DRIVE>:/<REDACTED_PATH>`.)"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track03_resume.txt",
+        "line": 4,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Report: `<WIN_DRIVE>:/<REDACTED_PATH>` (73.5 KB)"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track03_resume.txt",
+        "line": 5,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Scripts & Results: `<WIN_DRIVE>:/<REDACTED_PATH>` (`exp1_pde_lyapunov_cfl.py`, `exp2_soft_to_discrete_w1.py`, `exp3_anti_reward_hacking.py`, `run_all_t3.py..."
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track04.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "`<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track04.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "(Do NOT modify files outside `<WIN_DRIVE>:/<REDACTED_PATH>`.)"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track04_resume.txt",
+        "line": 4,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Report: `<WIN_DRIVE>:/<REDACTED_PATH>` (53.9 KB)"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track04_resume.txt",
+        "line": 5,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Scripts & Results: `<WIN_DRIVE>:/<REDACTED_PATH>` (`bench_t4_cpu.py`, `bench_t4_cpu_results.json`, `verify_t4_deliverables.py`)"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track05.txt",
+        "line": 8,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "`<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "theory_teamwork/prompts/prompt_track05.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "(Do NOT modify files outside `<WIN_DRIVE>:/<REDACTED_PATH>`.)"
+      },
+      {
+        "path": "theory_teamwork/scripts_t3/t3_verification_results.json",
+        "line": 215,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "$.exp1.exp1b_latent_lyapunov.m3_checkpoint: <WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "theory_teamwork/scripts_t3/t3_verification_results.json",
+        "line": 216,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "$.exp1.exp1b_latent_lyapunov.m1_checkpoint: <WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1.txt",
+        "line": 8,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "Hi there! It looks like a few requirements have not been met yet to proceed. For all the specific details, please take a look at this document: [PREREQUISITE..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1.txt",
+        "line": 16,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "请告知你想如何继续（例如回复 **\"Set it up for me\"**，或者指示团队改走替代路线，例如不使用 LEMMA/WSL、直接基于本地 Windows `<WIN_DRIVE>:/<REDACTED_PATH>` + `verify.ps1` 完成两个文件的形式化与验证），我会立刻把你的指令转达给 `..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1_v2.txt",
+        "line": 14,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- [Expressivity.lean (math_lab)](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1_v2.txt",
+        "line": 15,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [Expressivity.lean (formal_lean4)](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1_v2.txt",
+        "line": 17,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- [MoriZwanzig.lean (math_lab)](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1_v2.txt",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [MoriZwanzig.lean (formal_lean4)](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1_v2.txt",
+        "line": 55,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "File: <WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1_v2.txt",
+        "line": 80,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "File: <WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1_v2.txt",
+        "line": 105,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Gate 1 **PASS**（见 [GATE_RESULT.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t1_v2.txt",
+        "line": 107,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 交接记录见 [handoff.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t2_v2.txt",
+        "line": 6,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- **主文件**：[PDESolver.lean](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t2_v2.txt",
+        "line": 7,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **逐字节镜像**：[PDESolver.lean](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t2_v2.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **门禁审计**：Gate 1（[GATE_RESULT.md](file:///<WIN_DRIVE>:/<REDACTED_PATH> 2（`teamwork_reviewer`: PASS，`teamwork_challenger`: PASS）"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t2_v2.txt",
+        "line": 23,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\PDESolver.lean"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t2_v2.txt",
+        "line": 28,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "File: <WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3.txt",
+        "line": 1,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "已将 Module 4（[DynamicsStability.lean](file:///<WIN_DRIVE>:/<REDACTED_PATH> `teamwork` 团队（已带 `[skip-interview]`），团队推进完成或需要反馈时会自动回传进展。"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3.txt",
+        "line": 8,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "Hi there! It looks like a few requirements have not been met yet to proceed. For all the specific details, please take a look at this document: [PREREQUISITE..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3.txt",
+        "line": 16,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "如果你希望不走依赖 WSL/LEMMA 的 `teamwork_lean` 路线，而是直接使用本机 Windows 下已配好的 `<WIN_DRIVE>:/<REDACTED_PATH>` 环境来完成 [DynamicsStability.lean](file:///<WIN_DRIVE>:/<REDACTED_..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3_v2.txt",
+        "line": 8,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- [DynamicsStability.lean (math_lab)](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3_v2.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [DynamicsStability.lean (formal_lean4)](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3_v2.txt",
+        "line": 28,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "执行命令（工作目录 `<WIN_DRIVE>:/<REDACTED_PATH>`）："
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3_v2.txt",
+        "line": 30,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\DynamicsStability.lean"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3_v2.txt",
+        "line": 35,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "File: <WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3_v2.txt",
+        "line": 68,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Gate 1：`teamwork_test_writer` PASS — [GATE_RESULT.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t3_v2.txt",
+        "line": 70,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Sentinel 交接单：[handoff.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t4_v2.txt",
+        "line": 9,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- [Identifiability.lean](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t4_v2.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [Identifiability.lean (mirror)](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t4_v2.txt",
+        "line": 12,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- [AntiRewardHacking.lean](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t4_v2.txt",
+        "line": 13,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [AntiRewardHacking.lean (mirror)](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t4_v2.txt",
+        "line": 14,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 门禁报告：[GATE_RESULT.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t4_v2.txt",
+        "line": 52,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "File: <WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t4_v2.txt",
+        "line": 79,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "File: <WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 5,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "`tan-tissue-micro` 的开源发布级升级已完成，并通过 **Gate 1** 与 **Gate 2**（两轮冷启动审计 + Challenger 探针）全量验收，所有隔离边界（`theory_teamwork/`、`paper/`、`wave2_pipeline/`、`data/`、`<WIN_DR..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **可编辑安装**：`pip install -e . --no-build-isolation --no-deps` → 退出码 `0`（`tan-tissue 0.2.0`，CLI 入口 `<WIN_DRIVE>:/<REDACTED_PATH>`）。"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 13,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 新增形式化一致性测试：[test_formal_conformance.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 14,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 新增 CLI 与可信诊断测试：[test_cli_and_diagnostics.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 28,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 生成视觉资产：[hero_overview.png](file:///<WIN_DRIVE>:/<REDACTED_PATH>`528,207 bytes`，`1736x1448`）与 [spheroid_healing_demo.gif](file:///<WIN_DRIVE>:/<REDACTED_PAT..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 37,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [config.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 38,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [models.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 39,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [soft_sim.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 40,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [hard_rollout.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 41,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [gpu_kernels.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 42,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [__init__.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 43,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [pyproject.toml](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 44,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [README.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 46,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [trust_diagnostics.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 47,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [cli.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 48,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [test_formal_conformance.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 49,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [test_cli_and_diagnostics.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 50,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [hero_overview.png](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 51,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [spheroid_healing_demo.gif](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 52,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [LICENSE](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t5.txt",
+        "line": 53,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [CHANGELOG.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 7,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "`TAN-Tissue` 出版级 LaTeX 论文、可复现矢量图流水线、自动化 QA 工具链及完整编译 PDF 已全部完成（严格限定在 `paper/` 目录内，未触碰 `src/`、`tests/`、`results/`、`theory_teamwork/` 与 `<WIN_DRIVE>:/<REDACTED_..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 11,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [main.tex](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 12,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [references.bib](file:///<WIN_DRIVE>:/<REDACTED_PATH> 条 BibTeX 文献）"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 13,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [00_abstract.tex](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 14,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [01_intro.tex](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 15,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [02_formulation.tex](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 16,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [03_theory_lean4.tex](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 17,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [04_experiments.tex](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [05_redteam_limitations.tex](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [06_conclusion.tex](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 20,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [appendix.tex](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 22,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [generate_paper_figures.py](file:///<WIN_DRIVE>:/<REDACTED_PATH> JSON/CSV/Python 源码，零手写假数）"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 24,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [fig01_architecture_and_mz.pdf](file:///<WIN_DRIVE>:/<REDACTED_PATH> / [PNG](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 25,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [fig02_step1_ablation.pdf](file:///<WIN_DRIVE>:/<REDACTED_PATH> / [PNG](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 26,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [fig03_step2_generalization.pdf](file:///<WIN_DRIVE>:/<REDACTED_PATH> / [PNG](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 27,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [fig04_step3_browning.pdf](file:///<WIN_DRIVE>:/<REDACTED_PATH> / [PNG](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 28,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [fig05_theory_stability_w1.pdf](file:///<WIN_DRIVE>:/<REDACTED_PATH> / [PNG](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 29,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [fig06_scaling_roofline_roadmap.pdf](file:///<WIN_DRIVE>:/<REDACTED_PATH> / [PNG](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 31,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [qa_paper.py](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 32,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [build_pdf.ps1](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 33,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [main.pdf](file:///<WIN_DRIVE>:/<REDACTED_PATH> 页，1,134,011 bytes）"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 40,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- Lean 4 实盘双路径审计：准确反映 `STATIC_CLEAN_KERNEL_PENDING` 状态（`<WIN_DRIVE>:/<REDACTED_PATH>` 中 7 个 `.lean` 文件与 `formal_lean4` 中 `6/6` 规范模块均零 `sorry`/`admit`/自定义 `ax..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w1_t6.txt",
+        "line": 43,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- 本机通过 `pdflatex -> bibtex -> pdflatex x2` 及 `build_pdf.ps1 -SkipFigures -SkipQA` 均以 `rc=0` 编译生成 [main.pdf](file:///<WIN_DRIVE>:/<REDACTED_PATH> 页）。"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t1.txt",
+        "line": 8,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- [CoupledAndScaling.lean](file:///<WIN_DRIVE>:/<REDACTED_PATH>`78,395` bytes）"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t1.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [CoupledAndScaling.lean](file:///<WIN_DRIVE>:/<REDACTED_PATH>`78,395` bytes）"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t1.txt",
+        "line": 12,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **门禁报告**：Gate 1（[GATE_RESULT.md](file:///<WIN_DRIVE>:/<REDACTED_PATH> 2（`teamwork_reviewer` 与 `teamwork_challenger`）PASS。"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t1.txt",
+        "line": 35,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "执行命令：`powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\CoupledAndScaling.lean`（退出码 `0`）"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t1.txt",
+        "line": 39,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "File: <WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t2.txt",
+        "line": 6,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- [BiologicalControlAnd3D.lean](file:///<WIN_DRIVE>:/<REDACTED_PATH>`<WIN_DRIVE>:/<REDACTED_PATH>`）"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t2.txt",
+        "line": 7,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [BiologicalControlAnd3D.lean](file:///<WIN_DRIVE>:/<REDACTED_PATH>`<WIN_DRIVE>:/<REDACTED_PATH>`）"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t2.txt",
+        "line": 14,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\BiologicalControlAnd3D.lean"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t2.txt",
+        "line": 42,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [GATE_RESULT.md](file:///<WIN_DRIVE>:/<REDACTED_PATH>"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t4.txt",
+        "line": 8,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [export_weights.py](file:///<WIN_DRIVE>:/<REDACTED_PATH> `results/checkpoints/step1_M3_best.pt` 导出真实训练的 `M3TANCell` 权重（`25` 个 FP32 张量，精确 `578` 参数 = `2,312`..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t4.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [weights_m3_578.json](file:///<WIN_DRIVE>:/<REDACTED_PATH>`B_z = 1.375733733177185`，排序 `<f4` SHA-256：`8b37d276ba24d332138112da109b8d5812005ccace95548f2ae67..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t4.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [ref_step_fixture.json](file:///<WIN_DRIVE>:/<REDACTED_PATH> 细胞 `M3TANCell.forward_step` PyTorch 输入/输出验证夹具（`euler` + `exp_euler`）。"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t4.txt",
+        "line": 11,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [tan_engine.js](file:///<WIN_DRIVE>:/<REDACTED_PATH> ES6/UMD 仿真引擎，完整实现 5 阶段 `M3TANCell`、2D Patankar-IMEX RB-GS 反应扩散 PDE（`c` 营养 / `p` 药物）、$O(N)$ 空间网格力学（`M_m..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t4.txt",
+        "line": 12,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [index.html](file:///<WIN_DRIVE>:/<REDACTED_PATH> CDN、支持直接双击 `file://` 与 GitHub Pages 的 Distill 风格暗色交互界面（内联 `weights_m3_578.json`、徽章 `578 params (2.3 KB) ·..."
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t4.txt",
+        "line": 13,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- [test_web_equivalence.py](file:///<WIN_DRIVE>:/<REDACTED_PATH> 等价性、行为不变量/性能基准及离线 HTML 检查套件。"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w2_t4.txt",
+        "line": 28,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "完整门禁报告见 [GATE_RESULT.md](file:///<WIN_DRIVE>:/<REDACTED_PATH> [index.html](file:///<WIN_DRIVE>:/<REDACTED_PATH> 试玩手术刀切割与三层球体自愈效果。"
+      },
+      {
+        "path": "wave2_pipeline/logs/out_w3_t3.txt",
+        "line": 1,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "已将任务完整移交给 `teamwork` 多智能体团队执行，正在 `<WIN_DRIVE>:/<REDACTED_PATH>` 内构建 GitHub Release v1.0 与 Zenodo 归档治理及完整性审计包。待团队发来进度、确认请求或最终结果后，我将第一时间同步给你。"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t1_lean_expr_mz.txt",
+        "line": 1,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "/teamwork [skip-interview] [IMPORTANT ROUTING DIRECTIVE: Execute via the standard General `teamwork_orchestrator` software-engineering workflow on NATIVE WIN..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t1_lean_expr_mz.txt",
+        "line": 3,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "Build and verify Modules 1 & 2 of the `tan-tissue-micro` formal specification library (`Expressivity.lean` and `MoriZwanzig.lean`) on native Windows using th..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t1_lean_expr_mz.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "1. `<WIN_DRIVE>:/<REDACTED_PATH>` (and copy the verified file verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`)"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t1_lean_expr_mz.txt",
+        "line": 7,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "2. `<WIN_DRIVE>:/<REDACTED_PATH>` (and copy the verified file verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`)"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t1_lean_expr_mz.txt",
+        "line": 11,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\Expressivity.lean"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t1_lean_expr_mz.txt",
+        "line": 12,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\MoriZwanzig.lean"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t1_lean_expr_mz.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t1_lean_expr_mz.txt",
+        "line": 20,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t1_lean_expr_mz.txt",
+        "line": 21,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t2_lean_pde.txt",
+        "line": 1,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "/teamwork [skip-interview] [IMPORTANT ROUTING DIRECTIVE: Execute via the standard General `teamwork_orchestrator` software-engineering workflow on NATIVE WIN..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t2_lean_pde.txt",
+        "line": 3,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "Build and verify Module 3 of the `tan-tissue-micro` formal specification library (`PDESolver.lean`) on native Windows using the pre-installed local Lean 4 + ..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t2_lean_pde.txt",
+        "line": 6,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t2_lean_pde.txt",
+        "line": 7,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Copy the verified file verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t2_lean_pde.txt",
+        "line": 11,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\PDESolver.lean"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t2_lean_pde.txt",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` (Section 1.2 Theorem 1.1)"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t2_lean_pde.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t3_lean_stability.txt",
+        "line": 1,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "/teamwork [skip-interview] [IMPORTANT ROUTING DIRECTIVE: Execute via the standard General `teamwork_orchestrator` software-engineering workflow on NATIVE WIN..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t3_lean_stability.txt",
+        "line": 3,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "Build and verify Module 4 of the `tan-tissue-micro` formal specification library (`DynamicsStability.lean`) on native Windows using the pre-installed local L..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t3_lean_stability.txt",
+        "line": 6,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t3_lean_stability.txt",
+        "line": 7,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Copy the verified file verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t3_lean_stability.txt",
+        "line": 11,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\DynamicsStability.lean"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t3_lean_stability.txt",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` (Sections 1.3 & 1.4, Theorems 1.2 & 1.3)"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t3_lean_stability.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`, `mechanics.py`, `soft_sim.py`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t4_lean_id_arh.txt",
+        "line": 1,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "/teamwork [skip-interview] [IMPORTANT ROUTING DIRECTIVE: Execute via the standard General `teamwork_orchestrator` software-engineering workflow on NATIVE WIN..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t4_lean_id_arh.txt",
+        "line": 3,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "Build and verify Modules 5 & 6 of the `tan-tissue-micro` formal specification library (`Identifiability.lean` and `AntiRewardHacking.lean`) on native Windows..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t4_lean_id_arh.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "1. `<WIN_DRIVE>:/<REDACTED_PATH>` (and copy verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`)"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t4_lean_id_arh.txt",
+        "line": 7,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "2. `<WIN_DRIVE>:/<REDACTED_PATH>` (and copy verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`)"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t4_lean_id_arh.txt",
+        "line": 11,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\Identifiability.lean"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t4_lean_id_arh.txt",
+        "line": 12,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\AntiRewardHacking.lean"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t4_lean_id_arh.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t4_lean_id_arh.txt",
+        "line": 20,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t4_lean_id_arh.txt",
+        "line": 21,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t5_opensource_sim.txt",
+        "line": 4,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **Allowed write scope**: `<WIN_DRIVE>:/<REDACTED_PATH>` (`src/`, `tests/`, `scripts/`, `assets/`, `pyproject.toml`, `README.md`, `LICENSE`, `CHANGELOG.md`)."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t5_opensource_sim.txt",
+        "line": 5,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- **DO NOT touch**: `theory_teamwork/`, `paper/`, `wave2_pipeline/`, `<WIN_DRIVE>:/<REDACTED_PATH>`, or delete/corrupt the frozen Group 6 verification artifa..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t5_opensource_sim.txt",
+        "line": 8,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t5_opensource_sim.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 1,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "/teamwork [skip-interview] Author a complete, publication-grade LaTeX research manuscript and reproducible vector-figure pipeline for `TAN-Tissue` inside `<W..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 4,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **Allowed write scope**: STRICTLY inside `<WIN_DRIVE>:/<REDACTED_PATH>` ONLY."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 5,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- **DO NOT modify** `src/`, `tests/`, `results/`, `theory_teamwork/`, or `<WIN_DRIVE>:/<REDACTED_PATH>`."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 11,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 12,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 13,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 14,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 16,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 17,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` + `scripts_t1/t1_results_summary.json`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` + `scripts_t2/verification_summary.json`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` + `scripts_t3/t3_verification_results.json`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 20,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` + `scripts_t4/bench_t4_cpu_results.json`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 21,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` + `scripts_t5/budget_verification_summary.json`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w1_t6_paper_latex.txt",
+        "line": 23,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` (Author: **Li Zexu**, School of Physics and Astronomy, University of Leeds; strict non-overclaiming discipline)."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t1_lean_coupled_scaling.txt",
+        "line": 1,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "/teamwork [skip-interview] [IMPORTANT ROUTING DIRECTIVE: Execute via the standard General `teamwork_orchestrator` software-engineering workflow on NATIVE WIN..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t1_lean_coupled_scaling.txt",
+        "line": 3,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "Build and verify Module 7 of the full-stack `tan-tissue-micro` Lean 4 formal verification suite (`CoupledAndScaling.lean`) on native Windows using the pre-in..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t1_lean_coupled_scaling.txt",
+        "line": 6,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t1_lean_coupled_scaling.txt",
+        "line": 7,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Copy the verified file verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t1_lean_coupled_scaling.txt",
+        "line": 11,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\CoupledAndScaling.lean"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t1_lean_coupled_scaling.txt",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t1_lean_coupled_scaling.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t1_lean_coupled_scaling.txt",
+        "line": 20,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t2_lean_control_3d.txt",
+        "line": 1,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "/teamwork [skip-interview] [IMPORTANT ROUTING DIRECTIVE: Execute via the standard General `teamwork_orchestrator` software-engineering workflow on NATIVE WIN..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t2_lean_control_3d.txt",
+        "line": 3,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "Build and verify Module 8 of the full-stack `tan-tissue-micro` Lean 4 formal verification suite (`BiologicalControlAnd3D.lean`) on native Windows using the p..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t2_lean_control_3d.txt",
+        "line": 6,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t2_lean_control_3d.txt",
+        "line": 7,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Copy the verified file verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t2_lean_control_3d.txt",
+        "line": 11,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\BiologicalControlAnd3D.lean"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t2_lean_control_3d.txt",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` (Theorem 1.3 Part 4, Prop 2.2 Regime B, Section 3.3 Trust Diagnostics)"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t2_lean_control_3d.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` (Modes M1–M9: 3D Q-tensor ECM, Implicit Upwind Advection, Warburg Acidification)"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t3_extended_3d_pmin_rl.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **Allowed write scope**: STRICTLY inside `<WIN_DRIVE>:/<REDACTED_PATH>` ONLY."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t4_interactive_web_demo.txt",
+        "line": 3,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Build a zero-dependency, GitHub-Pages-ready **Interactive Real-Time `TAN-Cell` (578-Parameter) Web Cellular Simulator** inside `<WIN_DRIVE>:/<REDACTED_PATH>`..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t4_interactive_web_demo.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **Allowed write scope**: STRICTLY inside `<WIN_DRIVE>:/<REDACTED_PATH>` ONLY."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t5_heterogeneous_immune_tme.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **Allowed write scope**: STRICTLY inside `<WIN_DRIVE>:/<REDACTED_PATH>` ONLY."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w2_t6_wetlab_multi_benchmark.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **Allowed write scope**: STRICTLY inside `<WIN_DRIVE>:/<REDACTED_PATH>` ONLY."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_resume_ext.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Inside `<WIN_DRIVE>:/<REDACTED_PATH>`:"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_resume_ext.txt",
+        "line": 13,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Write ONLY inside `<WIN_DRIVE>:/<REDACTED_PATH>`. Do NOT touch any files outside `experiments_extended/`."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_resume_release.txt",
+        "line": 3,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Build and verify the complete **Open-Source GitHub Release v1.0 & Zenodo Academic Archive Governance / Integrity Audit Package** inside `<WIN_DRIVE>:/<REDACT..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_resume_release.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **Allowed write scope**: STRICTLY inside `<WIN_DRIVE>:/<REDACTED_PATH>` ONLY."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_resume_wetlab.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Inside `<WIN_DRIVE>:/<REDACTED_PATH>`:"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_resume_wetlab.txt",
+        "line": 11,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Write ONLY inside `<WIN_DRIVE>:/<REDACTED_PATH>`. Do NOT touch any files outside `wetlab_extra/`. ZERO synthetic/fake wet-lab data allowed."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t1_lean_numerical_refinement.txt",
+        "line": 1,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "/teamwork [skip-interview] [IMPORTANT ROUTING DIRECTIVE: Execute via the standard General `teamwork_orchestrator` software-engineering workflow on NATIVE WIN..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t1_lean_numerical_refinement.txt",
+        "line": 3,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "Build and verify Module 9 of the full-stack `tan-tissue-micro` Lean 4 formal verification suite (`NumericalRefinement.lean`) on native Windows using the pre-..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t1_lean_numerical_refinement.txt",
+        "line": 6,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t1_lean_numerical_refinement.txt",
+        "line": 7,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- Copy the verified file verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t1_lean_numerical_refinement.txt",
+        "line": 11,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "powershell -ExecutionPolicy Bypass -File <WIN_DRIVE>:/<REDACTED_PATH> MathLab\\Projects\\TANTissue\\NumericalRefinement.lean"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t1_lean_numerical_refinement.txt",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`, `pde.py`, `hard_rollout.py`, `soft_sim.py`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t1_lean_numerical_refinement.txt",
+        "line": 19,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t2_lean_unified_build.txt",
+        "line": 1,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "/teamwork [skip-interview] [IMPORTANT ROUTING DIRECTIVE: Execute via the standard General `teamwork_orchestrator` software-engineering workflow on NATIVE WIN..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t2_lean_unified_build.txt",
+        "line": 8,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>` (and mirror verbatim to `<WIN_DRIVE>:/<REDACTED_PATH>`)"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t2_lean_unified_build.txt",
+        "line": 9,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t2_lean_unified_build.txt",
+        "line": 10,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t2_lean_unified_build.txt",
+        "line": 11,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- `<WIN_DRIVE>:/<REDACTED_PATH>`"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t2_lean_unified_build.txt",
+        "line": 14,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "1. **Check `<WIN_DRIVE>:/<REDACTED_PATH>` & Build Real `.olean` Artifacts**:"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t2_lean_unified_build.txt",
+        "line": 15,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- Inspect how `lake build` builds modules under `MathLab.Projects.TANTissue.*` (set `ELAN_HOME=<WIN_DRIVE>:/<REDACTED_PATH>`, `PATH=<WIN_DRIVE>:/<REDACTED_PA..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t2_lean_unified_build.txt",
+        "line": 26,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- Run `lake build MathLab.Projects.TANTissue.AllTheorems` inside `<WIN_DRIVE>:/<REDACTED_PATH>` (confirming real `.olean` files are generated under `<WIN_DRI..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t2_lean_unified_build.txt",
+        "line": 28,
+        "tag": "win_drive_path",
+        "redacted_excerpt": "- Verifies UTF-8 no-BOM, byte-for-byte SHA-256 parity between `formal_lean4/*.lean` and `<WIN_DRIVE>:/<REDACTED_PATH>`, zero `sorry`/`admit`/`native_decide`/..."
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t3_release_governance.txt",
+        "line": 3,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Build the complete **Open-Source GitHub Release v1.0 & Zenodo Academic Archive Governance / Integrity Audit Package** inside `<WIN_DRIVE>:/<REDACTED_PATH>`!"
+      },
+      {
+        "path": "wave2_pipeline/prompts/w3_t3_release_governance.txt",
+        "line": 6,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "- **Allowed write scope**: STRICTLY inside `<WIN_DRIVE>:/<REDACTED_PATH>` ONLY."
+      }
+    ],
+    "windows_toolchain_ps1_defaults_count": 7,
+    "windows_toolchain_ps1_defaults": [
+      {
+        "path": "formal_lean4/verify_all_lean.ps1",
+        "line": 6,
+        "tag": "windows_toolchain_ps1_default",
+        "redacted_excerpt": "certification entry point against the local Lean 4 kernel (`<WIN_DRIVE>:/<REDACTED_PATH>`),"
+      },
+      {
+        "path": "formal_lean4/verify_all_lean.ps1",
+        "line": 8,
+        "tag": "windows_toolchain_ps1_default",
+        "redacted_excerpt": "SHA-256 parity between `<WIN_DRIVE>:/<REDACTED_PATH>` and `formal_lean4\\`,"
+      },
+      {
+        "path": "formal_lean4/verify_all_lean.ps1",
+        "line": 12,
+        "tag": "windows_toolchain_ps1_default",
+        "redacted_excerpt": "[string]$MathLabRoot = \"<WIN_DRIVE>:/<REDACTED_PATH>\","
+      },
+      {
+        "path": "formal_lean4/verify_all_lean.ps1",
+        "line": 18,
+        "tag": "windows_toolchain_ps1_default",
+        "redacted_excerpt": "$env:ELAN_HOME = \"<WIN_DRIVE>:/<REDACTED_PATH>\""
+      },
+      {
+        "path": "formal_lean4/verify_all_lean.ps1",
+        "line": 19,
+        "tag": "windows_toolchain_ps1_default",
+        "redacted_excerpt": "$env:Path = \"<WIN_DRIVE>:/<REDACTED_PATH>\""
+      },
+      {
+        "path": "formal_lean4/verify_all_lean.ps1",
+        "line": 20,
+        "tag": "windows_toolchain_ps1_default",
+        "redacted_excerpt": "$env:TMP = \"<WIN_DRIVE>:/<REDACTED_PATH>\""
+      },
+      {
+        "path": "formal_lean4/verify_all_lean.ps1",
+        "line": 21,
+        "tag": "windows_toolchain_ps1_default",
+        "redacted_excerpt": "$env:TEMP = \"<WIN_DRIVE>:/<REDACTED_PATH>\""
+      }
+    ],
+    "generated_reports_extended_count": 2,
+    "generated_reports_extended": [
+      {
+        "path": "experiments_extended/EXTENDED_REPORT.md",
+        "line": 15,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "Using the frozen `M3TANCell` checkpoint (`n_params=578`, `<WIN_DRIVE>:/<REDACTED_PATH>`), Part A evaluates steady-state oxygen transport at threshold `c_thre..."
+      },
+      {
+        "path": "experiments_extended/results_extended.json",
+        "line": 18,
+        "tag": "win_drive_path,local_user_id",
+        "redacted_excerpt": "$.E1_3d_spheroid.checkpoint: <WIN_DRIVE>:/<REDACTED_PATH>"
+      }
+    ],
+    "non_finite_jsons_in_theory_teamwork": [
+      {
+        "path": "theory_teamwork/scripts_t2/verification_summary.json",
+        "issue": "Non-finite JSON constant 'Infinity'"
+      }
+    ]
+  },
+  "git_summary": {
+    "git_available": true,
+    "tracked_count": 100,
+    "modified_tracked_count": 8,
+    "modified_tracked_files": [
+      "README.md",
+      "pyproject.toml",
+      "src/tan_tissue/__init__.py",
+      "src/tan_tissue/config.py",
+      "src/tan_tissue/gpu_kernels.py",
+      "src/tan_tissue/hard_rollout.py",
+      "src/tan_tissue/models.py",
+      "src/tan_tissue/soft_sim.py"
+    ],
+    "untracked_unignored_count": 136,
+    "untracked_by_top_level": {
+      "CHANGELOG.md": 1,
+      "LICENSE": 1,
+      "assets": 2,
+      "demo_web": 6,
+      "experiments_extended": 10,
+      "formal_lean4": 13,
+      "immune_tme_demo": 8,
+      "paper": 31,
+      "release_bundle": 8,
+      "src": 2,
+      "tests": 2,
+      "wave2_pipeline": 18,
+      "wetlab_extra": 34
+    },
+    "ignored_count": 390,
+    "paper_latex_aux_files": [
+      "paper/main.aux",
+      "paper/main.bbl",
+      "paper/main.blg",
+      "paper/main.log",
+      "paper/main.out"
+    ]
+  }
+}

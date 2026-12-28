@@ -1,0 +1,42 @@
+{
+  "model_id": "HandTunedABM",
+  "mode": "quick",
+  "seed": 20261225,
+  "maxfev": 12,
+  "M_mech": 5,
+  "n_params": 14,
+  "param_names": [
+    "v_scale",
+    "c_up_half",
+    "p_up_inhib",
+    "r_prol_base",
+    "c_prol_thresh",
+    "k_prol_c",
+    "rho_prol_thresh",
+    "p_prol_half",
+    "r_death_basal",
+    "r_necr_max",
+    "c_necr_thresh",
+    "r_drug_max",
+    "p_drug_half",
+    "chi_chemo"
+  ],
+  "theta": [
+    0.0034000000450760126,
+    0.15000000596046448,
+    0.5,
+    0.5199999809265137,
+    0.550000011920929,
+    7.862180233001709,
+    1.649999976158142,
+    0.3499999940395355,
+    0.014999999664723873,
+    0.6800000071525574,
+    0.44999998807907104,
+    0.47999998927116394,
+    0.30000001192092896,
+    0.02500000037252903
+  ],
+  "train_weighted_nrmse": 1.351597679400799,
+  "source_label": "benchmarks_sota/cache/hand_tuned_abm_quick.json"
+}

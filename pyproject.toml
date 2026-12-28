@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tan-tissue"
+version = "1.0.0"
+description = "TAN-Cell multicellular tissue micro-model with differentiable soft-biomass, 1M-cell O(N) engine, Studio SDK, and Spatial Omics Bridge"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "torch",
+    "numpy",
+    "scipy",
+    "numba",
+    "pandas",
+    "matplotlib",
+    "pillow",
+]
+
+[project.scripts]
+tan-tissue = "tan_tissue.cli:main"
+tan-studio = "studio_sdk.cli:main"
+tan-spatial = "spatial_omics_bridge.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = [
+    "tan_tissue",
+    "studio_sdk",
+    "spatial_omics_bridge",
+    "immune_tme_demo",
+    "research_phase1b_metabolism",
+    "research_phase3_cardiac_bocf",
+    "research_million_cell_scale",
+]
+
+[tool.setuptools.package-dir]
+tan_tissue = "src/tan_tissue"
+studio_sdk = "studio_sdk"
+spatial_omics_bridge = "spatial_omics_bridge"
+immune_tme_demo = "immune_tme_demo"
+research_phase1b_metabolism = "research_phase1b_metabolism"
+research_phase3_cardiac_bocf = "research_phase3_cardiac_bocf"
+research_million_cell_scale = "research_million_cell_scale"
+
+[tool.setuptools.package-data]
+studio_sdk = ["presets/*.json"]
+spatial_omics_bridge = [
+    "sample_data/*/*.csv",
+    "sample_data/*/*.json",
+    "sample_data/*/*.npz",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "title": "TAN-Cell (tan-tissue-micro): Minimal 578-Parameter Physics-Locked Non-Markovian Multicellular Tissue Simulator, Formal Lean 4 Proofs, and Wet-Lab Benchmark Archive (v1.0.0)",
+    "upload_type": "software",
+    "publication_date": "2026-12-26",
+    "version": "1.0.0",
+    "access_right": "open",
+    "license": "mit",
+    "prereserve_doi": true,
+    "language": "eng",
+    "creators": [
+      {
+        "name": "Li, Zexu",
+        "affiliation": "School of Physics and Astronomy, University of Leeds"
+      }
+    ],
+    "description": "<p><strong>TAN-Cell (<code>tan-tissue-micro</code>)</strong> is an open-source, minimal <strong>578-parameter</strong> physics-locked non-Markovian multicellular tissue micro-simulator (packaging the <code>tan-tissue</code> <code>v0.2.0</code> Python package/CLI, formal Lean 4 machine-checked proofs, reproducible verification pipelines, wet-lab benchmarks, and an offline browser Web Simulator in archive release <code>v1.0.0</code>).</p><p>Grounded in Mori-Zwanzig coarse-graining of intracellular molecular degrees of freedom onto mesoscopic tissue observables, <code>M3TANCell</code> replaces unconstrained black-box neural networks with a saliency-gated 1D metric band-pass attention cell model (<code>578</code> trainable parameters, <code>2,312 B</code> FP32 footprint &lt; 1.8% of a 128 KB GPU SMEM and 0.9% of register file, <code>1,688 FLOPs/cell</code>, strictly <em>O(1)</em> in history window length <em>W</em>) coupled to a positivity-preserving Patankar-IMEX reaction-diffusion PDE solver and overdamped cell-list mechanics.</p><ul><li><strong>Controlled Non-Markovian Inverse Benchmark (Step 1):</strong> Achieves held-out OOD nRMSE <code>0.3271 ± 0.0534</code> (train <code>0.3458 ± 0.0507</code>; OOD growth nRMSE <code>0.2106</code> vs <code>0.3025</code> for 588-parameter Markov <code>M0MarkovMLP</code>, a 30.4% reduction) with <code>0.0000</code> negative <em>V</em><sub>max</sub> violations, compared to <code>0.4581 ± 0.1388</code> for <code>M2NoMetricTAN</code> (578 params) and <code>1.4452 ± 0.3310</code> for <code>M1OverparamMLP</code> (68,360 params = 273,440 B, <code>10.87x</code> larger Rademacher capacity).</li><li><strong>Zero-Shot Generalization, Healing &amp; Anti-Reward-Hacking (Step 2):</strong> Scales zero-shot from <code>N = 3,000</code> to <code>15,038</code> cells (<code>L = 3.0, G = 192</code>, viable rim ratio <code>1.796</code>); heals a 1/3 surgical wedge cut (<code>835</code> excised cells, angular gap fill <code>1.000</code>, wound-edge proliferation burst <code>1.27x</code>); wins OOD double-pulse drug stress (<code>0.4424</code> vs <code>M0</code> <code>0.4677</code>); and eliminates 30-step adversarial optimizer reward-hacking (<code>0.00</code> conservation violation rate, <code>0.000</code> neg-<em>V</em><sub>max</sub>, <code>max(c)/c_ext = 1.000</code>, <code>max||z||_inf = 1.68</code> vs <code>M1</code>'s <code>1.00</code> violation rate, <code>6.599</code> <code>max(c)/c_ext</code>, and <code>10000.00</code> latent blow-up).</li><li><strong>Wet-Lab Melanoma Spheroid &amp; Scratch Anchoring (Step 3 &amp; Extended):</strong> Anchored against Browning et al. (<em>eLife</em> 2021, DOI <code>10.7554/eLife.73020</code>) melanoma spheroid microscopy: WM983b Train <code>{2500, 5000}</code> radius RMSE <code>19.25 µm</code> (<em>r</em> = <code>0.979</code>), Zero-Shot Confocal <code>10000</code> <code>25.84 µm</code> (<em>r</em> = <code>0.862</code>), Zero-Shot All <code>16.83 µm</code> (<em>r</em> = <code>0.982</code>), WM793b Zero-Shot <code>37.41 µm</code> (<em>r</em> = <code>0.885</code>), and 1-scalar calibrated (<code>c_ext = 0.70</code>) <code>31.70 µm</code> (<em>r</em> = <code>0.884</code>). Also includes the 27-CSV Jin et al. (2016) / Browning et al. (2020) PC-3 scratch dataset and a heterogeneous iTME prototype (<code>FiLMTANCell</code>, <code>802</code> params, <code>3,208 B</code> FP32, <code>0%</code> warp divergence, <em>R</em><sub>cons</sub> = <code>0.0</code>).</li><li><strong>Measured CPU Scaling &amp; Cross-Backend Equivalence (Step 4):</strong> Physically benchmarked on Intel i7-1255U CPU: 1-thread scaling exponent <code>alpha = 1.0051</code> (<code>N=1k: 2.98 ms</code>, <code>10k: 33.24 ms</code>, <code>100k: 304.75 ms</code>), 12-thread TBB at <code>N = 100,000</code> in <code>109.67 ms/step</code> (<code>911,797 cell-steps/s</code>, <code>2.78x</code>), and 3D CPU <code>100,000</code> cells in <code>127.32 ms/step</code> (<code>785,442 cell-steps/s</code>). Cross-backend numerical equivalence is verified below <code>1e-5</code>: <code>torch_tile_tan_step</code> vs <code>M3TANCell</code> <code>5.96e-08</code>, Numba <code>hard_tan_step</code> vs <code>M3TANCell</code> <code>1.01e-07</code>, 1-step full simulator <code>c_grid</code> <code>3.76e-07</code>, and offline Browser Web Simulator (<code>demo_web/tan_engine.js</code>) vs PyTorch at <code>6.38e-08</code> (<code>6.383e-08</code> overall max absolute error).</li><li><strong>Analytical GPU Roofline Projections (Non-Empirical Hardware Models):</strong> Analytical FLOP/DRAM/VRAM roofline projections (distinct from physical CPU measurements) estimate <code>N = 10^6</code> single-step execution in 2D (<code>G = 2024^2</code>, <code>6.72 GFLOPs</code>, <code>338.4 MB</code>, <code>4.49 GB DRAM</code>) at <code>4.44 ms/step</code> (RTX 4090) and <code>2.24 ms/step</code> (A100-80GB), and in 3D (<code>G = 128^3</code>, <code>7.45 GFLOPs</code>, <code>628.0 MB</code>, <code>3.18 GB DRAM</code>) at <code>3.15 ms/step</code> (RTX 4090) and <code>1.59 ms/step</code> (A100-80GB); Track 4 14-day (<code>1,344</code>-step) 3D analytical projections estimate <code>10^6</code> cells in <code>1.15 s</code> (RTX 4090), <code>0.35 s</code> (H100), <code>0.15 s</code> (B200), and <code>10^8</code> cells in <code>4.72 s</code> on 8x H100 with <code>24.9x</code> Morton-RLE compression.</li><li><strong>Software CLI, Browser Web Simulator &amp; Formal Lean 4 Proofs:</strong> Ships the <code>tan-tissue</code> <code>v0.2.0</code> CLI (<code>demo</code>, <code>bench</code>, <code>verify</code>, <code>info</code>) passing <code>66</code> pytest tests, an interactive zero-dependency HTML5/JS Web Simulator (<code>demo_web/index.html</code>), and <code>8</code> core/extended Lean 4 + Mathlib4 formalization modules (<code>376,192 B</code> total in <code>formal_lean4/</code>, UTF-8 without BOM, zero <code>sorry</code>, zero <code>admit</code>, zero custom <code>axiom</code>).</li></ul>",
+    "keywords": [
+      "multicellular tissue simulation",
+      "non-Markovian dynamics",
+      "Mori-Zwanzig",
+      "physics-locked neural networks",
+      "Patankar-IMEX",
+      "Lean 4",
+      "formal verification",
+      "tumor spheroid",
+      "saliency-gated attention",
+      "agent-based modeling"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.7554/eLife.73020",
+        "relation": "references",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1098/rsif.2020.0143",
+        "relation": "references",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1016/j.jtbi.2015.10.040",
+        "relation": "references",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/20171806011/Temporal-Attention-Neuron",
+        "relation": "isDerivedFrom",
+        "scheme": "url"
+      }
+    ],
+    "references": [
+      "Browning, A. P., Sharp, J. A., Murphy, R. J., Gunasingh, G., Lawson, B., Burrage, K., Haass, N. K., & Simpson, M. J. (2021). Quantitative analysis of tumour spheroid structure. eLife, 10, e73020. https://doi.org/10.7554/eLife.73020",
+      "Browning, A. P., Jin, W., Plank, M. J., & Simpson, M. J. (2020). Identifying density-dependent interactions in collective cell behaviour. Journal of the Royal Society Interface, 17, 20200143. https://doi.org/10.1098/rsif.2020.0143",
+      "Jin, W., Shah, E. T., Penington, C. J., McCue, S. W., Chopin, L. K., & Simpson, M. J. (2016). Reproducibility of scratch assays is affected by the initial degree of confluence: Experiments, modelling and model selection. Journal of Theoretical Biology, 390, 136-145. https://doi.org/10.1016/j.jtbi.2015.10.040",
+      "Li, Z. (2026). TAN-I: State Sufficiency, Response Geometry, and the Scalar-Saliency Boundary of a Temporal Attention Neuron. School of Physics and Astronomy, University of Leeds. https://github.com/20171806011/Temporal-Attention-Neuron",
+      "Li, Z. (2026). The Minimal Architectural Ladder for Relational Computation: From Temporal Saliency to Binding and Composition in a Dynamical Neuron Model (TAN-II). School of Physics and Astronomy, University of Leeds. https://github.com/20171806011/Temporal-Attention-Neuron",
+      "de Moura, L., & Ullrich, S. (2021). The Lean 4 Theorem Prover and Programming Language. Automated Deduction - CADE 28, Lecture Notes in Artificial Intelligence, 12699, 625-635. https://doi.org/10.1007/978-3-030-79876-5_37"
+    ],
+    "notes": "Archive & Governance Release Version: 1.0.0 (2026-12-26), packaging the tan-tissue Python package and CLI v0.2.0 (pyproject.toml). Zenodo MCP Parity Note: Zenodo REST API v1 uses metadata.license = \"mit\", whereas the zenodo-mcp zenodo_create_draft tool accepts top-level license_id = \"mit\". Performance Reporting Note: CPU scaling numbers (alpha = 1.0051, 911,797 cell-steps/s 2D 12T, 785,442 cell-steps/s 3D) are physical silicon measurements on an Intel i7-1255U CPU; all GPU timings (RTX 4090, A100-80GB, H100, B200) are analytical FLOP/DRAM roofline projections computed by tan_tissue.accounting and Track 4 scaling models, not physical GPU executions."
+  }
+}

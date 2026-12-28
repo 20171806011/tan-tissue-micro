@@ -1,0 +1,111 @@
+cff-version: 1.2.0
+message: "If you use TAN-Cell (tan-tissue-micro) in your research, please cite this software archive using the metadata below."
+type: software
+title: "TAN-Cell (tan-tissue-micro): Minimal 578-Parameter Physics-Locked Multicellular Tissue Micro-Simulator"
+abstract: >-
+  TAN-Cell (tan-tissue-micro) is a 578-parameter (2,312 B FP32, 1,688 FLOPs/cell)
+  physics-locked non-Markovian multicellular tissue micro-simulator combining a
+  differentiable soft-biomass trainer (SoftTissueSimulator), a race-free O(N) Numba
+  spatial-hash discrete engine (HardDiscreteSimulator), positivity-preserving
+  Patankar-IMEX reaction-diffusion PDEs, theoretical stability guardrails
+  (exp_euler, M_mech >= 5), an offline browser Web Simulator verified against
+  PyTorch to 6.38e-08 max absolute error, and formal machine-checked Lean 4 proofs
+  across 8 core and extended verification modules (zero sorry, zero axioms).
+  This v1.0.0 release governance archive packages the tan-tissue v0.2.0 Python
+  package, frozen verification artifacts, wet-lab benchmarks, and reproducible scripts.
+version: "1.0.0"
+date-released: "2026-12-26"
+license: MIT
+authors:
+  - family-names: Li
+    given-names: Zexu
+    affiliation: "School of Physics and Astronomy, University of Leeds"
+keywords:
+  - "multicellular tissue simulation"
+  - "non-Markovian dynamics"
+  - "Mori-Zwanzig"
+  - "physics-locked neural networks"
+  - "Patankar-IMEX"
+  - "Lean 4"
+  - "formal verification"
+  - "tumor spheroid"
+  - "saliency-gated attention"
+  - "agent-based modeling"
+references:
+  - type: article
+    authors:
+      - family-names: Browning
+        given-names: "Alexander P."
+      - family-names: Sharp
+        given-names: "Jesse A."
+      - family-names: Murphy
+        given-names: "Ryan J."
+      - family-names: Gunasingh
+        given-names: Gency
+      - family-names: Lawson
+        given-names: Brodie
+      - family-names: Burrage
+        given-names: Kevin
+      - family-names: Haass
+        given-names: "Nikolas K."
+      - family-names: Simpson
+        given-names: "Matthew J."
+    title: "Quantitative analysis of tumour spheroid structure"
+    journal: "eLife"
+    volume: 10
+    year: 2021
+    doi: "10.7554/eLife.73020"
+  - type: report
+    authors:
+      - family-names: Li
+        given-names: Zexu
+    title: "TAN-I: State Sufficiency, Response Geometry, and the Scalar-Saliency Boundary of a Temporal Attention Neuron"
+    institution:
+      name: "School of Physics and Astronomy, University of Leeds"
+    year: 2026
+    url: "https://github.com/20171806011/Temporal-Attention-Neuron"
+  - type: report
+    authors:
+      - family-names: Li
+        given-names: Zexu
+    title: "The Minimal Architectural Ladder for Relational Computation: From Temporal Saliency to Binding and Composition in a Dynamical Neuron Model"
+    institution:
+      name: "School of Physics and Astronomy, University of Leeds"
+    year: 2026
+    url: "https://github.com/20171806011/Temporal-Attention-Neuron"
+  - type: article
+    authors:
+      - family-names: Browning
+        given-names: "Alexander P."
+      - family-names: Jin
+        given-names: Wang
+      - family-names: Plank
+        given-names: "Michael J."
+      - family-names: Simpson
+        given-names: "Matthew J."
+    title: "Identifying density-dependent interactions in collective cell behaviour"
+    journal: "Journal of the Royal Society Interface"
+    volume: 17
+    year: 2020
+    doi: "10.1098/rsif.2020.0143"
+  - type: article
+    authors:
+      - family-names: Jin
+        given-names: Wang
+      - family-names: Shah
+        given-names: "Esha T."
+      - family-names: Penington
+        given-names: "Catherine J."
+      - family-names: McCue
+        given-names: "Scott W."
+      - family-names: Chopin
+        given-names: "Lisa K."
+      - family-names: Simpson
+        given-names: "Matthew J."
+    title: "Reproducibility of scratch assays is affected by the initial degree of confluence: Experiments, modelling and model selection"
+    journal: "Journal of Theoretical Biology"
+    volume: 390
+    start: 136
+    end: 145
+    year: 2016
+    doi: "10.1016/j.jtbi.2015.10.040"

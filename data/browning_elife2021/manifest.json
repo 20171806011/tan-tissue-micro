@@ -1,0 +1,55 @@
+{
+  "dataset": "Browning et al. (eLife 2021) Melanoma Spheroids (WM983b & WM793b)",
+  "citation": {
+    "authors": "Browning AP, Sharp JA, Murphy RJ, Gunasingh G, Lawson B, Burrage K, Haass NK, Simpson MJ",
+    "title": "Quantitative analysis of tumour spheroid structure",
+    "journal": "eLife",
+    "year": 2021,
+    "volume": 10,
+    "article": "e73020",
+    "doi": "10.7554/eLife.73020",
+    "repository": "https://github.com/ap-browning/Spheroids"
+  },
+  "files": {
+    "AllConfocalData.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/Spheroids/main/Data/AllConfocalData.csv",
+      "sha256": "ed33ada34fa3bac2e3dd6d460f295c5e48f26ad6a710f918972dcbb48e4a6682",
+      "bytes": 61309,
+      "rows": 994,
+      "columns": [
+        "CellLine",
+        "InitialCondition",
+        "Day",
+        "R",
+        "ϕ",
+        "η"
+      ]
+    },
+    "ConfocalData.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/Spheroids/main/Data/ConfocalData.csv",
+      "sha256": "1cca9bf24004337450a4856debb6ee57c33714f0adb8b30bc2133b991b119d56",
+      "bytes": 39045,
+      "rows": 635,
+      "columns": [
+        "CellLine",
+        "InitialCondition",
+        "Day",
+        "R",
+        "ϕ",
+        "η"
+      ]
+    },
+    "IncucyteData.csv": {
+      "url": "https://raw.githubusercontent.com/ap-browning/Spheroids/main/Data/IncucyteData.csv",
+      "sha256": "f0665a7f45c0e895d87ca5812698369309693caecb1ba810d7059352c9dc91e1",
+      "bytes": 455516,
+      "rows": 14416,
+      "columns": [
+        "CellLine",
+        "InitialCondition",
+        "Day",
+        "R"
+      ]
+    }
+  }
+}

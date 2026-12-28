@@ -1,0 +1,42 @@
+services:
+  tan-lab:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      NUMBA_THREADING_LAYER: workqueue
+      KMP_DUPLICATE_LIB_OK: "TRUE"
+    command:
+      - "python"
+      - "deploy/launch_tan_lab.py"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8765"
+      - "--no-browser"
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - "import sys, urllib.request; resp = urllib.request.urlopen('http://127.0.0.1:8765/api/status', timeout=3); sys.exit(0 if resp.status == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  tan-verify:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    profiles:
+      - verify
+    environment:
+      NUMBA_THREADING_LAYER: workqueue
+      KMP_DUPLICATE_LIB_OK: "TRUE"
+    command:
+      - "sh"
+      - "-c"
+      - "python -m tan_tissue.cli verify && python deploy/launch_tan_lab.py --self-test && python -m pytest deploy/test_deploy.py -v -o cache_dir=/tmp/pytest_cache"

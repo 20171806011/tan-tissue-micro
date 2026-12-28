@@ -1,0 +1,77 @@
+name: Lean 4 Cloud Kernel Verification
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "formal_lean4/**"
+      - ".github/workflows/lean4-verify.yml"
+  pull_request:
+    branches:
+      - main
+      - master
+    paths:
+      - "formal_lean4/**"
+      - ".github/workflows/lean4-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean4-cloud-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean4-cloud-build:
+    name: Lean 4 v4.36.0 Full-Stack Kernel Build & Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Static Lean 4 audit (UTF-8, zero sorry/admit/custom axiom, import integrity)
+        run: python formal_lean4/ci_verify_lean.py --static-only
+
+      - name: Install elan and Lean 4 toolchain
+        shell: bash
+        run: |
+          curl -sSf --retry 5 --retry-delay 2 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          TC="$(tr -d '\r\n' < formal_lean4/lean-toolchain)"
+          "$HOME/.elan/bin/elan" toolchain install "$TC"
+          "$HOME/.elan/bin/elan" default "$TC"
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lake" --version
+
+      - name: Cache Lake packages and Mathlib build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            formal_lean4/.lake/packages
+            formal_lean4/.lake/build
+          key: lean4-${{ runner.os }}-${{ hashFiles('formal_lean4/lean-toolchain', 'formal_lean4/lakefile.toml', 'formal_lean4/lake-manifest.json') }}
+          restore-keys: |
+            lean4-${{ runner.os }}-
+
+      - name: Build and kernel-verify all Lean 4 modules via Mathlib cloud cache
+        shell: bash
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python formal_lean4/ci_verify_lean.py --ci-build --report-out formal_lean4/cloud_ci_report.json
+
+      - name: Upload Lean 4 cloud verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean4-cloud-verification-report
+          path: formal_lean4/cloud_ci_report.json
+          if-no-files-found: ignore

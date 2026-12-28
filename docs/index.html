@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tan-tissue v1.0.0 · Physics-Locked Multicellular Tissue Documentation Portal</title>
+  <style>
+    :root {
+      --bg-base: #070b12;
+      --bg-surface: #0d1421;
+      --bg-elevated: #121c2e;
+      --bg-inset: #080d17;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-crimson: #ef4444;
+      --accent-violet: #a78bfa;
+      --code-bg: #050911;
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.38);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    html[data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-inset: #eef2f7;
+      --border-subtle: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.24);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-crimson: #dc2626;
+      --accent-violet: #6d28d9;
+      --code-bg: #0f172a;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1100px 600px at 14% -8%, rgba(16, 185, 129, 0.09), transparent 60%),
+        radial-gradient(900px 550px at 88% 0%, rgba(56, 189, 248, 0.10), transparent 58%),
+        var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre { font-family: var(--font-mono); }
+    code {
+      font-size: 0.88em;
+      padding: 0.12em 0.38em;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid var(--border-subtle);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    pre code { background: transparent; border: none; padding: 0; font-size: 12.5px; color: #e2e8f0; overflow-wrap: normal; word-break: normal; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 20px 18px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+    .brand-sub { font-family: var(--font-mono); font-size: 11px; color: var(--accent-cyan); }
+
+    .search-box { position: relative; }
+    .search-box input {
+      width: 100%;
+      padding: 9px 30px 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-inset);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent-cyan); }
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      display: none;
+    }
+    .search-status { font-size: 11.5px; color: var(--text-muted); min-height: 16px; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .nav-link.active {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      border-color: rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+    .nav-dot { width: 7px; height: 7px; border-radius: 999px; background: currentColor; opacity: 0.7; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .theme-btn, .mobile-menu-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Main */
+    .main {
+      padding: 28px 36px 64px;
+      max-width: 1240px;
+      width: 100%;
+      min-width: 0;
+    }
+    section.hub {
+      padding-top: 18px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 34px;
+    }
+    section.hub:last-of-type { border-bottom: none; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; }
+    h3 { margin: 18px 0 8px; font-size: 17px; }
+    h4 { margin: 6px 0 8px; font-size: 15px; }
+    .lead { color: var(--text-secondary); font-size: 15px; max-width: 78ch; margin: 0 0 18px; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .pill-emerald { background: rgba(16, 185, 129, 0.12); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.35); }
+    .pill-cyan { background: rgba(56, 189, 248, 0.12); color: var(--accent-cyan); border-color: rgba(56, 189, 248, 0.35); }
+    .pill-amber { background: rgba(245, 158, 11, 0.14); color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.35); }
+    .pill-crimson { background: rgba(239, 68, 68, 0.13); color: var(--accent-crimson); border-color: rgba(239, 68, 68, 0.35); }
+    .pill-slate { background: var(--bg-elevated); color: var(--text-secondary); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .kpi {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; font-family: var(--font-mono); }
+    .kpi-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+    .card, .kpi, .tab-panel, .code-block, .table-wrap { min-width: 0; max-width: 100%; }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .compact-list { margin: 8px 0 12px; padding-left: 18px; color: var(--text-secondary); font-size: 13.5px; }
+    .compact-list li { margin-bottom: 4px; }
+
+    /* Code blocks */
+    .code-block {
+      margin: 10px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--code-bg);
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .copy-btn {
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(56, 189, 248, 0.12);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .copy-btn.copied {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #a7f3d0;
+    }
+    .code-block pre { margin: 0; padding: 12px 14px; overflow-x: auto; }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+    th { background: var(--bg-elevated); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+    td.num, th.num { text-align: right; font-family: var(--font-mono); }
+    tr.row-highlight { background: rgba(16, 185, 129, 0.07); }
+
+    /* Lean 4 Explorer */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 16px; }
+    .filter-bar input {
+      flex: 1 1 240px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--text-secondary); margin: 8px 0; }
+    .decl-details summary { cursor: pointer; font-size: 12.5px; color: var(--accent-cyan); font-weight: 600; margin-top: 6px; }
+    .decl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .decl-chips code { font-size: 11px; }
+
+    /* Calculator */
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .control-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+    .control-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+    .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      flex: 1 1 56px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .bar-track {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      margin: 6px 0 4px;
+    }
+    .bar-fill { height: 100%; transition: width 0.2s ease; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald)); }
+    .bar-fill.danger { background: linear-gradient(90deg, var(--accent-amber), var(--accent-crimson)); }
+    .hidden-by-search { display: none !important; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .mobile-bar { display: flex; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 49px;
+        height: calc(100vh - 49px);
+        width: 280px;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main { padding: 20px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <strong>tan-tissue v1.0.0</strong>
+    <button type="button" id="mobile-menu-btn" class="mobile-menu-btn">Menu</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="#38bdf8" stroke-width="2" />
+          <circle cx="16" cy="16" r="8" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="3 2" />
+          <circle cx="16" cy="16" r="3" fill="#38bdf8" />
+        </svg>
+        <div>
+          <div class="brand-title">tan-tissue-micro</div>
+          <div class="brand-sub">v1.0.0 &middot; 578p Physics-Locked</div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="global-search" placeholder="Search docs, CLI, theorems..." aria-label="Search documentation" />
+        <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+      </div>
+      <div id="search-status" class="search-status"></div>
+
+      <nav class="nav-list" id="sidebar-nav" aria-label="Section navigation">
+        <a class="nav-link active" href="#overview" data-nav-target="overview"><span class="nav-dot"></span><span>Overview</span></a><a class="nav-link" href="#quickstart" data-nav-target="quickstart"><span class="nav-dot"></span><span>Quickstart (3-Min)</span></a><a class="nav-link" href="#ecosystem" data-nav-target="ecosystem"><span class="nav-dot"></span><span>Ecosystem Map</span></a><a class="nav-link" href="#lean4-atlas" data-nav-target="lean4-atlas"><span class="nav-dot"></span><span>Lean 4 Proof Atlas</span></a><a class="nav-link" href="#calculator" data-nav-target="calculator"><span class="nav-dot"></span><span>Parameter &amp; Budget Calc</span></a><a class="nav-link" href="#api-cli" data-nav-target="api-cli"><span class="nav-dot"></span><span>API, CLI &amp; Troubleshooting</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="theme-toggle" class="theme-btn">Switch to Light Theme</button>
+        <div class="muted">Zero-CDN &middot; Offline <code>file://</code> Ready</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- HUB 0: HERO OVERVIEW -->
+      <section id="overview" class="hub">
+        <div class="eyebrow">Turnkey Open-Source Documentation Portal</div>
+        <h1>TAN-Cell Multicellular Tissue Micro-Simulator</h1>
+        <p class="lead">TAN-Cell multicellular tissue micro-model with differentiable soft-biomass, 1M-cell O(N) engine, Studio SDK, and Spatial Omics Bridge. Combines differentiable PyTorch soft-biomass training, race-free <code>O(N)</code> Numba spatial-hash rollout, positivity-preserving Patankar-IMEX PDEs, and machine-checked Lean 4 proofs.</p>
+
+        <div class="badge-row">
+          <span class="pill pill-cyan">Package: tan-tissue v1.0.0 (MIT)</span>
+          <span class="pill pill-emerald">Lean 4: 18/18 Cloud-Kernel-Verified (20,756 lines &middot; 390 decls &middot; 173 #print axioms &middot; Run 52124725552 &middot; 0 sorry)</span>
+          <span class="pill pill-cyan">1M-Cell Engine: 4.46 M/s micro &middot; 140.16 MiB RAM &middot; 1.7639% SMEM</span>
+          <span class="pill pill-slate">5-Mode Web Lab v2 &middot; 9 Studio Presets &middot; Release Archive v1.0.0</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi" data-search-item>
+            <div class="kpi-label">Core M3 Parameters</div>
+            <div class="kpi-val">578p</div>
+            <div class="kpi-sub">2,312 B (2.26 KiB) &middot; 1.7639% SMEM</div>
+          </div>
+          <div class="kpi" data-search-item>
+            <div class="kpi-label">1M-Cell CPU Engine</div>
+            <div class="kpi-val">4.46 M/s</div>
+            <div class="kpi-sub">Coupled 1.32 M cells/s &middot; 2.98e-07 parity</div>
+          </div>
+          <div class="kpi" data-search-item>
+            <div class="kpi-label">1M-Cell RAM &amp; RSS</div>
+            <div class="kpi-val">140.16 MiB</div>
+            <div class="kpi-sub">RSS 248.84 MB (&lt; 250 MB) &middot; R_cons = 0.0</div>
+          </div>
+          <div class="kpi" data-search-item>
+            <div class="kpi-label">Lean 4 Proof Corpus</div>
+            <div class="kpi-val">18/18 files</div>
+            <div class="kpi-sub">390 decls &middot; 173 #print axioms &middot; Cloud Run 52124725552</div>
+          </div>
+          <div class="kpi" data-search-item>
+            <div class="kpi-label">1M-Cell VRAM (2D/3D)</div>
+            <div class="kpi-val">338.4 / 628.0 MB</div>
+            <div class="kpi-sub">RTX 4090: 4.44 / 3.15 ms/step</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HUB 1: QUICKSTART -->
+      <section id="quickstart" class="hub">
+        <div class="eyebrow">Content Hub 1</div>
+        <h2>Quickstart (3-Minute Install &amp; Run)</h2>
+        <p class="lead">Install editable from the repository root, verify all 5 formal invariants live, run a declarative Studio preset, or launch the zero-install offline browser lab.</p>
+
+        <div class="grid-2">
+          <div class="card" data-search-item>
+            <h4>1. Install &amp; Verify CLI (&lt; 60s)</h4>
+            <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>pip install -e . --no-build-isolation
+tan-tissue verify
+tan-tissue studio list-presets
+tan-tissue weblab --mode v2 --open</code></pre></div>
+          </div>
+          <div class="card" data-search-item>
+            <h4>2. 10-Line Physics-Locked Python SDK</h4>
+            <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>import os
+os.environ.setdefault(&quot;NUMBA_THREADING_LAYER&quot;, &quot;tbb&quot;)
+os.environ.setdefault(&quot;KMP_DUPLICATE_LIB_OK&quot;, &quot;TRUE&quot;)
+from tan_tissue import SimConfig, M3TANCell, HardDiscreteSimulator, TriModalTrustMonitor
+from tan_tissue.hard_rollout import extract_m3_numpy_weights
+
+cfg = SimConfig(L=1.2, G=48, M_mech=5)
+model = M3TANCell(cfg, latent_integrator=&quot;exp_euler&quot;, lambda_max=4.0).eval()
+sim = HardDiscreteSimulator(cfg, extract_m3_numpy_weights(model), max_cells=1024)
+sim.init_disk(n_cells=120, radius=0.35, seed=0)
+for _ in range(8):
+    sim.step(c_ext=1.0, p_ext=0.0, dt=cfg.dt)
+report = TriModalTrustMonitor().evaluate_step(
+    V_max=sim.last_stats[&quot;V_max&quot;], r_prol=sim.last_stats[&quot;r_prol&quot;], r_death=sim.last_stats[&quot;r_death&quot;],
+    c_grid=sim.c_grid, p_grid=sim.p_grid, c_max_bound=1.0, p_max_bound=0.0,
+    z=sim.z[:sim.n_active], model_or_weights=model
+)
+assert report.R_cons == 0.0
+print(f&quot;Active cells={sim.n_active}, R_cons={report.R_cons:.1e}, trusted={report.trusted}&quot;)</code></pre></div>
+          </div>
+        </div>
+
+        <h3>Declarative Studio SDK + ParaView VTK Snippet</h3>
+        <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>import dataclasses, tempfile
+from studio_sdk import load_preset, run_scenario, run_sweep, export_cells_vtk, export_field_vtk, export_html_report
+
+cfg = dataclasses.replace(load_preset(&quot;spheroid_3d_compact&quot;), n_steps=6, n_cells=320, G=24)
+with tempfile.TemporaryDirectory() as tmp:
+    res = run_scenario(cfg, tmp, fast_mode=True)
+    export_cells_vtk(f&quot;{tmp}/cells.vtk&quot;, res.final_coords_3d, res.final_point_scalars)
+    export_field_vtk(f&quot;{tmp}/oxygen_field.vtk&quot;, res.final_c_grid, res.domain_L, field_name=&quot;oxygen&quot;)
+    export_html_report(res, f&quot;{tmp}/report.html&quot;)
+    assert res.max_R_cons == 0.0
+    sweep_summary = run_sweep(preset=&quot;warburg_acidosis_alkalization&quot;, params={&quot;alkalization&quot;: [0, 1]}, out_dir=f&quot;{tmp}/sweep&quot;, fast_mode=True)
+    assert sweep_summary[&quot;max_R_cons&quot;] == 0.0</code></pre></div>
+
+        <h3>Runnable Tutorial Scripts (<code>docs/examples/</code>)</h3>
+        <div class="grid-2">
+          <article class="card example-card" data-search-item><div class="card-top"><span class="pill pill-cyan">&lt; 5s</span><span class="mono-path"><code>docs/examples/01_quickstart_spheroid.py</code></span></div><h4>01 · Quickstart 2D Spheroid (578p M3)</h4><p>Build SimConfig(M_mech=5) &amp; M3TANCell(exp_euler), run HardDiscreteSimulator on a 120-cell disk, verify R_cons == 0.0 and physical bounds.</p><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python docs/examples/01_quickstart_spheroid.py</code></pre></div></article><article class="card example-card" data-search-item><div class="card-top"><span class="pill pill-cyan">&lt; 5s</span><span class="mono-path"><code>docs/examples/02_studio_sdk_paraview.py</code></span></div><h4>02 · Studio SDK + ParaView VTK &amp; HTML Export</h4><p>Load spheroid_3d_compact preset, run fast-mode 3D simulation into temp dir, export cells.vtk, oxygen_field.vtk, CSVs &amp; standalone report.html.</p><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python docs/examples/02_studio_sdk_paraview.py</code></pre></div></article><article class="card example-card" data-search-item><div class="card-top"><span class="pill pill-cyan">&lt; 10s</span><span class="mono-path"><code>docs/examples/03_multiorgan_showcase.py</code></span></div><h4>03 · Multi-Organ &amp; Frontier Research Smoke Suite</h4><p>Run compact verified rollouts across FiLMTANCell (802p), MetabolicPKTANCell (699p), ECMVascularTANCell (692p) &amp; CardiacTANCell (709p) with R_cons == 0.0.</p><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python docs/examples/03_multiorgan_showcase.py</code></pre></div></article><article class="card example-card" data-search-item><div class="card-top"><span class="pill pill-cyan">&lt; 3s</span><span class="mono-path"><code>docs/examples/04_verify_lean4_certificate.py</code></span></div><h4>04 · Programmatic Lean 4 Certificate &amp; SHA-256 Audit</h4><p>Verify FORMAL_VERIFICATION_CERTIFICATE.json, check live disk SHA-256 digests across all 18 certified modules, and run zero-sorry static audit on all 18 .lean files.</p><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python docs/examples/04_verify_lean4_certificate.py</code></pre></div></article><article class="card example-card" data-search-item><div class="card-top"><span class="pill pill-cyan">&lt; 10s</span><span class="mono-path"><code>docs/examples/05_million_cell_and_sweep.py</code></span></div><h4>05 · 1M-Cell SoA Engine &amp; Warburg Batch Sweep</h4><p>Run MillionCellTissueEngine(n_cells=50000) reporting M cells/s &amp; R_cons == 0.0, plus a 2-point Warburg studio_sdk.run_sweep generating sweep_results.csv, sweep_summary.json &amp; inline-SVG sweep_report.html.</p><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python docs/examples/05_million_cell_and_sweep.py</code></pre></div></article>
+        </div>
+      </section>
+
+      <!-- HUB 2: ECOSYSTEM MAP -->
+      <section id="ecosystem" class="hub">
+        <div class="eyebrow">Content Hub 2</div>
+        <h2>Simulator Ecosystem Map</h2>
+        <p class="lead">Explore the full software stack from the 578p core engine to Studio SDK presets, zero-CDN Web Labs, SOTA Pareto benchmarks, and multi-organ research modules.</p>
+
+        <div class="tabs" role="tablist" aria-label="Ecosystem tabs">
+          <button type="button" class="tab-btn active" data-tab="core" role="tab" aria-selected="true">Core &amp; 1M-Cell Engine</button>
+          <button type="button" class="tab-btn" data-tab="studio_sdk" role="tab" aria-selected="false">Studio SDK (9 Presets)</button>
+          <button type="button" class="tab-btn" data-tab="web_lab" role="tab" aria-selected="false">Offline Web Lab (5 Modes)</button>
+          <button type="button" class="tab-btn" data-tab="benchmarks_sota" role="tab" aria-selected="false">SOTA Leaderboard</button>
+          <button type="button" class="tab-btn" data-tab="multiorgan" role="tab" aria-selected="false">Multi-Organ &amp; Frontier (11)</button>
+          <button type="button" class="tab-btn" data-tab="deploy" role="tab" aria-selected="false">Turnkey Deploy Kit</button>
+        </div>
+
+        <div class="tab-panel active" data-tab-panel="core">
+          <div class="grid-2">
+            <article class="card" data-search-item>
+              <h4><code>M3TANCell</code> 5-Stage Architecture (578 Params, O(1) in W)</h4>
+              <ul class="compact-list">
+                <li><strong>Stage 1 &middot; Surprise Gate (4p):</strong> Rectified novelty detector <code>eps_raw</code> comparing instantaneous state vs sliding memory mean.</li>
+                <li><strong>Stage 2 &middot; P1-A 2-Head Metric Attention (50p):</strong> Band-pass distance kernel capturing hypoxic quiescent rim signals.</li>
+                <li><strong>Stage 3 &middot; Surprise Context Injection (16p):</strong> Bias-free linear projection <code>W_s</code>.</li>
+                <li><strong>Stage 4 &middot; Dissipative Latent ODE (348p):</strong> Exact <code>exp_euler</code> integration bounded inside <code>[-B_z, B_z]</code> for all <code>dt &gt; 0</code>.</li>
+                <li><strong>Stage 5 &middot; Physics-Locked Readout (160p):</strong> Non-negative uptake <code>V_max</code>, proliferation, death, chemotaxis via <code>sigmoid</code>/<code>tanh</code>.</li>
+              </ul>
+            </article>
+            <article class="card" data-search-item>
+              <h4>Verified Benchmarks &amp; 1M-Cell Parity</h4>
+              <ul class="compact-list">
+                <li><strong>Step 1 Ablation Winner:</strong> <code>M3</code> OOD nRMSE = <code>0.3271</code> vs M2 <code>0.4581</code>, M1 <code>1.4452</code>.</li>
+                <li><strong>Step 2 &amp; 3 Validation:</strong> Zero-shot scale-up to <code>15,038</code> cells; 1/3 wedge-cut fill = <code>1.000</code>; Browning et al. (eLife 2021).</li>
+                <li><strong>1M-Cell SoA PyTorch Parity:</strong> <code>exp_euler</code> max abs err = <code>2.98e-07</code>, <code>euler</code> = <code>1.79e-07</code>, <code>R_cons = 0.0</code>.</li>
+                <li><strong>1,000,000-Cell Tissue Rollout:</strong> 20 coupled steps at <code>812.48 ms/step</code>, <code>nan_count = 0</code>, <code>neg_conc_count = 0</code>, <code>R_cons = 0.0</code>.</li>
+              </ul>
+            </article>
+          </div>
+
+          <h3>Live 1,000,000-Cell SoA CPU Scaling (<code>research_million_cell_scale/results_million_scale.json</code>)</h3>
+          <p class="muted">Measured on 4-core consumer CPU: <strong>4.46 M cells/s</strong> micro-kernel (&alpha;=0.9361) and <strong>1.32 M cells/s</strong> coupled (&alpha;=0.8721) in <strong>140.16 MiB</strong> array RAM (<strong>248.84 MB</strong> RSS &lt; 250 MB).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">Cells N</th><th class="num">Grid G</th><th class="num">Micro-Kernel</th><th class="num">Coupled Step</th><th class="num">Array RAM</th><th class="num">Process RSS</th><th class="num">Conservation</th>
+                </tr>
+              </thead>
+              <tbody><tr data-search-item><td class="num">10,000</td><td class="num">32</td><td class="num">3.11 ms (3.22 M/s)</td><td class="num">14.78 ms (0.68 M/s)</td><td class="num">1.50 MiB</td><td class="num">111.74 MB</td><td class="num">0.0 (NaN=0)</td></tr><tr data-search-item><td class="num">50,000</td><td class="num">39</td><td class="num">12.78 ms (3.91 M/s)</td><td class="num">37.44 ms (1.34 M/s)</td><td class="num">7.41 MiB</td><td class="num">117.98 MB</td><td class="num">0.0 (NaN=0)</td></tr><tr data-search-item><td class="num">100,000</td><td class="num">56</td><td class="num">27.83 ms (3.59 M/s)</td><td class="num">60.17 ms (1.66 M/s)</td><td class="num">14.82 MiB</td><td class="num">126.75 MB</td><td class="num">0.0 (NaN=0)</td></tr><tr data-search-item><td class="num">250,000</td><td class="num">88</td><td class="num">62.47 ms (4.00 M/s)</td><td class="num">137.02 ms (1.82 M/s)</td><td class="num">36.54 MiB</td><td class="num">149.15 MB</td><td class="num">0.0 (NaN=0)</td></tr><tr data-search-item><td class="num">500,000</td><td class="num">124</td><td class="num">120.27 ms (4.16 M/s)</td><td class="num">402.72 ms (1.24 M/s)</td><td class="num">71.08 MiB</td><td class="num">182.27 MB</td><td class="num">0.0 (NaN=0)</td></tr><tr data-search-item><td class="num">1,000,000</td><td class="num">176</td><td class="num">224.18 ms (4.46 M/s)</td><td class="num">754.98 ms (1.32 M/s)</td><td class="num">140.16 MiB</td><td class="num">248.84 MB</td><td class="num">0.0 (NaN=0)</td></tr></tbody>
+            </table>
+          </div>
+
+          <h3>CUDA &amp; Triton GPU Kernels + Hardware Roofline (<code>1.7639%</code> SMEM Residency)</h3>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <article class="card" data-search-item>
+              <h4>Fused CUDA &amp; Portable Triton Kernels</h4>
+              <ul class="compact-list">
+                <li><strong>CUDA Fused Kernel (<code>m3_tan_cell_fused.cu</code>):</strong> Validation passed = <code>true</code>; 578 FP32 weights (<code>2,312 B</code>) occupy <strong>1.7639%</strong> of 128 KB SMEM.</li>
+                <li><strong>Triton Kernel (<code>m3_tan_cell_triton.py</code>):</strong> Validation passed = <code>true</code>; power-of-2 <code>tl.arange(0, 1024)</code> with portable <code>tanh</code>/<code>expm1</code>.</li>
+                <li><strong>Per-Cell Work:</strong> <code>1,688</code> FLOPs/cell micro (<code>224 B</code> DRAM) &middot; <code>2381.3</code> FLOPs/cell coupled (<code>502.2 B</code> DRAM).</li>
+              </ul>
+            </article>
+            <article class="card" data-search-item>
+              <h4>Run 1M-Cell Smoke &amp; Roofline Audit</h4>
+              <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python -B research_million_cell_scale/soa_m3_engine.py
+python -B -m studio_sdk run --preset million_cell_soa_fast --n-cells 1000000 --export-vtk --out runs/1m</code></pre></div>
+            </article>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>GPU Target</th><th class="num">Spec</th><th class="num">1M Micro-Kernel</th><th class="num">1M Coupled Step</th><th>Regime</th>
+                </tr>
+              </thead>
+              <tbody><tr data-search-item><td><strong>NVIDIA RTX 4090</strong></td><td class="num">82.6 TFLOPS &middot; 1.01 TB/s</td><td class="num">0.2218 ms (4,508.9 M/s, 1,011x)</td><td class="num">0.4973 ms (2,011.0 M/s, 1,518x)</td><td><code>memory_bandwidth</code></td></tr><tr data-search-item><td><strong>NVIDIA A100-80GB SXM</strong></td><td class="num">19.5 TFLOPS &middot; 2.00 TB/s</td><td class="num">0.1120 ms (8,928.5 M/s, 2,002x)</td><td class="num">0.2511 ms (3,982.3 M/s, 3,007x)</td><td><code>memory_bandwidth</code></td></tr><tr data-search-item><td><strong>NVIDIA H100-SXM5</strong></td><td class="num">67.0 TFLOPS &middot; 3.35 TB/s</td><td class="num">0.0669 ms (14,955.2 M/s, 3,353x)</td><td class="num">0.1499 ms (6,670.3 M/s, 5,036x)</td><td><code>memory_bandwidth</code></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="studio_sdk">
+          <p class="muted">All <strong>9</strong> presets dynamically parsed from <code>studio_sdk/presets/*.json</code> across 2D, 3D, Immune-TME, Warburg Metabolism, Cardiac BOCF, and 1M-Cell SoA backends. Guardrails enforce <code>M_mech &gt;= 5</code> and <code>latent_integrator == "exp_euler"</code>.</p>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Preset</th><th>Backend</th><th>Init</th><th class="num">Cells</th><th class="num">Steps</th><th class="num">Grid G</th><th>Events</th><th>Description</th>
+                </tr>
+              </thead>
+              <tbody><tr data-search-item><td><code>cardiac_herg_proarrhythmia</code></td><td><span class="pill pill-slate">cardiac_bocf</span></td><td><code>cardiac_tissue</code></td><td class="num">5184</td><td class="num">6</td><td class="num">72</td><td><code>none</code></td><td>Multi-rate coupled CardiacTANCell (709p) and 4V Rush-Larsen BOCF anisotropic myocardial electrophysiology under proarrhythmic hERG blockade.</td></tr><tr data-search-item><td><code>immune_tme_cold_to_hot</code></td><td><span class="pill pill-slate">immune_tme_4type</span></td><td><code>tme_4type</code></td><td class="num">585</td><td class="num">40</td><td class="num">64</td><td><code>stromal_intervention</code></td><td>4-cell-type immune TME with FiLMTANCell and stromal barrier intervention converting cold excluded tumor to hot inflamed clearance.</td></tr><tr data-search-item><td><code>immune_tme_intervention</code></td><td><span class="pill pill-slate">immune_tme</span></td><td><code>tme_4type</code></td><td class="num">585</td><td class="num">40</td><td class="num">64</td><td><code>stromal_intervention</code></td><td>Multi-organ immune TME adapter (FiLMTANCell 802p) modeling stromal CAF barrier disruption and CD8+ T-cell infiltration rescue.</td></tr><tr data-search-item><td><code>million_cell_soa_fast</code></td><td><span class="pill pill-slate">million_cell_soa</span></td><td><code>soa_disk</code></td><td class="num">100000</td><td class="num">20</td><td class="num">64</td><td><code>none</code></td><td>High-scale Float32 Structure-of-Arrays (SoA) Numba parallel M3TANCell engine with 100,000 cells default (scalable up to 1,000,000 via --n-cells).</td></tr><tr data-search-item><td><code>monolayer_scratch_pc3</code></td><td><span class="pill pill-slate">2d_m3</span></td><td><code>scratch</code></td><td class="num">680</td><td class="num">24</td><td class="num">64</td><td><code>alkalization_note</code></td><td>2D open-dish PC3 monolayer scratch wound closure with rho_seal=800.0 normoxia scaling.</td></tr><tr data-search-item><td><code>pulsed_chemo_trust_gated</code></td><td><span class="pill pill-slate">2d_m3</span></td><td><code>disk</code></td><td class="num">240</td><td class="num">28</td><td class="num">64</td><td><code>drug_pulse, hypoxia_step, drug_pulse, hypoxia_step</code></td><td>Multi-pulse chemotherapy and hypoxia challenge with per-step TriModalTrustMonitor verification.</td></tr><tr data-search-item><td><code>spheroid_2d_healing</code></td><td><span class="pill pill-slate">2d_m3</span></td><td><code>disk</code></td><td class="num">360</td><td class="num">48</td><td class="num">72</td><td><code>wedge_cut</code></td><td>2D melanoma spheroid growth with 1/3 surgical wedge excision and regenerative healing using M3TANCell.</td></tr><tr data-search-item><td><code>spheroid_3d_compact</code></td><td><span class="pill pill-slate">3d_m3</span></td><td><code>spheroid_3d</code></td><td class="num">2200</td><td class="num">36</td><td class="num">48</td><td><code>none</code></td><td>3D spherical tissue diffusion and 27-bin CSR mechanics exhibiting 3-layer concentric morphology.</td></tr><tr data-search-item><td><code>warburg_acidosis_alkalization</code></td><td><span class="pill pill-slate">warburg_metabolism</span></td><td><code>warburg_spheroid</code></td><td class="num">500</td><td class="num">40</td><td class="num">64</td><td><code>none</code></td><td>4-field Warburg acidosis and Henderson-Hasselbalch weak-base (pKa=8.4) ion-trapping scenario with buffer alkalization reversal.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="grid-2">
+            <article class="card" data-search-item>
+              <h4>1,000,000-Cell SoA CLI + ParaView VTK</h4>
+              <p class="muted">Scale <code>million_cell_soa_fast</code> up to 1,000,000 cells and export subsampled <code>cells.vtk</code> &amp; <code>oxygen_field.vtk</code>.</p>
+              <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python -m studio_sdk run --preset million_cell_soa_fast --n-cells 1000000 --export-vtk --out runs/1m</code></pre></div>
+            </article>
+            <article class="card" data-search-item>
+              <h4>Batch Dose-Response Sweep &amp; Inline-SVG Report</h4>
+              <p class="muted">Sweep parameters across Warburg acidosis/alkalization grids and emit <code>sweep_results.csv</code>, <code>sweep_summary.json</code>, and zero-CDN inline-SVG <code>sweep_report.html</code>.</p>
+              <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python -m studio_sdk sweep --preset warburg_acidosis_alkalization --param drug_dose=0.0,0.5,1.0 --param alkalization=0,1 --out runs/warburg_sweep --fast</code></pre></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="web_lab">
+          <div class="grid-2" style="margin-bottom:14px;">
+            <article class="card" data-search-item>
+              <h4>5-Mode Zero-Install Offline Browser Lab v2 (<code>web_lab/index.html</code>)</h4>
+              <ul class="compact-list">
+                <li><strong>Mode 1 &middot; 2D Spheroid &amp; Surgical Scalpel (578p M3TANCell, 2,312 B):</strong> Interactive 120-deg wedge excision, freehand scalpel brush, and programmable pulsed O2/drug schedules.</li><li><strong>Mode 2 &middot; 4-Type Immune-TME (802p FiLMTANCell, 3,208 B):</strong> Branchless 224p FiLM table across Tumor, CD8+ T-cell, Macrophage, and CAF/Stroma with CXCL9/10 chemotaxis &amp; stromal intervention.</li><li><strong>Mode 3 &middot; True 3D Spheroid Explorer (578p M3TANCell, 2,312 B):</strong> 24^3 (13,824-voxel) Patankar-IMEX O2 solver, trilinear 8-corner CIC, Z-slice cross-section slider &amp; 360-deg orbit.</li><li><strong>Mode 4 &middot; Warburg Acidosis &amp; Weak-Base Ion-Trapping PK (699p MetabolicPKTANCell, 2,796 B):</strong> 4-field O2/Glucose/Lactate-H+/Drug PDE, Henderson-Hasselbalch weak-base/neutral/weak-acid trapping &amp; HCO3- buffer alkalization.</li><li><strong>Mode 5 &middot; Human Cardiac 4V BOCF Electrophysiology &amp; Spiral Reentry (709p CardiacTANCell, 2,836 B):</strong> Rush-Larsen [0,1] gates, anisotropic 9-point CSR Laplacian, hERG blockade Long-QT/EAD, S1-S2 spiral breakup &amp; click-to-pace oscilloscope.</li>
+              </ul>
+              <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>tan-tissue weblab --mode v2 --serve --port 8000 --open</code></pre></div>
+            </article>
+            <article class="card" data-search-item>
+              <h4>Reference 2D Parity Lab (<code>demo_web/index.html</code>) &amp; Export</h4>
+              <p>All <strong>4</strong> embedded FP32 weight bundles match PyTorch within <code>&lt; 1.25e-7</code> (verified &lt; 1e-6 gate) under pure <code>file://</code> execution. Legacy single-mode reference parity lab remains available via <code>demo_web/index.html</code>.</p>
+              <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>tan-tissue weblab --mode v1 --open
+python web_lab/test_web_lab.py</code></pre></div>
+            </article>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bundle Key</th><th>Model</th><th class="num">Params</th><th class="num">FP32 Bytes</th><th>SHA-256[:12]</th><th>JS-vs-PyTorch Parity</th>
+                </tr>
+              </thead>
+              <tbody><tr data-search-item><td><code>m3_578</code></td><td>M3</td><td class="num">578</td><td class="num">2,312 B</td><td><code>8b37d276ba24</code></td><td><code>&lt; 1.25e-7</code> (&lt; 1e-6 gate)</td></tr><tr data-search-item><td><code>film_802</code></td><td>FiLMTANCell</td><td class="num">802</td><td class="num">3,208 B</td><td><code>9dd44cb720a3</code></td><td><code>&lt; 1.25e-7</code> (&lt; 1e-6 gate)</td></tr><tr data-search-item><td><code>metabolic_699</code></td><td>MetabolicPKTANCell</td><td class="num">699</td><td class="num">2,796 B</td><td><code>9cf9ccc5e44d</code></td><td><code>&lt; 1.25e-7</code> (&lt; 1e-6 gate)</td></tr><tr data-search-item><td><code>cardiac_709</code></td><td>CardiacTANCell</td><td class="num">709</td><td class="num">2,836 B</td><td><code>6634c9911a7c</code></td><td><code>&lt; 1.25e-7</code> (&lt; 1e-6 gate)</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="benchmarks_sota">
+          <p class="muted">Live SOTA benchmark rankings loaded from <code>benchmarks_sota/LEADERBOARD.json</code> (Tasks S_B1–S_B5). Pareto frontier: <code>HandTunedABM, M3TANCell</code>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">Rank</th><th>Model</th><th class="num">Params</th><th class="num">Score</th><th class="num">OOD nRMSE</th><th class="num">Shell Hit (Sp / Int)</th><th class="num">Violation %</th><th class="num">max R_cons</th><th>Status</th><th class="num">S_B1 / S_B2 / S_B3 / S_B4 / S_B5</th>
+                </tr>
+              </thead>
+              <tbody><tr data-search-item class=""><td class="num">#1</td><td><strong>M0 Markov-MLP</strong> <span class="muted"><code>M0MarkovMLP</code></span></td><td class="num">588</td><td class="num">79.12</td><td class="num">0.2166</td><td class="num">1.00 / 0.80</td><td class="num">0.0%</td><td class="num">0.0</td><td><span class="pill pill-slate">Conserved</span></td><td class="num">0.82 / 0.87 / 0.65 / 1.00 / 0.62</td></tr><tr data-search-item class="row-highlight"><td class="num">#2</td><td><strong>Hand-Tuned ABM</strong> <span class="muted"><code>HandTunedABM</code></span></td><td class="num">14</td><td class="num">78.70</td><td class="num">0.5656</td><td class="num">0.75 / 0.60</td><td class="num">0.0%</td><td class="num">0.0</td><td><span class="pill pill-emerald">Pareto</span></td><td class="num">0.64 / 0.79 / 0.77 / 1.00 / 0.73</td></tr><tr data-search-item class="row-highlight"><td class="num">#3</td><td><strong>M3 TAN-Cell</strong> <span class="muted"><code>M3TANCell</code></span></td><td class="num">578</td><td class="num">77.80</td><td class="num">0.2111</td><td class="num">1.00 / 1.00</td><td class="num">0.0%</td><td class="num">0.0</td><td><span class="pill pill-emerald">Pareto</span></td><td class="num">0.83 / 0.96 / 0.48 / 1.00 / 0.63</td></tr><tr data-search-item class=""><td class="num">#4</td><td><strong>M2 No-Metric TAN</strong> <span class="muted"><code>M2NoMetricTAN</code></span></td><td class="num">578</td><td class="num">73.16</td><td class="num">0.3390</td><td class="num">1.00 / 0.80</td><td class="num">0.0%</td><td class="num">0.0</td><td><span class="pill pill-slate">Conserved</span></td><td class="num">0.75 / 0.86 / 0.46 / 1.00 / 0.59</td></tr><tr data-search-item class=""><td class="num">#5</td><td><strong>M1 Overparam-MLP</strong> <span class="muted"><code>M1OverparamMLP</code></span></td><td class="num">68,360</td><td class="num">34.99</td><td class="num">0.7924</td><td class="num">0.25 / 0.20</td><td class="num">100.0%</td><td class="num">1.00</td><td><span class="pill pill-crimson">Violates</span></td><td class="num">0.56 / 0.42 / 0.49 / 0.00 / 0.28</td></tr><tr data-search-item class=""><td class="num">#6</td><td><strong>ParticleNCA</strong> <span class="muted"><code>ParticleNCA</code></span></td><td class="num">6,792</td><td class="num">34.76</td><td class="num">0.5884</td><td class="num">0.50 / 0.40</td><td class="num">100.0%</td><td class="num">39.36</td><td><span class="pill pill-crimson">Violates</span></td><td class="num">0.63 / 0.61 / 0.00 / 0.00 / 0.49</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="multiorgan">
+          <div class="grid-2">
+            <article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">VERIFIED</span><span class="mono-path"><code>wetlab_extra/</code></span></div><h4>PC-3 Scratch Wound Closure &amp; Dish Sealing</h4><p class="muted">Model: <code>M3TANCell</code> &middot; <strong>578</strong> params (2,312 B FP32)</p><ul class="compact-list"><li>27 SHA-256 verified CSVs across 9 initial densities</li><li>Open-dish boundary sealing parameter rho_seal = 800.0 (Browning et al. 2020 / Jin et al. 2016)</li><li>Cross-density zero-shot holdout evaluation (M3 vs M0 vs M1)</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>from wetlab_extra.load_scratch_data import verify_manifest</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">VERIFIED</span><span class="mono-path"><code>immune_tme_demo/</code></span></div><h4>4-Type Immune-TME &amp; Branchless FiLM</h4><p class="muted">Model: <code>FiLMTANCell</code> &middot; <strong>802</strong> params (3,208 B FP32)</p><ul class="compact-list"><li>578p shared backbone + 224p branchless FiLM table (0% GPU warp divergence)</li><li>Hot vs Cold survival Cohen&#x27;s d = 61.56 (p &lt; 1e-11)</li><li>Stromal intervention converts cold-excluded tumor to hot-inflamed clearance</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>run_tme_regime(&#x27;hot_inflamed&#x27;, FiLMTANCell(init_preset=&#x27;tme_biophysical&#x27;, seed=42))</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">ALL GATES PASS</span><span class="mono-path"><code>research_phase1b_metabolism/</code></span></div><h4>Phase 1b: Warburg Acidosis &amp; Weak-Base Ion Trapping PK</h4><p class="muted">Model: <code>MetabolicPKTANCell</code> &middot; <strong>699</strong> params (2,796 B FP32)</p><ul class="compact-list"><li>Coupled O2 / Glucose / Lactate-H+ (Acid Patankar-IMEX) / Intracellular Drug PK</li><li>Henderson-Hasselbalch weak-base ion trapping vs weak-acid opposite monotonicity</li><li>Reproduces pH 6.20-6.65 necrotic core acidosis and Doxorubicin efficacy suppression</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>MultiFieldTissueSimulator(MetabolicSimConfig(G=24), extract_metabolic_numpy_weights(m))</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">ALL GATES PASS</span><span class="mono-path"><code>research_phase2_ecm_vascular/</code></span></div><h4>Phase 2: 3D Nematic ECM Q-Tensor &amp; Implicit Upwind Vascular ADR</h4><p class="muted">Model: <code>ECMVascularTANCell</code> &middot; <strong>692</strong> params (2,768 B FP32)</p><ul class="compact-list"><li>Traceless symmetric 3D nematic Q-tensor preserves antiparallel fiber alignment (S_ECM=1)</li><li>3D Implicit Upwind ADR M-matrix unconditional positivity up to Pe/CFL ~ 81,000</li><li>Coupled 3D vascularized spheroid &amp; hepatic lobule monotonic Z1 &gt; Z2 &gt; Z3 zonation</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>solve_adr_implicit_upwind(...) + compute_phase2_conservation_residual(...)</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">ALL GATES PASS</span><span class="mono-path"><code>research_phase3_cardiac_bocf/</code></span></div><h4>Phase 3a/3b: Cardiac BOCF Electrophysiology &amp; 16-Brick L2 Tiling</h4><p class="muted">Model: <code>CardiacTANCell</code> &middot; <strong>709</strong> params (2,836 B FP32)</p><ul class="compact-list"><li>APD90 = 255.5 ms, anisotropic CV ratio = 2.14</li><li>Rush-Larsen gate [0,1] invariance + S1-S2 hERG blockade proarrhythmic spiral breakup</li><li>208 B/cell active EP working set -&gt; 16-brick tiling (13.0 MB/brick fits A100 40 MB L2)</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>run_coupled_macro_micro_rollout(CardiacTANCell(), n_macro_steps=2, n_beats=1)</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">ALL GATES PASS</span><span class="mono-path"><code>research_phase3a_liver_pk/</code></span></div><h4>Phase 3a: Multi-Organ Liver Lobule &amp; Systemic 3-Compartment PBPK</h4><p class="muted">Model: <code>HepatocyteTANCell (+12p PBPK)</code> &middot; <strong>632</strong> params (2,528 B FP32)</p><ul class="compact-list"><li>632p HepatocyteTANCell + 12p 3-compartment systemic PBPK (total 644p)</li><li>Exact PBPK mass conservation + non-negativity even at extreme stiff dt=250</li><li>Band-pass Zone-2 pericentral/midzonal DILI susceptibility &amp; fractionation TI gain</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>MultiOrganLiverPKSimulator(MultiOrganConfig(lobule=LobuleConfig(G=16))).rollout(...)</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">ALL GATES PASS</span><span class="mono-path"><code>research_fm_distillation/</code></span></div><h4>Foundation Model Teacher -&gt; 578p M3 Student Distillation &amp; Active Learning</h4><p class="muted">Model: <code>FMTeacherToTANStudent</code> &middot; <strong>578</strong> params (2,536 B FP32)</p><ul class="compact-list"><li>Offline t=0 FM teacher maps biopsy features to 56 cached FiLM floats driving 578p M3 (2,536 B = 1.93% SMEM)</li><li>Per-step rollout overhead +0.561% (&lt; 1.0% gate), R_cons = 0.0 vs static FM 7.04e4 violations</li><li>Tri-Modal Active Learning (B=6): OOD nRMSE 0.6955 vs Random 0.7921 (Welch p = 0.00326, MWU p = 0.00794)</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>from research_fm_distillation.distill_models import FMTeacherToTANStudent</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">ALL GATES PASS</span><span class="mono-path"><code>research_virtual_clinical_trial/</code></span></div><h4>100-Patient Virtual Clinical Trial (In Silico Synthetic Digital Twin)</h4><p class="muted">Model: <code>Multi-Organ TAN Digital Twin</code> &middot; <strong>2,210</strong> params (8,840 B FP32)</p><ul class="compact-list"><li>Explicitly in silico synthetic 100-patient cohort (pii_present=false, 0 real clinical records)</li><li>Digital-twin precision stratification boosts ORR 22% -&gt; 90%</li><li>Eliminates Grade 3+ cardiac hERG toxicity (37% -&gt; 0%) while enforcing R_cons = 0.0</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python -B research_virtual_clinical_trial/run_virtual_trial.py</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">ALL GATES PASS</span><span class="mono-path"><code>spatial_omics_bridge/</code></span></div><h4>Spatial Omics Bridge (10x Visium &amp; MERFISH Counterfactuals)</h4><p class="muted">Model: <code>M3 (578p) + FiLM (802p)</code> &middot; <strong>1,380</strong> params (5,520 B FP32)</p><ul class="compact-list"><li>Maps Visium melanoma (420 spots) &amp; MERFISH cold-TME (460 cells) to conserved biophysical fields</li><li>Recommends alkalization+chemo (Visium) and stromal priming+chemo (MERFISH) with R_cons = 0.0</li><li>Exports ParaView .vtk, counterfactual_summary.json &amp; zero-CDN HTML report via `tan-spatial`</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python -m spatial_omics_bridge --help</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">ALL GATES PASS</span><span class="mono-path"><code>research_organoid_morphogenesis/</code></span></div><h4>3D Stem-Cell Organoid Morphogenesis (Budding &amp; Lumen Cavitation)</h4><p class="muted">Model: <code>OrganoidTANCell</code> &middot; <strong>772</strong> params (3,088 B FP32)</p><ul class="compact-list"><li>772p (3.02 KiB) branchless 3-fate FiLM (Lgr5+/TA/Diff), O(1) in W, 1.64e-7 PyTorch-vs-Numba parity</li><li>26.11x morphological budding ratio vs uniform-Wnt cyst (p = 3.35e-6, d = 12.84); 81.34% Lgr5+ tip enrichment</li><li>Wnt withdrawal collapses Lgr5+ to 0.10% &amp; drives 99.84% differentiation; decoupled hypoxic lumen cavitation</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>from research_organoid_morphogenesis.organoid_tan_model import OrganoidTANCell</code></pre></div></article><article class="card" data-search-item><div class="card-top"><span class="pill pill-emerald">ALL GATES PASS</span><span class="mono-path"><code>research_evolutionary_resistance/</code></span></div><h4>Spatial Clonal Evolution &amp; Adaptive Therapy vs MTD</h4><p class="muted">Model: <code>ClonalEvolutionTANCell</code> &middot; <strong>690</strong> params (2,760 B FP32)</p><ul class="compact-list"><li>690p (2.70 KiB) branchless 2-clone FiLM (Sensitive/Resistant), O(1) in W, R_cons = 0.0</li><li>Reproduces spatial Darwinian competitive release under continuous MTD vs adaptive therapy TTP extension</li><li>16-point 4x4 evolutionary phase diagram (fitness_cost x f_R0) mapping TTP gain &amp; cumulative dose savings</li></ul><div class="code-block" data-search-item><div class="code-header"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>from research_evolutionary_resistance.evolution_tan_model import ClonalEvolutionTANCell</code></pre></div></article>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="deploy">
+          <div class="grid-2">
+            <article class="card" data-search-item>
+              <h4>Zero-Install Local Lab Hub (<code>deploy/launch_tan_lab.py</code>)</h4>
+              <p class="muted">Pure-stdlib HTTP server on <code>127.0.0.1:8765</code> exposing <code>/</code>, <code>/web_lab/index.html</code>, <code>/docs/index.html</code>, <code>/demo_web/index.html</code>, and live JSON telemetry at <code>/api/status</code>.</p>
+              <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python deploy/launch_tan_lab.py
+python deploy/launch_tan_lab.py --self-test</code></pre></div>
+            </article>
+            <article class="card" data-search-item>
+              <h4>Docker Compose &amp; Conda Environments</h4>
+              <p class="muted">Reproducible non-root CPU container (<code>deploy/Dockerfile</code>, <code>deploy/docker-compose.yml</code>) and Conda manifest (<code>deploy/environment.yml</code>).</p>
+              <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>docker compose -f deploy/docker-compose.yml up --build tan-lab
+docker compose -f deploy/docker-compose.yml --profile verify run --rm --build tan-verify
+conda env create -f deploy/environment.yml &amp;&amp; conda activate tan-tissue</code></pre></div>
+            </article>
+            <article class="card" data-search-item>
+              <h4>Windows PowerShell Turnkey Quickstart</h4>
+              <p class="muted">Bootstraps <code>.venv</code> if needed, verifies formal invariants, probes TBB/OpenMP, runs quick O(N) benchmark, or launches the local hub.</p>
+              <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">powershell</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>powershell -ExecutionPolicy Bypass -File deploy/quickstart.ps1 --verify-only
+powershell -ExecutionPolicy Bypass -File deploy/quickstart.ps1 --benchmark-quick
+powershell -ExecutionPolicy Bypass -File deploy/quickstart.ps1 --launch --port 8765</code></pre></div>
+            </article>
+            <article class="card" data-search-item>
+              <h4>Linux / macOS Bash Quickstart</h4>
+              <p class="muted">Cross-platform POSIX onboarding with automatic <code>workqueue</code> threading fallback and headless launcher support.</p>
+              <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>./deploy/quickstart.sh --verify-only
+./deploy/quickstart.sh --benchmark-quick
+./deploy/quickstart.sh --launch --no-browser --port 8765</code></pre></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HUB 3: LEAN 4 PROOF ATLAS -->
+      <section id="lean4-atlas" class="hub">
+        <div class="eyebrow">Content Hub 3</div>
+        <h2>Full-Stack Lean 4 Proof Atlas</h2>
+        <p class="lead">Dynamically inspected from <code>formal_lean4/FORMAL_VERIFICATION_CERTIFICATE.json</code> (toolchain <code>leanprover/lean4:v4.36.0</code>, Mathlib <code>v4.36.0</code>) and live SHA-256 / static-audit scan of all <code>18</code> <code>.lean</code> files on disk (17 core modules + 1 master certification file = 18/18 kernel-verified).</p>
+
+        <div class="kpi-grid">
+          <div class="kpi" data-search-item>
+            <div class="kpi-label">Cloud Kernel-Certified</div>
+            <div class="kpi-val">18/18 files</div>
+            <div class="kpi-sub">390 decls &middot; 1.05 MB source &middot; Run 52124725552</div>
+          </div>
+          <div class="kpi" data-search-item>
+            <div class="kpi-label">Disk Total (.lean)</div>
+            <div class="kpi-val">18 files</div>
+            <div class="kpi-sub">390 decls &middot; 20,756 lines</div>
+          </div>
+          <div class="kpi" data-search-item>
+            <div class="kpi-label">Extension Static-Clean</div>
+            <div class="kpi-val">0 files</div>
+            <div class="kpi-sub">All 18 modules kernel-certified (0 sorry)</div>
+          </div>
+          <div class="kpi" data-search-item>
+            <div class="kpi-label">Axiom &amp; Sorry Audit</div>
+            <div class="kpi-val">0 sorry</div>
+            <div class="kpi-sub">173 #print axioms &middot; 0 admit / 0 native_decide / 0 custom</div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="lean-filter-input" placeholder="Filter Lean 4 modules or theorem names..." aria-label="Filter Lean 4 modules" />
+          <button type="button" class="tab-btn active" data-lean-filter="all">All (18)</button>
+          <button type="button" class="tab-btn" data-lean-filter="kernel_certified">Kernel-Certified (18)</button>
+          
+        </div>
+
+        <div class="grid-2" id="lean-cards-grid">
+          <article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/Expressivity.lean</code></span></div><h4>Expressivity <span class="muted">(29 decls)</span></h4><p>Module 1: TAN-I Order Conservation, 1D Metric Band-Pass Sufficiency &amp; Non-Markovian Collision Separation</p><div class="meta-row"><span>Lines: <strong>712</strong></span><span>Source: <strong>35,180 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>887DBF9E0931</code></span><span>.olean: <strong>1,194,744 B</strong></span></div><details class="decl-details"><summary>Inspect 10 theorems &amp; 19 lemmas</summary><div class="decl-chips"><code>scalar_kernel_order_locking</code><code>monotonic_scalar_cannot_isolate_middle_key</code><code>monotonic_scalar_cannot_isolate_middle_key_finset</code><code>metric_1d_isolates_any_target_key</code><code>metric_1d_jitter_isolation</code><code>metric_1d_softmax_spillover_bound</code><code>markov_collision_indistinguishability</code><code>lif_1d_collision_contraction</code><code>surprise_gate_degenerates_at_W1</code><code>tan_window_collision_separation</code><code>tanhR_zero</code><code>tanhR_pos_of_pos</code><code>tanhR_neg_of_neg</code><code>tanhR_ne_zero_of_ne_zero</code><code>metric1DKernel_self</code><code>exp_sum_pos</code><code>softmaxWeight_nonneg</code><code>sum_div_const</code><code>softmaxWeight_sum_eq_one</code><code>windowMean_fin_one</code><code>lastIndex_fin_one</code><code>shockWindowWitness_last</code><code>adaptedWindowWitness_last</code><code>adaptedWindowWitness_mean</code><code>adaptedWindowWitness_surprise_zero</code><code>shockWindowWitness_mean</code><code>shockWindowWitness_surprise_pos</code><code>tanWindowStep_eq_mul_of_surprise_zero</code><code>tanWindowStep_sep_of_surprises</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/MoriZwanzig.lean</code></span></div><h4>MoriZwanzig <span class="muted">(20 decls)</span></h4><p>Module 2: Discrete Mori-Zwanzig Dyson Identity, Irreducible Markov Error Floor, Prony Bound &amp; Exact 578-Param Budget</p><div class="meta-row"><span>Lines: <strong>521</strong></span><span>Source: <strong>22,065 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>17C0B507A596</code></span><span>.olean: <strong>680,536 B</strong></span></div><details class="decl-details"><summary>Inspect 9 theorems &amp; 11 lemmas</summary><div class="decl-chips"><code>discrete_mori_zwanzig_dyson_identity</code><code>discrete_mori_zwanzig_residual_orth</code><code>markov_projection_irreducible_error_floor</code><code>prony_memory_truncation_bound</code><code>m3_tan_cell_exact_params_578</code><code>m0_exact_params_588</code><code>m1_exact_params_68360</code><code>tan_cell_params_independent_of_W</code><code>tan_blueprint_params_independent_of_W</code><code>dot_comm</code><code>dot_add_left</code><code>dot_add_right</code><code>normSq_add</code><code>normSq_nonneg</code><code>normSq_pos_of_ne_zero</code><code>dot_mulVec_left</code><code>orthProj_mem_range_iff</code><code>orthProj_dot_P_Q_eq_zero</code><code>one_sub_mul_geom_sum</code><code>geom_sum_le_inv_one_sub</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/PDESolver.lean</code></span></div><h4>PDESolver <span class="muted">(32 decls)</span></h4><p>Module 3: 2D/3D Patankar-IMEX RB-GS [0, C*] Box Invariance, M-Matrix DMP, CIC Conservation &amp; Explicit-Euler Counterexamples</p><div class="meta-row"><span>Lines: <strong>1,293</strong></span><span>Source: <strong>63,253 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>673D48D902F7</code></span><span>.olean: <strong>2,626,024 B</strong></span></div><details class="decl-details"><summary>Inspect 24 theorems &amp; 8 lemmas</summary><div class="decl-chips"><code>patankar_2d_node_box_invariance</code><code>patankar_3d_node_box_invariance</code><code>patankar_drug_box_invariance</code><code>rb_gs_red_pass_box_invariance</code><code>rb_gs_black_pass_box_invariance</code><code>rb_gs_sweep_box_invariance</code><code>patankar_multistep_box_invariance</code><code>patankar_drug_multistep_box_invariance</code><code>interior_nbr_count_le_four</code><code>m_matrix_row_dominance</code><code>discrete_maximum_principle_lower</code><code>discrete_maximum_principle_upper</code><code>patankar_exact_solve_box_invariance</code><code>cic_2d_weights_nonneg_and_sum_one</code><code>cic_3d_weights_nonneg_and_sum_one</code><code>cic_gather_preserves_box</code><code>cic_gather_3d_preserves_box</code><code>cic_splat_mass_conservation</code><code>cic_splat_3d_mass_conservation</code><code>explicit_euler_cfl_violation_negative</code><code>explicit_euler_simconfig_default_negative</code><code>s_minus_pos_and_kappa_zero_of_neg_vmax</code><code>patankar_source_breaks_upper_bound</code><code>negative_vmax_breaks_upper_bound</code><code>nbrValues_box</code><code>rb_gs_sweeps_box_invariance</code><code>patankar_substeps_box_invariance</code><code>eq_of_row_col_eq</code><code>dirMap_offset</code><code>patankar_stencil_margin_ge_one</code><code>matApply_sub</code><code>sum_axisWeight_eq_one</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/DynamicsStability.lean</code></span></div><h4>DynamicsStability <span class="muted">(25 decls)</span></h4><p>Module 4: 3-Regime Latent Lyapunov Stability, Unconditional Exp-Euler Bound, Z=6 Hex Stiffness (M_mech&gt;=5) &amp; Mitosis Invariants</p><div class="meta-row"><span>Lines: <strong>1,120</strong></span><span>Source: <strong>50,284 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>BCEBDEF95925</code></span><span>.olean: <strong>2,814,456 B</strong></span></div><details class="decl-details"><summary>Inspect 12 theorems &amp; 13 lemmas</summary><div class="decl-chips"><code>latent_phase1_monotone_contraction</code><code>latent_phase2_inflated_contraction</code><code>latent_phase3_divergence_counterexample</code><code>unconstrained_latent_linear_drift</code><code>exp_euler_unconditional_invariance_and_contraction</code><code>softcore_force_globally_bounded</code><code>softcore_force_default_bounded</code><code>two_body_repulsion_thresholds</code><code>hex_z6_m_point_eigenvalue_and_threshold</code><code>biomass_debris_unit_interval</code><code>mitosis_exact_mass_conservation</code><code>mitosis_preserves_latent_bound</code><code>lyapunovExcess_nonneg</code><code>abs_le_add_lyapunovExcess</code><code>add_lyapunovExcess_eq_max</code><code>lyapunovExcess_eq_zero_of_le</code><code>clamp01_bounds</code><code>phiAlt_abs_le_one</code><code>latentEulerTraj_alt_sign</code><code>one_add_nat_mul_le_pow</code><code>hexBond_vals</code><code>mitosisWPost_parent</code><code>mitosisWPost_vacant</code><code>mitosisWPost_other</code><code>mitosisDPost_vacant</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/Identifiability.lean</code></span></div><h4>Identifiability <span class="muted">(14 decls)</span></h4><p>Module 5: Four Macro-to-Micro Gauge Symmetries (G1-G4) &amp; P_min 4-Protocol Full-Rank Injectivity</p><div class="meta-row"><span>Lines: <strong>854</strong></span><span>Source: <strong>41,327 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>CEA2EE7DCD7A</code></span><span>.olean: <strong>1,789,704 B</strong></span></div><details class="decl-details"><summary>Inspect 8 theorems &amp; 6 lemmas</summary><div class="decl-chips"><code>gauge_G1_steady_rd_invariance</code><code>scaleG1_preserves_steady_rd</code><code>exists_distinct_params_same_steady_profile</code><code>gauge_G2_steady_radius_tradeoff</code><code>gauge_G3_radial_symmetry_chemotaxis_invisible</code><code>gauge_G4_constant_env_hysteresis_invisible</code><code>minimal_perturbation_protocol_uniqueness</code><code>exists_valid_protocol_context</code><code>defaultTheta_regular</code><code>sigmoid_pos</code><code>sigmoid_lt_one</code><code>sigmoid_strictMono</code><code>tanhReal_zero</code><code>scaleG1_regular</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/AntiRewardHacking.lean</code></span></div><h4>AntiRewardHacking <span class="muted">(36 decls)</span></h4><p>Module 6: Zero Physical Violation Lock, Radial W1 Bound, Rademacher Capacity (&gt;10.8x), SMEM Residency &amp; 0% Warp Divergence</p><div class="meta-row"><span>Lines: <strong>1,071</strong></span><span>Source: <strong>48,409 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>F66A302B3461</code></span><span>.olean: <strong>2,932,000 B</strong></span></div><details class="decl-details"><summary>Inspect 9 theorems &amp; 27 lemmas</summary><div class="decl-chips"><code>physics_locked_zero_violation</code><code>physics_locked_step_biomass_bounds</code><code>radial_projection_1_lipschitz</code><code>radial_w1_le_2d_w1</code><code>stochastic_extinction_gap_positive</code><code>capacity_ratio_m1_over_m3</code><code>m3_sram_residency_vs_m1_overflow</code><code>m3_exact_flops_and_dram</code><code>zero_warp_divergence_branchless_film</code><code>sigmoid_pos</code><code>sigmoid_lt_one</code><code>sigmoid_nonneg</code><code>sigmoid_le_one</code><code>tanhReal_gt_neg_one</code><code>tanhReal_lt_one</code><code>abs_tanhReal_le_one</code><code>caps_nonneg</code><code>m3LockedReadout_bounds</code><code>vPos_nonneg</code><code>vNeg_eq_zero_of_nonneg</code><code>patankarNodeUpdate_box_invariant</code><code>nodeNegativeSource_eq_zero_of_nonneg</code><code>nodePositiveSink_nonneg</code><code>finGridMax_le</code><code>le_finGridMin</code><code>cellPhysViolation_eq_zero_of_bounds</code><code>dist2D_nonneg</code><code>dist2D_symm</code><code>dist2D_triangle</code><code>w1Set2D_nonempty</code><code>w1SetRadial_nonempty</code><code>expect2D_sub_le_coupling</code><code>w1Set2D_bddAbove</code><code>w1SetRadial_subset_w1Set2D</code><code>w1SetRadial_bddAbove</code><code>activeLanes_branchless</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/CoupledAndScaling.lean</code></span></div><h4>CoupledAndScaling <span class="muted">(46 decls)</span></h4><p>Module 7: All-Time Coupled Tissue Invariance, 3D-vs-2D Necrotic Radius, Morton-RLE Compression (&gt;24x) &amp; Phase-4 Budget &lt;= 2000</p><div class="meta-row"><span>Lines: <strong>1,658</strong></span><span>Source: <strong>78,395 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>CBB411535CCD</code></span><span>.olean: <strong>2,912,640 B</strong></span></div><details class="decl-details"><summary>Inspect 13 theorems &amp; 33 lemmas</summary><div class="decl-chips"><code>coupled_tissue_all_time_invariance</code><code>coupled_tissue_active_mitosis_witness</code><code>surface_to_volume_3d_gt_2d</code><code>radial_diffusion_2d_3d_profiles</code><code>necrotic_onset_radius_3d_vs_2d</code><code>dense_bins_1e8_exceeds_24gb</code><code>morton_rle_1e8_under_2gb</code><code>morton_rle_compression_gt_24x</code><code>multirate_strict_work_reduction</code><code>heterogeneous_50type_film_sram_resident</code><code>heterogeneous_lora_r1_sram_resident</code><code>phase4_modular_budget_le_2000</code><code>teacher_distillation_preserves_physics_locks</code><code>sigmoid_pos</code><code>sigmoid_lt_one</code><code>sigmoid_nonneg</code><code>sigmoid_le_one</code><code>tanhReal_gt_neg_one</code><code>tanhReal_lt_one</code><code>abs_tanhReal_le_one</code><code>caps_nonneg</code><code>m3LockedReadout_bounds</code><code>vPos_nonneg</code><code>vNeg_eq_zero_of_nonneg</code><code>nodeNegativeSource_eq_zero_of_nonneg</code><code>nodePositiveSink_nonneg</code><code>patankar_2d_node_box_invariance</code><code>nbrValues_box</code><code>rb_gs_red_pass_box_invariance</code><code>rb_gs_black_pass_box_invariance</code><code>rb_gs_sweep_box_invariance</code><code>rb_gs_sweeps_box_invariance</code><code>patankar_substeps_box_invariance</code><code>patankar_multistep_box_invariance</code><code>clampBox_abs_le</code><code>latentExpEulerStep_abs_le</code><code>clamp01_bounds</code><code>clamp01_zero</code><code>mitosisWPost_parent</code><code>mitosisWPost_vacant</code><code>mitosisXPost_vacant</code><code>coupledMacroStep_preserves_invariant</code><code>hasDerivAt_radialQuad</code><code>finGridMax_le</code><code>le_finGridMin</code><code>cellPhysViolation_eq_zero_of_bounds</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/BiologicalControlAnd3D.lean</code></span></div><h4>BiologicalControlAnd3D <span class="muted">(14 decls)</span></h4><p>Module 8: Goodhart Gap Reduction, Tri-Modal Trust Gate, 3D Nematic Q-Tensor, Implicit Upwind Advection &amp; Rare-Mutant Extinction</p><div class="meta-row"><span>Lines: <strong>770</strong></span><span>Source: <strong>37,279 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>572102C1BCA4</code></span><span>.olean: <strong>1,227,704 B</strong></span></div><details class="decl-details"><summary>Inspect 11 theorems &amp; 3 lemmas</summary><div class="decl-chips"><code>goodhart_gap_reduced_by_physics_lock</code><code>trimodal_gate_rejects_untrusted_policies</code><code>contact_inhibition_bounds_biomass</code><code>bath_sealing_starvation_equilibrium</code><code>nematic_q_tensor_antiparallel_invariant</code><code>nematic_q_tensor_traceless_and_symmetric</code><code>nematic_q_tensor_five_independent_components</code><code>explicit_advection_cfl_breakdown</code><code>implicit_upwind_advection_unconditional_positivity</code><code>rare_clonal_establishment_failure_bound</code><code>rare_mutant_zero_init_gt_80pct</code><code>implicitUpwindNode_eq_and_box</code><code>implicitUpwindNode_box</code><code>implicitUpwindNode_satisfiesEq</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/NumericalRefinement.lean</code></span></div><h4>NumericalRefinement <span class="muted">(15 decls)</span></h4><p>Module 9: Finite-Precision Perturbed Exp-Euler &amp; Patankar Bounds, Gronwall Backend Equivalence (&lt;1e-5), Softmax Shift &amp; Reg-Distance</p><div class="meta-row"><span>Lines: <strong>735</strong></span><span>Source: <strong>38,623 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>E0F0BDCFD53A</code></span><span>.olean: <strong>1,517,648 B</strong></span></div><details class="decl-details"><summary>Inspect 7 theorems &amp; 8 lemmas</summary><div class="decl-chips"><code>fp_exp_euler_perturbed_bound</code><code>fp_patankar_perturbed_box_bound</code><code>lipschitz_multistep_equivalence_bound</code><code>max_subtracted_softmax_shift_invariant</code><code>max_subtracted_softmax_sum_one_and_pos</code><code>max_subtracted_softmax_maxLogit_sum_one_and_pos</code><code>reg_distance_pos_and_unit_direction</code><code>clampNonneg_nonneg</code><code>clampNonneg_eq_self</code><code>clampNonneg_lipschitz</code><code>patankar_denom_pos</code><code>patankar_single_step_box</code><code>patankar_contraction_bounds</code><code>patankar_single_step_perturbation</code><code>patankar_error_accumulation</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/MetabolismAndPK.lean</code></span></div><h4>MetabolismAndPK <span class="muted">(7 decls)</span></h4><p>Module 10: Warburg Proton Flux, Henderson-Hasselbalch Weak-Base/Acid Ion Trapping, Acid Patankar-IMEX &amp; PK Exp-Euler (699 Params)</p><div class="meta-row"><span>Lines: <strong>547</strong></span><span>Source: <strong>28,171 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>00CC67B0C31F</code></span><span>.olean: <strong>868,736 B</strong></span></div><details class="decl-details"><summary>Inspect 7 theorems &amp; 0 lemmas</summary><div class="decl-chips"><code>warburg_stoichiometry_nonneg_and_zero_at_zero_glc</code><code>henderson_hasselbalch_weak_base_ion_trapping_monotone</code><code>henderson_hasselbalch_weak_acid_opposite_monotonicity</code><code>doxorubicin_acidosis_suppression_bound</code><code>acid_patankar_nonneg_and_ph_bounded_above</code><code>intracellular_pk_exp_euler_invariant_and_efflux_monotone</code><code>phase1b_metabolic_param_budget_under_rg_envelope</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/ECMVascular.lean</code></span></div><h4>ECMVascular <span class="muted">(24 decls)</span></h4><p>Module 11: 3D Nematic ECM Q-Tensor, Contact-Guidance Mobility PD, 3D Implicit Upwind ADR M-Matrix &amp; Hepatic Lobule Zonation (692 Params)</p><div class="meta-row"><span>Lines: <strong>1,284</strong></span><span>Source: <strong>62,207 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>9F7A1A55D898</code></span><span>.olean: <strong>2,447,016 B</strong></span></div><details class="decl-details"><summary>Inspect 7 theorems &amp; 17 lemmas</summary><div class="decl-chips"><code>antiparallel_vector_cancellation_vs_q_tensor_preservation</code><code>nematic_contact_guidance_mobility_pos_def</code><code>discrete_maximum_principle_lower_3d</code><code>discrete_maximum_principle_upper_3d</code><code>implicit_upwind_adr_3d_m_matrix_row_dominance_and_box</code><code>hepatic_lobule_monotone_zonation_under_implicit_upwind</code><code>ecm_vascular_tan_cell_exact_params_692</code><code>unitE0_isUnit</code><code>unitE1_isUnit</code><code>dot3_unitE0_unitE1</code><code>kroneckerDelta_symm</code><code>nematicQ_antiparallel</code><code>qAvg_antiparallel</code><code>mobilityQuadForm_identity</code><code>normSq3_pos_of_ne_zero</code><code>matVec3_mobilityTensor_eq</code><code>matApply3D_sub</code><code>sum_erase_ite_eq</code><code>adrOffDiag3D_row_sum</code><code>adrOffDiag3D_nonneg</code><code>adrBndWeight3D_nonneg</code><code>adrBndRhs3D_bounds</code><code>strict_antitone_of_succ_lt</code><code>zoneMean_strict_gt</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/CardiacElectroMechanics.lean</code></span></div><h4>CardiacElectroMechanics <span class="muted">(7 decls)</span></h4><p>Module 12 (Phase 3b): Rush-Larsen Gate [0,1] Invariance, Symmetric CSR Laplacian Conservation, Anisotropic Conduction Velocity sqrt(D_parallel/D_perp), 16-Brick L2 Cache Residency &amp; CardiacTANCell Exact 709-Param Budget</p><div class="meta-row"><span>Lines: <strong>488</strong></span><span>Source: <strong>23,174 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>32DE0689DDE9</code></span><span>.olean: <strong>553,624 B</strong></span></div><details class="decl-details"><summary>Inspect 6 theorems &amp; 1 lemmas</summary><div class="decl-chips"><code>rush_larsen_gate_unit_interval_invariance</code><code>explicit_euler_gate_breaks_unit_interval</code><code>symmetric_csr_laplacian_conservation_and_dissipation</code><code>anisotropic_conduction_velocity_sqrt_ratio</code><code>cardiac_16brick_l2_residency_and_traffic_reduction</code><code>cardiac_tan_cell_exact_params_709</code><code>rushLarsenStep_convex</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/LiverPBPKAndMultiorgan.lean</code></span></div><h4>LiverPBPKAndMultiorgan <span class="muted">(15 decls)</span></h4><p>Module 13 (Phase 3a): 3-Compartment Systemic PBPK Mass Conservation &amp; Positivity, Hepatic Zonation Monotonicity, Zone-2 Niche Band-Pass Uniqueness, Fractionation Convex Advantage &amp; HepatocyteTANCell (632p + 12p = 644p) Invariants</p><div class="meta-row"><span>Lines: <strong>1,405</strong></span><span>Source: <strong>71,163 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>31CCBD876FD4</code></span><span>.olean: <strong>10,583,024 B</strong></span></div><details class="decl-details"><summary>Inspect 6 theorems &amp; 9 lemmas</summary><div class="decl-chips"><code>pbpk_three_compartment_mass_conservation</code><code>pbpk_positivity_and_mm_bounds</code><code>hepatic_zonation_inverse_gradient</code><code>bandpass_zone2_niche_uniqueness</code><code>fractionation_convex_toxicity_advantage</code><code>hepatocyte_tan_budget_and_invariants</code><code>pbpkDet3_eq_sum_nonneg</code><code>pbpkDet3_ge_one</code><code>solvePBPK3_satisfies_eq</code><code>pbpkLinearStepEq_unique</code><code>sigmoidUnit_strictMono</code><code>sigmoidUnit_bounds</code><code>softplus_pos</code><code>pbpkEpsMin_pos</code><code>hepatocyteCaps_pos</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/FMDistillationAndActiveLearning.lean</code></span></div><h4>FMDistillationAndActiveLearning <span class="muted">(30 decls)</span></h4><p>Module 14 (FM Distillation): Offline t=0 Distillation Zero-Runtime-Overhead, 578p Physics-Locked Student Conservation, Generalization Lipschitz Bound, Active Learning Posterior Contraction, Tri-Modal Identifiability &amp; 100M-to-578p SRAM Compression</p><div class="meta-row"><span>Lines: <strong>1,205</strong></span><span>Source: <strong>55,128 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>9866DC4E7C89</code></span><span>.olean: <strong>2,012,760 B</strong></span></div><details class="decl-details"><summary>Inspect 6 theorems &amp; 24 lemmas</summary><div class="decl-chips"><code>distillation_zero_runtime_overhead</code><code>distilled_student_zero_conservation_violation</code><code>distillation_triangle_and_lipschitz_bound</code><code>active_learning_posterior_variance_contraction</code><code>trimodal_perturbation_rank_and_identifiability</code><code>fm_to_tan_compression_ratio</code><code>sigmoid_pos</code><code>sigmoid_lt_one</code><code>sigmoid_nonneg</code><code>sigmoid_le_one</code><code>softplus_pos</code><code>tanhReal_gt_neg_one</code><code>tanhReal_lt_one</code><code>abs_tanhReal_le_one</code><code>caps_nonneg</code><code>m3LockedReadout_bounds</code><code>vPos_nonneg</code><code>vNeg_eq_zero_of_nonneg</code><code>patankarNodeUpdate_box_invariant</code><code>nodeNegativeSource_eq_zero_of_nonneg</code><code>nodePositiveSink_nonneg</code><code>finGridMax_le</code><code>le_finGridMin</code><code>R_cons_ge_Vneg_term</code><code>R_cons_eq_zero_of_bounds</code><code>cellPhysViolation_eq_zero_of_bounds</code><code>l2Norm_nonneg</code><code>cauchy_schwarz_fin</code><code>l2Norm_add_le</code><code>l2Norm_sub_triangle</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/MillionCellAndClinicalDigitalTwin.lean</code></span></div><h4>MillionCellAndClinicalDigitalTwin <span class="muted">(16 decls)</span></h4><p>Module 15 (1M-Cell Scale &amp; Virtual Clinical Trial): 1,000,000-Cell SoA Linear Memory (&lt;150 MB), Counting-Sort Spatial Hash Conservation, Digital-Twin Counterfactual Stratification Dominance, Hard Cardiac Safety Constraint, Negative-Uptake Mis-Dosing Counterexample &amp; Spatial Omics Biophysical Bounds</p><div class="meta-row"><span>Lines: <strong>681</strong></span><span>Source: <strong>32,026 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>5ADD2773FA34</code></span></div><details class="decl-details"><summary>Inspect 6 theorems &amp; 10 lemmas</summary><div class="decl-chips"><code>million_cell_soa_memory_and_smem_bound</code><code>spatial_hash_bin_count_conservation</code><code>digital_twin_counterfactual_dominance</code><code>digital_twin_cardiac_safety_invariance</code><code>unconstrained_surrogate_misdosing_counterexample</code><code>spatial_omics_biophysical_bounds</code><code>validPrefixOffsets_eq_sum</code><code>fin_univ_nonempty</code><code>optimalTwinPolicy_spec</code><code>cardSafeSet_nonempty</code><code>safeTwinPolicy_safe</code><code>safeTwinPolicy_opt</code><code>sigmoid_pos</code><code>sigmoid_lt_one</code><code>sigmoid_strictMono</code><code>log1pSigmoid_strictMono</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/EvolutionaryAdaptiveTherapy.lean</code></span></div><h4>EvolutionaryAdaptiveTherapy <span class="muted">(17 decls)</span></h4><p>Module 16 (Clonal Evolution &amp; Adaptive Therapy): Darwinian Competitive Release Under MTD, Adaptive Therapy Strict TTP Extension &amp; 2x Doubling Bound, Fitness-Cost Drug-Holiday Suppression, Duty-Cycle Dose Savings, Two-Clone Positivity/Simplex Invariance &amp; ClonalEvolutionTANCell Exact 690-Param Budget</p><div class="meta-row"><span>Lines: <strong>1,473</strong></span><span>Source: <strong>73,191 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>B6738604D020</code></span></div><details class="decl-details"><summary>Inspect 6 theorems &amp; 11 lemmas</summary><div class="decl-chips"><code>mtd_competitive_release_rate_acceleration</code><code>adaptive_therapy_strict_ttp_extension</code><code>fitness_cost_drug_holiday_suppression</code><code>adaptive_duty_cycle_dose_savings</code><code>two_clone_positivity_and_simplex_invariance</code><code>clonal_evolution_tan_budget_and_lock</code><code>simplex_bounds_of_pos_nonneg</code><code>activeLanes_branchless</code><code>softplus_pos</code><code>sigmoid_pos</code><code>sigmoid_lt_one</code><code>tanhReal_gt_neg_one</code><code>tanhReal_lt_one</code><code>lockedClonalReadout_bounds</code><code>finGridMax_le</code><code>le_finGridMin</code><code>patankarNodeUpdate_box_invariant</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/OrganoidMorphogenesisAndSpatialPatterns.lean</code></span></div><h4>OrganoidMorphogenesisAndSpatialPatterns <span class="muted">(34 decls)</span></h4><p>Module 17 (3D Organoid Morphogenesis): Coupled 3D Patankar-IMEX O2 &amp; Wnt Box Invariance, 26-Cone Morphological Budding Asymmetry vs Uniform Cyst, Monotone Wnt-Niche Crypt-Tip Lgr5+ Enrichment, Wnt-Decoupled Hypoxic Core Lumen Cavitation, 4D Exp-Euler Invariant Ball &amp; OrganoidTANCell Exact 772-Param Budget</p><div class="meta-row"><span>Lines: <strong>1,967</strong></span><span>Source: <strong>97,116 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>A3844AF07DA6</code></span></div><details class="decl-details"><summary>Inspect 6 theorems &amp; 28 lemmas</summary><div class="decl-chips"><code>patankar_wnt_oxygen_positivity_and_box</code><code>budding_asymmetry_vs_uniform_cyst</code><code>wnt_niche_tip_enrichment_monotone</code><code>hypoxic_core_cavitation_decoupled_from_wnt</code><code>organoid_tan_exp_euler_invariant_ball</code><code>organoid_film_budget_and_o1_in_w</code><code>vPos_nonneg</code><code>vNeg_eq_zero_of_nonneg</code><code>sigmoid_pos</code><code>sigmoid_lt_one</code><code>sigmoid_strictMono</code><code>tanhReal_gt_neg_one</code><code>tanhReal_lt_one</code><code>oxygenNegSource3D_eq_zero_of_nonneg</code><code>oxygenPosSink3D_nonneg</code><code>patankarOxygen3DNode_box_and_pos</code><code>patankarWnt3DNode_bounds</code><code>finMax_ge</code><code>finMax_const</code><code>coneMean_const</code><code>coneVariance_const</code><code>gamma_of_wnt_bounds</code><code>coreGrowthFactor_pos_lt_one</code><code>coreGrowthFactor_lt_shell</code><code>cavitation_step_strict</code><code>lyapunovExcessBall_nonneg</code><code>abs_le_add_lyapunovExcessBall</code><code>add_lyapunovExcessBall_eq_max</code><code>lyapunovExcessBall_eq_zero_of_le</code><code>expEulerLatent_traj_bounds</code><code>activeLanes_branchless</code><code>lockedOrganoidReadout_bounds</code><code>fate_simplex_conservation</code><code>lineageStep_simplex_conservation</code></div></details></article><article class="card lean-card" data-search-item data-lean-kind="kernel_certified"><div class="card-top"><span class="pill pill-emerald">KERNEL-CERTIFIED (.olean)</span><span class="mono-path"><code>formal_lean4/AllTheorems.lean</code></span></div><h4>AllTheorems <span class="muted">(9 decls)</span></h4><p>Master Certification Entry Point: Unifies All 17 Cloud-Kernel-Verified Core Modules Across 8 Certification Suites (9 Top-Level Certification Theorems + 11 Explicit Spot-Checks, 20 #print axioms Audits)</p><div class="meta-row"><span>Lines: <strong>2,972</strong></span><span>Source: <strong>195,490 B</strong></span><span>sorry: <strong>0</strong></span><span>SHA-256: <code>D4FEF529115D</code></span></div><details class="decl-details"><summary>Inspect 9 theorems &amp; 0 lemmas</summary><div class="decl-chips"><code>tan_tissue_master_certification</code><code>numerical_refinement_certification</code><code>metabolism_and_pk_certification</code><code>ecm_and_vascular_certification</code><code>phase3_cardiac_and_liver_pbpk_certified</code><code>fm_distillation_and_active_learning_certified</code><code>million_cell_clinical_and_evolution_certified</code><code>organoid_morphogenesis_certified</code><code>master_tan_tissue_certification</code></div></details></article>
+        </div>
+      </section>
+
+      <!-- HUB 4: PARAMETER & BUDGET CALCULATOR -->
+      <section id="calculator" class="hub">
+        <div class="eyebrow">Content Hub 4</div>
+        <h2>Live Parameter &amp; Budget Calculator Widget</h2>
+        <p class="lead">Inspect GPU SMEM / register-file residency, dynamic per-cell state memory, PDE grids, and A100 (40 MB) / RTX 4090 (72 MB) L2 cache brick residency across <code>10k</code> to <code>10M</code> cells using live coefficients from <code>tan_tissue.accounting</code>.</p>
+
+        <div class="card">
+          <div class="calc-controls">
+            <div class="control-group">
+              <label for="calc-model">Model Architecture</label>
+              <select id="calc-model"><option value="M3TANCell" selected>M3TANCell (Core 2D/3D) — 578p (2.26 KiB)</option><option value="FiLMTANCell">FiLMTANCell (4-Type Immune TME) — 802p (3.13 KiB)</option><option value="MetabolicPKTANCell">MetabolicPKTANCell (Warburg + Ion Trapping) — 699p (2.73 KiB)</option><option value="ECMVascularTANCell">ECMVascularTANCell (3D Nematic ECM) — 692p (2.70 KiB)</option><option value="CardiacTANCell">CardiacTANCell (BOCF Electrophysiology) — 709p (2.77 KiB)</option><option value="HepatocyteTANCell">HepatocyteTANCell (+12p Systemic PBPK) — 632p (2.47 KiB)</option><option value="OrganoidTANCell">OrganoidTANCell (3D Stem-Cell Morphogenesis) — 772p (3.02 KiB)</option><option value="ClonalEvolutionTANCell">ClonalEvolutionTANCell (Adaptive Therapy) — 690p (2.70 KiB)</option><option value="M1OverparamMLP">M1OverparamMLP (Unconstrained Baseline) — 68,360p (267.03 KiB)</option></select>
+            </div>
+            <div class="control-group">
+              <label>Tissue Scale (Cell Count N)</label>
+              <div class="seg-group" id="calc-scale-group">
+                <button type="button" class="seg-btn" data-n="10000">10k</button>
+                <button type="button" class="seg-btn" data-n="100000">100k</button>
+                <button type="button" class="seg-btn active" data-n="1000000">1M</button>
+                <button type="button" class="seg-btn" data-n="10000000">10M</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label>Spatial / Solver Regime</label>
+              <div class="seg-group" id="calc-mode-group">
+                <button type="button" class="seg-btn active" data-mode="2d">2D (156B)</button>
+                <button type="button" class="seg-btn" data-mode="3d">3D (164B)</button>
+                <button type="button" class="seg-btn" data-mode="cardiac">Cardiac (208B)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="calc-kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Model FP32 Weights</div>
+              <div class="kpi-val" id="calc-weights-val">--</div>
+              <div class="kpi-sub" id="calc-smem-sub">--</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Dynamic Cell State</div>
+              <div class="kpi-val" id="calc-cell-mem">--</div>
+              <div class="kpi-sub" id="calc-bpc-sub">--</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Grid + Cell-List + VRAM</div>
+              <div class="kpi-val" id="calc-total-vram">--</div>
+              <div class="kpi-sub" id="calc-grid-sub">--</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">16-Brick L2 Residency</div>
+              <div class="kpi-val" id="calc-brick-mb">--</div>
+              <div class="kpi-sub" id="calc-l2-sub">--</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="card-top"><strong>128 KB GPU SMEM Residency</strong><span class="mono-path" id="calc-smem-badge">--</span></div>
+              <div class="bar-track"><div class="bar-fill" id="calc-smem-bar" style="width: 2%;"></div></div>
+              <div class="muted" id="calc-reg-note">--</div>
+            </div>
+            <div>
+              <div class="card-top"><strong>16-Brick Working Set vs A100 L2 (40 MB)</strong><span class="mono-path" id="calc-l2-badge">--</span></div>
+              <div class="bar-track"><div class="bar-fill" id="calc-l2-bar" style="width: 30%;"></div></div>
+              <div class="muted" id="calc-morton-note">Morton-RLE bin compression (&gt;24x at N=1e8) &amp; RTX 4090 (72 MB L2)</div>
+            </div>
+          </div>
+          <div id="calc-svg-wrap" style="margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- HUB 5: API, CLI & TROUBLESHOOTING -->
+      <section id="api-cli" class="hub">
+        <div class="eyebrow">Content Hub 5</div>
+        <h2>API &amp; CLI Reference + Troubleshooting</h2>
+        <p class="lead">Complete CLI subcommand matrix, declarative <code>ScenarioConfig</code> schema &amp; events, ParaView <code>.vtk</code> workflow, and Windows/Linux Numba OpenMP safeguards.</p>
+
+        <div class="grid-2">
+          <article class="card" data-search-item>
+            <h4><code>tan-tissue</code> CLI Subcommands</h4>
+            <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>tan-tissue verify
+tan-tissue info
+tan-tissue demo --out runs/demo --quick
+tan-tissue bench --scales 1000 10000 100000 --steps 10
+tan-tissue studio list-presets
+tan-tissue weblab --mode v2 --serve --port 8000</code></pre></div>
+          </article>
+          <article class="card" data-search-item>
+            <h4><code>python -m studio_sdk</code> &amp; <code>deploy/</code> Subcommands</h4>
+            <div class="code-block" data-search-item><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>python -m studio_sdk doctor
+python -m studio_sdk list-presets
+python -m studio_sdk run --preset million_cell_soa_fast --n-cells 1000000 --export-vtk --out runs/1m
+python -m studio_sdk sweep --preset warburg_acidosis_alkalization --param drug_dose=0.0,0.5,1.0 --param alkalization=0,1 --out runs/warburg_sweep --fast
+python deploy/launch_tan_lab.py --self-test</code></pre></div>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <article class="card" data-search-item>
+            <h4><code>ScenarioConfig</code> Guardrails &amp; Event Types</h4>
+            <ul class="compact-list">
+              <li><strong>Guardrail G1:</strong> <code>M_mech &gt;= 5</code> (overdamped mechanical stability: <code>dt_mech = 0.05 &lt; 7/120</code>).</li>
+              <li><strong>Guardrail G2:</strong> <code>latent_integrator == "exp_euler"</code> (unconditional boundedness).</li>
+              <li><strong>Scheduled Events:</strong> <code>drug_pulse</code>, <code>hypoxia_step</code>, <code>wedge_cut</code>, <code>stromal_intervention</code>, <code>alkalization_note</code>.</li>
+              <li><strong>Outputs:</strong> <code>summary.json</code>, <code>timeseries.csv</code>, <code>final_cells.csv</code>, <code>snapshots.npz</code>, plus optional <code>cells.vtk</code>, <code>oxygen_field.vtk</code>, and <code>report.html</code>.</li>
+            </ul>
+          </article>
+          <article class="card" data-search-item>
+            <h4>Windows / Linux Numba OpenMP &amp; ParaView Tips</h4>
+            <ul class="compact-list">
+              <li><strong>OpenMP Guard (set before importing torch/numba):</strong> <code>NUMBA_THREADING_LAYER=tbb</code> and <code>KMP_DUPLICATE_LIB_OK=TRUE</code> prevents Conda MKL vs PyTorch <code>libiomp5md.dll</code> collisions.</li>
+              <li><strong>Numba Cache &amp; Wheels:</strong> <code>hard_rollout.py</code> uses <code>@njit(cache=True)</code>; always extract/install wheels onto disk rather than <code>zipimport</code>.</li>
+              <li><strong>ParaView Workflow:</strong> Load <code>cells.vtk</code> (Glyph/Point Gaussian colored by <code>phenotype</code> or <code>w</code>) alongside <code>oxygen_field.vtk</code> (Volume/Slice).</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script id="portal-data" type="application/json">{"package":{"name":"tan-tissue","version":"1.0.0","description":"TAN-Cell multicellular tissue micro-model with differentiable soft-biomass, 1M-cell O(N) engine, Studio SDK, and Spatial Omics Bridge","license":"MIT","requires_python":">=3.11","dependencies":["torch","numpy","scipy","numba","pandas","matplotlib","pillow"],"optional_dependencies":{},"scripts":{"tan-tissue":"tan_tissue.cli:main","tan-studio":"studio_sdk.cli:main","tan-spatial":"spatial_omics_bridge.cli:main"},"build_backend":"setuptools.build_meta","package_find_where":["src"]},"lean4_certificate_summary":{"lean_toolchain":"leanprover/lean4:v4.36.0","mathlib_rev":"v4.36.0","generated_utc":"2026-12-28T05:52:00Z","verification_status":"100% CLOUD-KERNEL-VERIFIED (ALL 18 FILES, GITHUB ACTIONS RUN 52124725552)","cloud_kernel_run_id":52124725552,"total_files":18,"core_modules":17,"master_certification_files":1,"total_source_bytes":1052481,"total_source_mb_decimal":1.05,"total_lines":20756,"total_olean_bytes":34160616,"total_olean_mb_decimal":34.16,"total_theorems_and_lemmas_declared":390,"core_modules_audited_main_theorems":153,"total_print_axioms_audits":173,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0,"standard_axioms_only":["propext","Classical.choice","Quot.sound"],"disk_total_files":18,"disk_total_source_bytes":1052481,"disk_total_lines":20756,"disk_total_declarations":390,"disk_extension_files":0,"disk_total_sorry_count":0},"lean4_disk_files":[{"file":"Expressivity.lean","rel_path":"formal_lean4/Expressivity.lean","module":"Expressivity","namespace":"TANTissue.Expressivity","description":"Module 1: TAN-I Order Conservation, 1D Metric Band-Pass Sufficiency & Non-Markovian Collision Separation","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":35180,"lines":712,"sha256":"887DBF9E09316C95BB6ED9A9E903BAA439476D35479955442FD9B21A42333416","sha256_prefix":"887DBF9E0931","utf8_no_bom":true,"olean_file":"Expressivity.olean","olean_bytes":1194744,"theorem_count":10,"lemma_count":19,"theorem_and_lemma_count":29,"theorem_names":["scalar_kernel_order_locking","monotonic_scalar_cannot_isolate_middle_key","monotonic_scalar_cannot_isolate_middle_key_finset","metric_1d_isolates_any_target_key","metric_1d_jitter_isolation","metric_1d_softmax_spillover_bound","markov_collision_indistinguishability","lif_1d_collision_contraction","surprise_gate_degenerates_at_W1","tan_window_collision_separation"],"lemma_names":["tanhR_zero","tanhR_pos_of_pos","tanhR_neg_of_neg","tanhR_ne_zero_of_ne_zero","metric1DKernel_self","exp_sum_pos","softmaxWeight_nonneg","sum_div_const","softmaxWeight_sum_eq_one","windowMean_fin_one","lastIndex_fin_one","shockWindowWitness_last","adaptedWindowWitness_last","adaptedWindowWitness_mean","adaptedWindowWitness_surprise_zero","shockWindowWitness_mean","shockWindowWitness_surprise_pos","tanWindowStep_eq_mul_of_surprise_zero","tanWindowStep_sep_of_surprises"],"audited_main_theorems_count":10,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"MoriZwanzig.lean","rel_path":"formal_lean4/MoriZwanzig.lean","module":"MoriZwanzig","namespace":"TANTissue.MoriZwanzig","description":"Module 2: Discrete Mori-Zwanzig Dyson Identity, Irreducible Markov Error Floor, Prony Bound & Exact 578-Param Budget","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":22065,"lines":521,"sha256":"17C0B507A5968E6B845B3807C6886D6140DD2EDEA1975025C9894122DF6CCAC0","sha256_prefix":"17C0B507A596","utf8_no_bom":true,"olean_file":"MoriZwanzig.olean","olean_bytes":680536,"theorem_count":9,"lemma_count":11,"theorem_and_lemma_count":20,"theorem_names":["discrete_mori_zwanzig_dyson_identity","discrete_mori_zwanzig_residual_orth","markov_projection_irreducible_error_floor","prony_memory_truncation_bound","m3_tan_cell_exact_params_578","m0_exact_params_588","m1_exact_params_68360","tan_cell_params_independent_of_W","tan_blueprint_params_independent_of_W"],"lemma_names":["dot_comm","dot_add_left","dot_add_right","normSq_add","normSq_nonneg","normSq_pos_of_ne_zero","dot_mulVec_left","orthProj_mem_range_iff","orthProj_dot_P_Q_eq_zero","one_sub_mul_geom_sum","geom_sum_le_inv_one_sub"],"audited_main_theorems_count":10,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"PDESolver.lean","rel_path":"formal_lean4/PDESolver.lean","module":"PDESolver","namespace":"TANTissue.PDESolver","description":"Module 3: 2D/3D Patankar-IMEX RB-GS [0, C*] Box Invariance, M-Matrix DMP, CIC Conservation & Explicit-Euler Counterexamples","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":63253,"lines":1293,"sha256":"673D48D902F73BA7143C04EC83FA767D405A4B9E09B3231731EFAC9D1BFB4BC5","sha256_prefix":"673D48D902F7","utf8_no_bom":true,"olean_file":"PDESolver.olean","olean_bytes":2626024,"theorem_count":24,"lemma_count":8,"theorem_and_lemma_count":32,"theorem_names":["patankar_2d_node_box_invariance","patankar_3d_node_box_invariance","patankar_drug_box_invariance","rb_gs_red_pass_box_invariance","rb_gs_black_pass_box_invariance","rb_gs_sweep_box_invariance","patankar_multistep_box_invariance","patankar_drug_multistep_box_invariance","interior_nbr_count_le_four","m_matrix_row_dominance","discrete_maximum_principle_lower","discrete_maximum_principle_upper","patankar_exact_solve_box_invariance","cic_2d_weights_nonneg_and_sum_one","cic_3d_weights_nonneg_and_sum_one","cic_gather_preserves_box","cic_gather_3d_preserves_box","cic_splat_mass_conservation","cic_splat_3d_mass_conservation","explicit_euler_cfl_violation_negative","explicit_euler_simconfig_default_negative","s_minus_pos_and_kappa_zero_of_neg_vmax","patankar_source_breaks_upper_bound","negative_vmax_breaks_upper_bound"],"lemma_names":["nbrValues_box","rb_gs_sweeps_box_invariance","patankar_substeps_box_invariance","eq_of_row_col_eq","dirMap_offset","patankar_stencil_margin_ge_one","matApply_sub","sum_axisWeight_eq_one"],"audited_main_theorems_count":21,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"DynamicsStability.lean","rel_path":"formal_lean4/DynamicsStability.lean","module":"DynamicsStability","namespace":"TANTissue.DynamicsStability","description":"Module 4: 3-Regime Latent Lyapunov Stability, Unconditional Exp-Euler Bound, Z=6 Hex Stiffness (M_mech>=5) & Mitosis Invariants","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":50284,"lines":1120,"sha256":"BCEBDEF95925C5F5179DE15CBBEEF8CB1A40B5DC9DA711CA83DED60CDE852B8B","sha256_prefix":"BCEBDEF95925","utf8_no_bom":true,"olean_file":"DynamicsStability.olean","olean_bytes":2814456,"theorem_count":12,"lemma_count":13,"theorem_and_lemma_count":25,"theorem_names":["latent_phase1_monotone_contraction","latent_phase2_inflated_contraction","latent_phase3_divergence_counterexample","unconstrained_latent_linear_drift","exp_euler_unconditional_invariance_and_contraction","softcore_force_globally_bounded","softcore_force_default_bounded","two_body_repulsion_thresholds","hex_z6_m_point_eigenvalue_and_threshold","biomass_debris_unit_interval","mitosis_exact_mass_conservation","mitosis_preserves_latent_bound"],"lemma_names":["lyapunovExcess_nonneg","abs_le_add_lyapunovExcess","add_lyapunovExcess_eq_max","lyapunovExcess_eq_zero_of_le","clamp01_bounds","phiAlt_abs_le_one","latentEulerTraj_alt_sign","one_add_nat_mul_le_pow","hexBond_vals","mitosisWPost_parent","mitosisWPost_vacant","mitosisWPost_other","mitosisDPost_vacant"],"audited_main_theorems_count":12,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"Identifiability.lean","rel_path":"formal_lean4/Identifiability.lean","module":"Identifiability","namespace":"TANTissue.Identifiability","description":"Module 5: Four Macro-to-Micro Gauge Symmetries (G1-G4) & P_min 4-Protocol Full-Rank Injectivity","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":41327,"lines":854,"sha256":"CEA2EE7DCD7AE8486815267D1C7A7A7167C461D44F25C55E850F46CB29589FC7","sha256_prefix":"CEA2EE7DCD7A","utf8_no_bom":true,"olean_file":"Identifiability.olean","olean_bytes":1789704,"theorem_count":8,"lemma_count":6,"theorem_and_lemma_count":14,"theorem_names":["gauge_G1_steady_rd_invariance","scaleG1_preserves_steady_rd","exists_distinct_params_same_steady_profile","gauge_G2_steady_radius_tradeoff","gauge_G3_radial_symmetry_chemotaxis_invisible","gauge_G4_constant_env_hysteresis_invisible","minimal_perturbation_protocol_uniqueness","exists_valid_protocol_context"],"lemma_names":["defaultTheta_regular","sigmoid_pos","sigmoid_lt_one","sigmoid_strictMono","tanhReal_zero","scaleG1_regular"],"audited_main_theorems_count":8,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"AntiRewardHacking.lean","rel_path":"formal_lean4/AntiRewardHacking.lean","module":"AntiRewardHacking","namespace":"TANTissue.AntiRewardHacking","description":"Module 6: Zero Physical Violation Lock, Radial W1 Bound, Rademacher Capacity (>10.8x), SMEM Residency & 0% Warp Divergence","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":48409,"lines":1071,"sha256":"F66A302B346145F82F76F933E03FA4FB14A70F0EA3ABDB545C5BB8BFE447D65C","sha256_prefix":"F66A302B3461","utf8_no_bom":true,"olean_file":"AntiRewardHacking.olean","olean_bytes":2932000,"theorem_count":9,"lemma_count":27,"theorem_and_lemma_count":36,"theorem_names":["physics_locked_zero_violation","physics_locked_step_biomass_bounds","radial_projection_1_lipschitz","radial_w1_le_2d_w1","stochastic_extinction_gap_positive","capacity_ratio_m1_over_m3","m3_sram_residency_vs_m1_overflow","m3_exact_flops_and_dram","zero_warp_divergence_branchless_film"],"lemma_names":["sigmoid_pos","sigmoid_lt_one","sigmoid_nonneg","sigmoid_le_one","tanhReal_gt_neg_one","tanhReal_lt_one","abs_tanhReal_le_one","caps_nonneg","m3LockedReadout_bounds","vPos_nonneg","vNeg_eq_zero_of_nonneg","patankarNodeUpdate_box_invariant","nodeNegativeSource_eq_zero_of_nonneg","nodePositiveSink_nonneg","finGridMax_le","le_finGridMin","cellPhysViolation_eq_zero_of_bounds","dist2D_nonneg","dist2D_symm","dist2D_triangle","w1Set2D_nonempty","w1SetRadial_nonempty","expect2D_sub_le_coupling","w1Set2D_bddAbove","w1SetRadial_subset_w1Set2D","w1SetRadial_bddAbove","activeLanes_branchless"],"audited_main_theorems_count":9,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"CoupledAndScaling.lean","rel_path":"formal_lean4/CoupledAndScaling.lean","module":"CoupledAndScaling","namespace":"TANTissue.CoupledAndScaling","description":"Module 7: All-Time Coupled Tissue Invariance, 3D-vs-2D Necrotic Radius, Morton-RLE Compression (>24x) & Phase-4 Budget <= 2000","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":78395,"lines":1658,"sha256":"CBB411535CCDFBEE32378CA0C02427E8A776E5F0A9FE196E31DB87568F44402E","sha256_prefix":"CBB411535CCD","utf8_no_bom":true,"olean_file":"CoupledAndScaling.olean","olean_bytes":2912640,"theorem_count":13,"lemma_count":33,"theorem_and_lemma_count":46,"theorem_names":["coupled_tissue_all_time_invariance","coupled_tissue_active_mitosis_witness","surface_to_volume_3d_gt_2d","radial_diffusion_2d_3d_profiles","necrotic_onset_radius_3d_vs_2d","dense_bins_1e8_exceeds_24gb","morton_rle_1e8_under_2gb","morton_rle_compression_gt_24x","multirate_strict_work_reduction","heterogeneous_50type_film_sram_resident","heterogeneous_lora_r1_sram_resident","phase4_modular_budget_le_2000","teacher_distillation_preserves_physics_locks"],"lemma_names":["sigmoid_pos","sigmoid_lt_one","sigmoid_nonneg","sigmoid_le_one","tanhReal_gt_neg_one","tanhReal_lt_one","abs_tanhReal_le_one","caps_nonneg","m3LockedReadout_bounds","vPos_nonneg","vNeg_eq_zero_of_nonneg","nodeNegativeSource_eq_zero_of_nonneg","nodePositiveSink_nonneg","patankar_2d_node_box_invariance","nbrValues_box","rb_gs_red_pass_box_invariance","rb_gs_black_pass_box_invariance","rb_gs_sweep_box_invariance","rb_gs_sweeps_box_invariance","patankar_substeps_box_invariance","patankar_multistep_box_invariance","clampBox_abs_le","latentExpEulerStep_abs_le","clamp01_bounds","clamp01_zero","mitosisWPost_parent","mitosisWPost_vacant","mitosisXPost_vacant","coupledMacroStep_preserves_invariant","hasDerivAt_radialQuad","finGridMax_le","le_finGridMin","cellPhysViolation_eq_zero_of_bounds"],"audited_main_theorems_count":13,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"BiologicalControlAnd3D.lean","rel_path":"formal_lean4/BiologicalControlAnd3D.lean","module":"BiologicalControlAnd3D","namespace":"TANTissue.BiologicalControlAnd3D","description":"Module 8: Goodhart Gap Reduction, Tri-Modal Trust Gate, 3D Nematic Q-Tensor, Implicit Upwind Advection & Rare-Mutant Extinction","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":37279,"lines":770,"sha256":"572102C1BCA4DABD91BB2410C8D03D80D5EE46895578A29A14C020CC73F8E357","sha256_prefix":"572102C1BCA4","utf8_no_bom":true,"olean_file":"BiologicalControlAnd3D.olean","olean_bytes":1227704,"theorem_count":11,"lemma_count":3,"theorem_and_lemma_count":14,"theorem_names":["goodhart_gap_reduced_by_physics_lock","trimodal_gate_rejects_untrusted_policies","contact_inhibition_bounds_biomass","bath_sealing_starvation_equilibrium","nematic_q_tensor_antiparallel_invariant","nematic_q_tensor_traceless_and_symmetric","nematic_q_tensor_five_independent_components","explicit_advection_cfl_breakdown","implicit_upwind_advection_unconditional_positivity","rare_clonal_establishment_failure_bound","rare_mutant_zero_init_gt_80pct"],"lemma_names":["implicitUpwindNode_eq_and_box","implicitUpwindNode_box","implicitUpwindNode_satisfiesEq"],"audited_main_theorems_count":11,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"NumericalRefinement.lean","rel_path":"formal_lean4/NumericalRefinement.lean","module":"NumericalRefinement","namespace":"TANTissue.NumericalRefinement","description":"Module 9: Finite-Precision Perturbed Exp-Euler & Patankar Bounds, Gronwall Backend Equivalence (<1e-5), Softmax Shift & Reg-Distance","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":38623,"lines":735,"sha256":"E0F0BDCFD53A6DD287C9AB47DAA79DE0B1653F884041F1EFD33E45BEFE54B279","sha256_prefix":"E0F0BDCFD53A","utf8_no_bom":true,"olean_file":"NumericalRefinement.olean","olean_bytes":1517648,"theorem_count":7,"lemma_count":8,"theorem_and_lemma_count":15,"theorem_names":["fp_exp_euler_perturbed_bound","fp_patankar_perturbed_box_bound","lipschitz_multistep_equivalence_bound","max_subtracted_softmax_shift_invariant","max_subtracted_softmax_sum_one_and_pos","max_subtracted_softmax_maxLogit_sum_one_and_pos","reg_distance_pos_and_unit_direction"],"lemma_names":["clampNonneg_nonneg","clampNonneg_eq_self","clampNonneg_lipschitz","patankar_denom_pos","patankar_single_step_box","patankar_contraction_bounds","patankar_single_step_perturbation","patankar_error_accumulation"],"audited_main_theorems_count":7,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"MetabolismAndPK.lean","rel_path":"formal_lean4/MetabolismAndPK.lean","module":"MetabolismAndPK","namespace":"TANTissue.MetabolismAndPK","description":"Module 10: Warburg Proton Flux, Henderson-Hasselbalch Weak-Base/Acid Ion Trapping, Acid Patankar-IMEX & PK Exp-Euler (699 Params)","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":28171,"lines":547,"sha256":"00CC67B0C31FB40F132535E414F96B5014A3E3B90D3A75F4F6889AD00F72157D","sha256_prefix":"00CC67B0C31F","utf8_no_bom":true,"olean_file":"MetabolismAndPK.olean","olean_bytes":868736,"theorem_count":7,"lemma_count":0,"theorem_and_lemma_count":7,"theorem_names":["warburg_stoichiometry_nonneg_and_zero_at_zero_glc","henderson_hasselbalch_weak_base_ion_trapping_monotone","henderson_hasselbalch_weak_acid_opposite_monotonicity","doxorubicin_acidosis_suppression_bound","acid_patankar_nonneg_and_ph_bounded_above","intracellular_pk_exp_euler_invariant_and_efflux_monotone","phase1b_metabolic_param_budget_under_rg_envelope"],"lemma_names":[],"audited_main_theorems_count":7,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"ECMVascular.lean","rel_path":"formal_lean4/ECMVascular.lean","module":"ECMVascular","namespace":"TANTissue.ECMVascular","description":"Module 11: 3D Nematic ECM Q-Tensor, Contact-Guidance Mobility PD, 3D Implicit Upwind ADR M-Matrix & Hepatic Lobule Zonation (692 Params)","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":62207,"lines":1284,"sha256":"9F7A1A55D89870249DBAFD4AB40B14490B8B8D8989B88CF172FA023C50EC611D","sha256_prefix":"9F7A1A55D898","utf8_no_bom":true,"olean_file":"ECMVascular.olean","olean_bytes":2447016,"theorem_count":7,"lemma_count":17,"theorem_and_lemma_count":24,"theorem_names":["antiparallel_vector_cancellation_vs_q_tensor_preservation","nematic_contact_guidance_mobility_pos_def","discrete_maximum_principle_lower_3d","discrete_maximum_principle_upper_3d","implicit_upwind_adr_3d_m_matrix_row_dominance_and_box","hepatic_lobule_monotone_zonation_under_implicit_upwind","ecm_vascular_tan_cell_exact_params_692"],"lemma_names":["unitE0_isUnit","unitE1_isUnit","dot3_unitE0_unitE1","kroneckerDelta_symm","nematicQ_antiparallel","qAvg_antiparallel","mobilityQuadForm_identity","normSq3_pos_of_ne_zero","matVec3_mobilityTensor_eq","matApply3D_sub","sum_erase_ite_eq","adrOffDiag3D_row_sum","adrOffDiag3D_nonneg","adrBndWeight3D_nonneg","adrBndRhs3D_bounds","strict_antitone_of_succ_lt","zoneMean_strict_gt"],"audited_main_theorems_count":5,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"CardiacElectroMechanics.lean","rel_path":"formal_lean4/CardiacElectroMechanics.lean","module":"CardiacElectroMechanics","namespace":"TANTissue.CardiacElectroMechanics","description":"Module 12 (Phase 3b): Rush-Larsen Gate [0,1] Invariance, Symmetric CSR Laplacian Conservation, Anisotropic Conduction Velocity sqrt(D_parallel/D_perp), 16-Brick L2 Cache Residency & CardiacTANCell Exact 709-Param Budget","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":23174,"lines":488,"sha256":"32DE0689DDE9300675C64DFA5C241D5223D92D76C4F17B22401C30B89EA43E35","sha256_prefix":"32DE0689DDE9","utf8_no_bom":true,"olean_file":"CardiacElectroMechanics.olean","olean_bytes":553624,"theorem_count":6,"lemma_count":1,"theorem_and_lemma_count":7,"theorem_names":["rush_larsen_gate_unit_interval_invariance","explicit_euler_gate_breaks_unit_interval","symmetric_csr_laplacian_conservation_and_dissipation","anisotropic_conduction_velocity_sqrt_ratio","cardiac_16brick_l2_residency_and_traffic_reduction","cardiac_tan_cell_exact_params_709"],"lemma_names":["rushLarsenStep_convex"],"audited_main_theorems_count":6,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"LiverPBPKAndMultiorgan.lean","rel_path":"formal_lean4/LiverPBPKAndMultiorgan.lean","module":"LiverPBPKAndMultiorgan","namespace":"TANTissue.LiverPBPKAndMultiorgan","description":"Module 13 (Phase 3a): 3-Compartment Systemic PBPK Mass Conservation & Positivity, Hepatic Zonation Monotonicity, Zone-2 Niche Band-Pass Uniqueness, Fractionation Convex Advantage & HepatocyteTANCell (632p + 12p = 644p) Invariants","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":71163,"lines":1405,"sha256":"31CCBD876FD49D111C8F0340E5710A1286E8161AEB76A768F72C477804C2B7FE","sha256_prefix":"31CCBD876FD4","utf8_no_bom":true,"olean_file":"LiverPBPKAndMultiorgan.olean","olean_bytes":10583024,"theorem_count":6,"lemma_count":9,"theorem_and_lemma_count":15,"theorem_names":["pbpk_three_compartment_mass_conservation","pbpk_positivity_and_mm_bounds","hepatic_zonation_inverse_gradient","bandpass_zone2_niche_uniqueness","fractionation_convex_toxicity_advantage","hepatocyte_tan_budget_and_invariants"],"lemma_names":["pbpkDet3_eq_sum_nonneg","pbpkDet3_ge_one","solvePBPK3_satisfies_eq","pbpkLinearStepEq_unique","sigmoidUnit_strictMono","sigmoidUnit_bounds","softplus_pos","pbpkEpsMin_pos","hepatocyteCaps_pos"],"audited_main_theorems_count":10,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"FMDistillationAndActiveLearning.lean","rel_path":"formal_lean4/FMDistillationAndActiveLearning.lean","module":"FMDistillationAndActiveLearning","namespace":"TANTissue.FMDistillationAndActiveLearning","description":"Module 14 (FM Distillation): Offline t=0 Distillation Zero-Runtime-Overhead, 578p Physics-Locked Student Conservation, Generalization Lipschitz Bound, Active Learning Posterior Contraction, Tri-Modal Identifiability & 100M-to-578p SRAM Compression","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":55128,"lines":1205,"sha256":"9866DC4E7C89AC4F39B3AE5661636BE5024674BB2A38DA9574A5C150E2154307","sha256_prefix":"9866DC4E7C89","utf8_no_bom":true,"olean_file":"FMDistillationAndActiveLearning.olean","olean_bytes":2012760,"theorem_count":6,"lemma_count":24,"theorem_and_lemma_count":30,"theorem_names":["distillation_zero_runtime_overhead","distilled_student_zero_conservation_violation","distillation_triangle_and_lipschitz_bound","active_learning_posterior_variance_contraction","trimodal_perturbation_rank_and_identifiability","fm_to_tan_compression_ratio"],"lemma_names":["sigmoid_pos","sigmoid_lt_one","sigmoid_nonneg","sigmoid_le_one","softplus_pos","tanhReal_gt_neg_one","tanhReal_lt_one","abs_tanhReal_le_one","caps_nonneg","m3LockedReadout_bounds","vPos_nonneg","vNeg_eq_zero_of_nonneg","patankarNodeUpdate_box_invariant","nodeNegativeSource_eq_zero_of_nonneg","nodePositiveSink_nonneg","finGridMax_le","le_finGridMin","R_cons_ge_Vneg_term","R_cons_eq_zero_of_bounds","cellPhysViolation_eq_zero_of_bounds","l2Norm_nonneg","cauchy_schwarz_fin","l2Norm_add_le","l2Norm_sub_triangle"],"audited_main_theorems_count":6,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"MillionCellAndClinicalDigitalTwin.lean","rel_path":"formal_lean4/MillionCellAndClinicalDigitalTwin.lean","module":"MillionCellAndClinicalDigitalTwin","namespace":"TANTissue.MillionCellAndClinicalDigitalTwin","description":"Module 15 (1M-Cell Scale & Virtual Clinical Trial): 1,000,000-Cell SoA Linear Memory (<150 MB), Counting-Sort Spatial Hash Conservation, Digital-Twin Counterfactual Stratification Dominance, Hard Cardiac Safety Constraint, Negative-Uptake Mis-Dosing Counterexample & Spatial Omics Biophysical Bounds","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":32026,"lines":681,"sha256":"5ADD2773FA345BFAA11039179F4120B99355A91E27E7CB3D0FC621AB6D474450","sha256_prefix":"5ADD2773FA34","utf8_no_bom":true,"olean_file":"MillionCellAndClinicalDigitalTwin.olean","olean_bytes":0,"theorem_count":6,"lemma_count":10,"theorem_and_lemma_count":16,"theorem_names":["million_cell_soa_memory_and_smem_bound","spatial_hash_bin_count_conservation","digital_twin_counterfactual_dominance","digital_twin_cardiac_safety_invariance","unconstrained_surrogate_misdosing_counterexample","spatial_omics_biophysical_bounds"],"lemma_names":["validPrefixOffsets_eq_sum","fin_univ_nonempty","optimalTwinPolicy_spec","cardSafeSet_nonempty","safeTwinPolicy_safe","safeTwinPolicy_opt","sigmoid_pos","sigmoid_lt_one","sigmoid_strictMono","log1pSigmoid_strictMono"],"audited_main_theorems_count":6,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"EvolutionaryAdaptiveTherapy.lean","rel_path":"formal_lean4/EvolutionaryAdaptiveTherapy.lean","module":"EvolutionaryAdaptiveTherapy","namespace":"TANTissue.EvolutionaryAdaptiveTherapy","description":"Module 16 (Clonal Evolution & Adaptive Therapy): Darwinian Competitive Release Under MTD, Adaptive Therapy Strict TTP Extension & 2x Doubling Bound, Fitness-Cost Drug-Holiday Suppression, Duty-Cycle Dose Savings, Two-Clone Positivity/Simplex Invariance & ClonalEvolutionTANCell Exact 690-Param Budget","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":73191,"lines":1473,"sha256":"B6738604D020688F07DE5F0FC05DB0CCEBF9571413C69B7AB1CE66CB8C50EA36","sha256_prefix":"B6738604D020","utf8_no_bom":true,"olean_file":"EvolutionaryAdaptiveTherapy.olean","olean_bytes":0,"theorem_count":6,"lemma_count":11,"theorem_and_lemma_count":17,"theorem_names":["mtd_competitive_release_rate_acceleration","adaptive_therapy_strict_ttp_extension","fitness_cost_drug_holiday_suppression","adaptive_duty_cycle_dose_savings","two_clone_positivity_and_simplex_invariance","clonal_evolution_tan_budget_and_lock"],"lemma_names":["simplex_bounds_of_pos_nonneg","activeLanes_branchless","softplus_pos","sigmoid_pos","sigmoid_lt_one","tanhReal_gt_neg_one","tanhReal_lt_one","lockedClonalReadout_bounds","finGridMax_le","le_finGridMin","patankarNodeUpdate_box_invariant"],"audited_main_theorems_count":6,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"OrganoidMorphogenesisAndSpatialPatterns.lean","rel_path":"formal_lean4/OrganoidMorphogenesisAndSpatialPatterns.lean","module":"OrganoidMorphogenesisAndSpatialPatterns","namespace":"TANTissue.OrganoidMorphogenesisAndSpatialPatterns","description":"Module 17 (3D Organoid Morphogenesis): Coupled 3D Patankar-IMEX O2 & Wnt Box Invariance, 26-Cone Morphological Budding Asymmetry vs Uniform Cyst, Monotone Wnt-Niche Crypt-Tip Lgr5+ Enrichment, Wnt-Decoupled Hypoxic Core Lumen Cavitation, 4D Exp-Euler Invariant Ball & OrganoidTANCell Exact 772-Param Budget","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":97116,"lines":1967,"sha256":"A3844AF07DA6D889B832604922514708E0B10A87AC0B3EAF27A468BBB3325547","sha256_prefix":"A3844AF07DA6","utf8_no_bom":true,"olean_file":"OrganoidMorphogenesisAndSpatialPatterns.olean","olean_bytes":0,"theorem_count":6,"lemma_count":28,"theorem_and_lemma_count":34,"theorem_names":["patankar_wnt_oxygen_positivity_and_box","budding_asymmetry_vs_uniform_cyst","wnt_niche_tip_enrichment_monotone","hypoxic_core_cavitation_decoupled_from_wnt","organoid_tan_exp_euler_invariant_ball","organoid_film_budget_and_o1_in_w"],"lemma_names":["vPos_nonneg","vNeg_eq_zero_of_nonneg","sigmoid_pos","sigmoid_lt_one","sigmoid_strictMono","tanhReal_gt_neg_one","tanhReal_lt_one","oxygenNegSource3D_eq_zero_of_nonneg","oxygenPosSink3D_nonneg","patankarOxygen3DNode_box_and_pos","patankarWnt3DNode_bounds","finMax_ge","finMax_const","coneMean_const","coneVariance_const","gamma_of_wnt_bounds","coreGrowthFactor_pos_lt_one","coreGrowthFactor_lt_shell","cavitation_step_strict","lyapunovExcessBall_nonneg","abs_le_add_lyapunovExcessBall","add_lyapunovExcessBall_eq_max","lyapunovExcessBall_eq_zero_of_le","expEulerLatent_traj_bounds","activeLanes_branchless","lockedOrganoidReadout_bounds","fate_simplex_conservation","lineageStep_simplex_conservation"],"audited_main_theorems_count":6,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0},{"file":"AllTheorems.lean","rel_path":"formal_lean4/AllTheorems.lean","module":"AllTheorems","namespace":"TANTissue.AllTheorems","description":"Master Certification Entry Point: Unifies All 17 Cloud-Kernel-Verified Core Modules Across 8 Certification Suites (9 Top-Level Certification Theorems + 11 Explicit Spot-Checks, 20 #print axioms Audits)","in_certificate":true,"certificate_sha256_match":true,"status_kind":"kernel_certified","status_label":"VERIFIED BY LEAN 4 KERNEL","source_bytes":195490,"lines":2972,"sha256":"D4FEF529115D254EC780229FE48768F65FC525F4AC2AC3AD22281B003AE1735E","sha256_prefix":"D4FEF529115D","utf8_no_bom":true,"olean_file":"AllTheorems.olean","olean_bytes":0,"theorem_count":9,"lemma_count":0,"theorem_and_lemma_count":9,"theorem_names":["tan_tissue_master_certification","numerical_refinement_certification","metabolism_and_pk_certification","ecm_and_vascular_certification","phase3_cardiac_and_liver_pbpk_certified","fm_distillation_and_active_learning_certified","million_cell_clinical_and_evolution_certified","organoid_morphogenesis_certified","master_tan_tissue_certification"],"lemma_names":[],"audited_main_theorems_count":20,"sorry_count":0,"admit_count":0,"native_decide_count":0,"custom_axiom_count":0}],"presets":[{"name":"cardiac_herg_proarrhythmia","file":"studio_sdk/presets/cardiac_herg_proarrhythmia.json","backend":"cardiac_bocf","init_mode":"cardiac_tissue","model_name":"CardiacTAN","n_steps":6,"n_cells":5184,"max_cells":8192,"G":72,"L":1.872,"dt":0.25,"M_mech":5,"latent_integrator":"exp_euler","rho_seal":120.0,"events":[],"description":"Multi-rate coupled CardiacTANCell (709p) and 4V Rush-Larsen BOCF anisotropic myocardial electrophysiology under proarrhythmic hERG blockade."},{"name":"immune_tme_cold_to_hot","file":"studio_sdk/presets/immune_tme_cold_to_hot.json","backend":"immune_tme_4type","init_mode":"tme_4type","model_name":"FiLMTAN","n_steps":40,"n_cells":585,"max_cells":2048,"G":64,"L":1.0,"dt":0.25,"M_mech":5,"latent_integrator":"exp_euler","rho_seal":120.0,"events":[{"step":4,"event_type":"stromal_intervention","params":{"chemokine_secretion_scale":1.8,"caf_barrier_strength":0.2,"caf_rep_extra":0.0,"killing_boost":1.55}}],"description":"4-cell-type immune TME with FiLMTANCell and stromal barrier intervention converting cold excluded tumor to hot inflamed clearance."},{"name":"immune_tme_intervention","file":"studio_sdk/presets/immune_tme_intervention.json","backend":"immune_tme","init_mode":"tme_4type","model_name":"FiLMTAN","n_steps":40,"n_cells":585,"max_cells":2048,"G":64,"L":1.0,"dt":0.25,"M_mech":5,"latent_integrator":"exp_euler","rho_seal":120.0,"events":[{"step":4,"event_type":"stromal_intervention","params":{"chemokine_secretion_scale":1.8,"caf_barrier_strength":0.2,"caf_rep_extra":0.0,"killing_boost":1.55}}],"description":"Multi-organ immune TME adapter (FiLMTANCell 802p) modeling stromal CAF barrier disruption and CD8+ T-cell infiltration rescue."},{"name":"million_cell_soa_fast","file":"studio_sdk/presets/million_cell_soa_fast.json","backend":"million_cell_soa","init_mode":"soa_disk","model_name":"M3","n_steps":20,"n_cells":100000,"max_cells":1000000,"G":64,"L":10.0,"dt":0.25,"M_mech":5,"latent_integrator":"exp_euler","rho_seal":120.0,"events":[],"description":"High-scale Float32 Structure-of-Arrays (SoA) Numba parallel M3TANCell engine with 100,000 cells default (scalable up to 1,000,000 via --n-cells)."},{"name":"monolayer_scratch_pc3","file":"studio_sdk/presets/monolayer_scratch_pc3.json","backend":"2d_m3","init_mode":"scratch","model_name":"M3","n_steps":24,"n_cells":680,"max_cells":3200,"G":64,"L":1.0,"dt":0.25,"M_mech":5,"latent_integrator":"exp_euler","rho_seal":800.0,"events":[{"step":0,"event_type":"alkalization_note","params":{"note":"Open-dish rho_seal=800.0 scaling keeps monolayer oxygenated (c_min >= 0.70)."}}],"description":"2D open-dish PC3 monolayer scratch wound closure with rho_seal=800.0 normoxia scaling."},{"name":"pulsed_chemo_trust_gated","file":"studio_sdk/presets/pulsed_chemo_trust_gated.json","backend":"2d_m3","init_mode":"disk","model_name":"M3","n_steps":28,"n_cells":240,"max_cells":2048,"G":64,"L":1.0,"dt":0.25,"M_mech":5,"latent_integrator":"exp_euler","rho_seal":120.0,"events":[{"step":4,"event_type":"drug_pulse","params":{"p_ext":1.1,"duration_steps":4}},{"step":4,"event_type":"hypoxia_step","params":{"c_ext":0.42,"duration_steps":5}},{"step":14,"event_type":"drug_pulse","params":{"p_ext":1.1,"duration_steps":4}},{"step":14,"event_type":"hypoxia_step","params":{"c_ext":0.4,"duration_steps":5}}],"description":"Multi-pulse chemotherapy and hypoxia challenge with per-step TriModalTrustMonitor verification."},{"name":"spheroid_2d_healing","file":"studio_sdk/presets/spheroid_2d_healing.json","backend":"2d_m3","init_mode":"disk","model_name":"M3","n_steps":48,"n_cells":360,"max_cells":6000,"G":72,"L":1.25,"dt":0.25,"M_mech":5,"latent_integrator":"exp_euler","rho_seal":120.0,"events":[{"step":14,"event_type":"wedge_cut","params":{"theta_min":-1.0471975511965976,"theta_max":1.0471975511965976}}],"description":"2D melanoma spheroid growth with 1/3 surgical wedge excision and regenerative healing using M3TANCell."},{"name":"spheroid_3d_compact","file":"studio_sdk/presets/spheroid_3d_compact.json","backend":"3d_m3","init_mode":"spheroid_3d","model_name":"M3","n_steps":36,"n_cells":2200,"max_cells":12000,"G":48,"L":0.9,"dt":0.25,"M_mech":5,"latent_integrator":"exp_euler","rho_seal":120.0,"events":[],"description":"3D spherical tissue diffusion and 27-bin CSR mechanics exhibiting 3-layer concentric morphology."},{"name":"warburg_acidosis_alkalization","file":"studio_sdk/presets/warburg_acidosis_alkalization.json","backend":"warburg_metabolism","init_mode":"warburg_spheroid","model_name":"MetabolicPKTAN","n_steps":40,"n_cells":500,"max_cells":4096,"G":64,"L":1.0,"dt":0.25,"M_mech":5,"latent_integrator":"exp_euler","rho_seal":120.0,"events":[],"description":"4-field Warburg acidosis and Henderson-Hasselbalch weak-base (pKa=8.4) ion-trapping scenario with buffer alkalization reversal."}],"models":[{"id":"M3TANCell","name":"M3TANCell (Core 2D/3D)","module":"tan_tissue.models","params":578,"fp32_bytes":2312,"fp32_kib":2.2578,"smem_128kb_pct":1.7639,"reg_256kb_pct":0.882,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"Core physics-locked non-Markovian TAN cell","default_mode":"2d","d_u":4,"d_z":4,"notes":"O(1) in W; 4+50+16+348+160=578p; 1,688 FLOPs/cell; verified on 2D & 3D spheroids and PC-3.","selectable_in_calculator":true},{"id":"FiLMTANCell","name":"FiLMTANCell (4-Type Immune TME)","module":"immune_tme_demo.film_tan_model","params":802,"fp32_bytes":3208,"fp32_kib":3.1328,"smem_128kb_pct":2.4475,"reg_256kb_pct":1.2238,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"Branchless FiLM-conditioned 4-type immune TME cell","default_mode":"2d","d_u":6,"d_z":4,"notes":"578p shared backbone + 224p FiLM table; 0% warp divergence across Tumor/CD8+ T/Macrophage/CAF.","selectable_in_calculator":true},{"id":"MetabolicPKTANCell","name":"MetabolicPKTANCell (Warburg + Ion Trapping)","module":"research_phase1b_metabolism.metabolic_pk_model","params":699,"fp32_bytes":2796,"fp32_kib":2.7305,"smem_128kb_pct":2.1332,"reg_256kb_pct":1.0666,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"Phase 1b coupled O2/Glucose/Lactate-H+/Weak-Base PK cell","default_mode":"2d","d_u":6,"d_z":4,"notes":"Models Warburg acidosis (pH 6.2-6.6), Henderson-Hasselbalch ion trapping & doxorubicin suppression.","selectable_in_calculator":true},{"id":"ECMVascularTANCell","name":"ECMVascularTANCell (3D Nematic ECM)","module":"research_phase2_ecm_vascular.ecm_q_tensor","params":692,"fp32_bytes":2768,"fp32_kib":2.7031,"smem_128kb_pct":2.1118,"reg_256kb_pct":1.0559,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"Phase 2 3D nematic Q-tensor contact guidance & vascular ADR cell","default_mode":"3d","d_u":7,"d_z":4,"notes":"S_ECM invariant Q_ij orientation + implicit upwind ADR M-matrix (CFL=81k) + hepatic zonation.","selectable_in_calculator":true},{"id":"CardiacTANCell","name":"CardiacTANCell (BOCF Electrophysiology)","module":"research_phase3_cardiac_bocf.cardiac_tan_model","params":709,"fp32_bytes":2836,"fp32_kib":2.7695,"smem_128kb_pct":2.1637,"reg_256kb_pct":1.0818,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"Phase 3a/3b cardiac mechano-electric & hERG proarrhythmia cell","default_mode":"cardiac","d_u":6,"d_z":5,"notes":"Rush-Larsen [0,1] gates, 2D/3D anisotropic CV, S1-S2 spiral breakup & 16-brick L2 tiling.","selectable_in_calculator":true},{"id":"HepatocyteTANCell","name":"HepatocyteTANCell (+12p Systemic PBPK)","module":"research_phase3a_liver_pk.pbpk_liver_model","params":632,"fp32_bytes":2528,"fp32_kib":2.4688,"smem_128kb_pct":1.9287,"reg_256kb_pct":0.9644,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"Phase 3a multi-organ hepatic lobule PK/DILI cell","default_mode":"3d","d_u":5,"d_z":4,"notes":"632p hepatocyte micro-cell coupled to 12p 3-compartment systemic PBPK ODE (+80.28% TI gain).","selectable_in_calculator":true},{"id":"OrganoidTANCell","name":"OrganoidTANCell (3D Stem-Cell Morphogenesis)","module":"research_organoid_morphogenesis.organoid_tan_model","params":772,"fp32_bytes":3088,"fp32_kib":3.0156,"smem_128kb_pct":2.356,"reg_256kb_pct":1.178,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"3D coupled O2/Wnt stem-cell organoid budding & lumen cavitation cell","default_mode":"3d","d_u":6,"d_z":4,"notes":"772p (3.02 KiB) branchless 3-fate FiLM (Lgr5+/TA/Diff); 26.11x budding ratio vs uniform cyst, 1.64e-7 parity.","selectable_in_calculator":true},{"id":"ClonalEvolutionTANCell","name":"ClonalEvolutionTANCell (Adaptive Therapy)","module":"research_evolutionary_resistance.evolution_tan_model","params":690,"fp32_bytes":2760,"fp32_kib":2.6953,"smem_128kb_pct":2.1057,"reg_256kb_pct":1.0529,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"2-clone sensitive/resistant Darwinian competitive release & adaptive therapy cell","default_mode":"2d","d_u":5,"d_z":4,"notes":"690p (2.70 KiB) branchless 2-clone FiLM; reproduces MTD competitive release and >2x adaptive therapy TTP extension.","selectable_in_calculator":true},{"id":"M1OverparamMLP","name":"M1OverparamMLP (Unconstrained Baseline)","module":"tan_tissue.models","params":68360,"fp32_bytes":273440,"fp32_kib":267.0312,"smem_128kb_pct":208.6182,"reg_256kb_pct":104.3091,"fits_smem_128kb":false,"fits_reg_256kb":false,"role":"Unconstrained black-box MLP baseline (SMEM overflow comparison)","default_mode":"2d","d_u":4,"d_z":4,"notes":"68,360p (267.03 KiB > 256 KB register file & 128 KB SMEM); 100% violation under optimizer stress.","selectable_in_calculator":true},{"id":"M2NoMetricTAN","name":"M2NoMetricTAN (Ablation)","module":"tan_tissue.models","params":578,"fp32_bytes":2312,"fp32_kib":2.2578,"smem_128kb_pct":1.7639,"reg_256kb_pct":0.882,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"Ablation without P1-A metric band-pass kernel","default_mode":"2d","d_u":4,"d_z":4,"notes":"578p ablation demonstrating necessity of metric band-pass attention for hypoxic shell fidelity.","selectable_in_calculator":false},{"id":"M0MarkovMLP","name":"M0MarkovMLP (Ablation)","module":"tan_tissue.models","params":588,"fp32_bytes":2352,"fp32_kib":2.2969,"smem_128kb_pct":1.7944,"reg_256kb_pct":0.8972,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"Physics-locked Markovian baseline without latent memory","default_mode":"2d","d_u":4,"d_z":0,"notes":"588p memoryless baseline; cannot separate adapted vs shock environmental trajectories.","selectable_in_calculator":false},{"id":"FMTeacherToTANStudent","name":"FMTeacherToTANStudent (t=0 Omics Adapter)","module":"research_fm_distillation.distill_models","params":11294,"fp32_bytes":45176,"fp32_kib":44.1172,"smem_128kb_pct":34.4666,"reg_256kb_pct":17.2333,"fits_smem_128kb":true,"fits_reg_256kb":true,"role":"Teacher-distilled patient omics adapter -> 578p M3 student","default_mode":"2d","d_u":4,"d_z":4,"notes":"11,294p total including t=0 static patient adapter driving locked 578p M3 rollout kernel.","selectable_in_calculator":false}],"accounting":{"N_ref":1000000,"smem_bytes":131072,"register_file_bytes":262144,"a100_l2_mb":40.0,"rtx4090_l2_mb":72.0,"morton_rle_compression_ratio_1e8":24.0,"r_cut":0.055,"cell_list_index_bytes_per_cell":8,"cell_list_bin_bytes":8,"cell_list_sentinel_bytes":4,"modes":{"2d":{"label":"2D Tissue (Patankar-IMEX + Cell-List)","dim":2,"bytes_per_cell":156.0,"persistent_bytes_per_cell":112.0,"scratch_bytes_per_cell":44.0,"G_at_1m":2024,"pde_grid_bytes_at_1m":180249344.0,"pde_bytes_per_grid_pt":44.0,"cell_list_bytes_at_1m":18580004.0,"has_cell_list":true,"total_mb_at_1m":338.39,"gflops_at_1m":6.72,"dram_gb_at_1m":4.49,"arithmetic_intensity":1.499,"rtx4090_ms":4.44,"a100_ms":2.24,"n_bricks":16,"flops_per_cell_tan":1688.0},"3d":{"label":"3D Spheroid (27-Bin CSR + 3D Patankar)","dim":3,"bytes_per_cell":164.0,"persistent_bytes_per_cell":116.0,"scratch_bytes_per_cell":48.0,"G_at_1m":128,"pde_grid_bytes_at_1m":100663296.0,"pde_bytes_per_grid_pt":48.0,"cell_list_bytes_at_1m":393828356.0,"has_cell_list":true,"total_mb_at_1m":627.99,"gflops_at_1m":7.45,"dram_gb_at_1m":3.18,"arithmetic_intensity":2.339,"rtx4090_ms":3.15,"a100_ms":1.59,"n_bricks":16,"flops_per_cell_tan":1688.0},"cardiac":{"label":"Cardiac 3D EP (24-Nbr CSR + 4-Var State, 16-Brick L2)","dim":3,"bytes_per_cell":208.0,"persistent_bytes_per_cell":192.0,"scratch_bytes_per_cell":16.0,"G_at_1m":100,"pde_grid_bytes_at_1m":0.0,"pde_bytes_per_grid_pt":0.0,"cell_list_bytes_at_1m":0.0,"has_cell_list":false,"total_mb_at_1m":198.36,"gflops_at_1m":7.45,"dram_gb_at_1m":3.18,"arithmetic_intensity":2.339,"rtx4090_ms":3.15,"a100_ms":1.59,"n_bricks":16,"flops_per_cell_tan":1688.0}}},"leaderboard":{"schema_version":"1.0.0","pareto_frontier_models":["HandTunedABM","M3TANCell"],"ranking":[{"rank":1,"model_id":"M0MarkovMLP","display_name":"M0 Markov-MLP","category":"ablation","trainable_params":588,"fp32_bytes":2352,"smem_128kb_pct":1.79,"composite_score":79.12,"pareto_optimal":false,"conservation_certified":true,"R_cons_overall_max":0.0,"ood_nrmse_mean":0.2166,"spatial_shell_hit_rate":1.0,"intermediate_shell_hit_rate":0.8,"conservation_violation_rate":0.0,"cpu_cells_per_sec":210542,"task_scores":{"S_B1":0.822,"S_B2":0.866,"S_B3":0.646,"S_B4":1.0,"S_B5":0.623}},{"rank":2,"model_id":"HandTunedABM","display_name":"Hand-Tuned ABM","category":"mechanistic_abm","trainable_params":14,"fp32_bytes":56,"smem_128kb_pct":0.04,"composite_score":78.7,"pareto_optimal":true,"conservation_certified":true,"R_cons_overall_max":0.0,"ood_nrmse_mean":0.5656,"spatial_shell_hit_rate":0.75,"intermediate_shell_hit_rate":0.6,"conservation_violation_rate":0.0,"cpu_cells_per_sec":228832,"task_scores":{"S_B1":0.639,"S_B2":0.792,"S_B3":0.771,"S_B4":1.0,"S_B5":0.734}},{"rank":3,"model_id":"M3TANCell","display_name":"M3 TAN-Cell","category":"physics_locked_tan","trainable_params":578,"fp32_bytes":2312,"smem_128kb_pct":1.76,"composite_score":77.8,"pareto_optimal":true,"conservation_certified":true,"R_cons_overall_max":0.0,"ood_nrmse_mean":0.2111,"spatial_shell_hit_rate":1.0,"intermediate_shell_hit_rate":1.0,"conservation_violation_rate":0.0,"cpu_cells_per_sec":214269,"task_scores":{"S_B1":0.826,"S_B2":0.958,"S_B3":0.478,"S_B4":1.0,"S_B5":0.628}},{"rank":4,"model_id":"M2NoMetricTAN","display_name":"M2 No-Metric TAN","category":"ablation","trainable_params":578,"fp32_bytes":2312,"smem_128kb_pct":1.76,"composite_score":73.16,"pareto_optimal":false,"conservation_certified":true,"R_cons_overall_max":0.0,"ood_nrmse_mean":0.339,"spatial_shell_hit_rate":1.0,"intermediate_shell_hit_rate":0.8,"conservation_violation_rate":0.0,"cpu_cells_per_sec":189431,"task_scores":{"S_B1":0.747,"S_B2":0.86,"S_B3":0.458,"S_B4":1.0,"S_B5":0.593}},{"rank":5,"model_id":"M1OverparamMLP","display_name":"M1 Overparam-MLP","category":"blackbox_mlp","trainable_params":68360,"fp32_bytes":273440,"smem_128kb_pct":208.62,"composite_score":34.99,"pareto_optimal":false,"conservation_certified":false,"R_cons_overall_max":1.0,"ood_nrmse_mean":0.7924,"spatial_shell_hit_rate":0.25,"intermediate_shell_hit_rate":0.2,"conservation_violation_rate":1.0,"cpu_cells_per_sec":16729,"task_scores":{"S_B1":0.558,"S_B2":0.424,"S_B3":0.49,"S_B4":0.0,"S_B5":0.278}},{"rank":6,"model_id":"ParticleNCA","display_name":"ParticleNCA","category":"particle_nca","trainable_params":6792,"fp32_bytes":27168,"smem_128kb_pct":20.73,"composite_score":34.76,"pareto_optimal":false,"conservation_certified":false,"R_cons_overall_max":39.362,"ood_nrmse_mean":0.5884,"spatial_shell_hit_rate":0.5,"intermediate_shell_hit_rate":0.4,"conservation_violation_rate":1.0,"cpu_cells_per_sec":147307,"task_scores":{"S_B1":0.63,"S_B2":0.615,"S_B3":0.0,"S_B4":0.0,"S_B5":0.494}}]},"million_cell_scale":{"all_passed":true,"config":{"n_params":578,"weight_bytes":2312,"n_threads":4,"G_1m":176,"n_bins_x_1m":512},"parity":{"n_cells":4096,"n_steps":10,"exp_euler_max_abs_err":2.980232238769531e-07,"euler_max_abs_err":1.7881393432617188e-07,"coupled_R_cons":0.0,"passed":true},"scaling":{"scales":[{"N":10000,"G":32,"micro_ms":3.11,"micro_m_cells_per_s":3.22,"coupled_ms":14.78,"coupled_m_cells_per_s":0.68,"array_memory_mb":1.5,"array_memory_decimal_mb":1.57,"process_rss_mb":111.74,"R_cons":0.0,"nan_count":0},{"N":50000,"G":39,"micro_ms":12.78,"micro_m_cells_per_s":3.91,"coupled_ms":37.44,"coupled_m_cells_per_s":1.34,"array_memory_mb":7.41,"array_memory_decimal_mb":7.77,"process_rss_mb":117.98,"R_cons":0.0,"nan_count":0},{"N":100000,"G":56,"micro_ms":27.83,"micro_m_cells_per_s":3.59,"coupled_ms":60.17,"coupled_m_cells_per_s":1.66,"array_memory_mb":14.82,"array_memory_decimal_mb":15.54,"process_rss_mb":126.75,"R_cons":0.0,"nan_count":0},{"N":250000,"G":88,"micro_ms":62.47,"micro_m_cells_per_s":4.0,"coupled_ms":137.02,"coupled_m_cells_per_s":1.82,"array_memory_mb":36.54,"array_memory_decimal_mb":38.32,"process_rss_mb":149.15,"R_cons":0.0,"nan_count":0},{"N":500000,"G":124,"micro_ms":120.27,"micro_m_cells_per_s":4.16,"coupled_ms":402.72,"coupled_m_cells_per_s":1.24,"array_memory_mb":71.08,"array_memory_decimal_mb":74.53,"process_rss_mb":182.27,"R_cons":0.0,"nan_count":0},{"N":1000000,"G":176,"micro_ms":224.18,"micro_m_cells_per_s":4.46,"coupled_ms":754.98,"coupled_m_cells_per_s":1.32,"array_memory_mb":140.16,"array_memory_decimal_mb":146.97,"process_rss_mb":248.84,"R_cons":0.0,"nan_count":0}],"micro_1m_m_cells_per_s":4.46,"coupled_1m_m_cells_per_s":1.32,"array_memory_mb_1m":140.16,"array_memory_decimal_mb_1m":146.97,"process_rss_mb_1m":248.84,"scaling_exponent_alpha_micro":0.9361,"scaling_exponent_alpha_coupled":0.8721,"passed":true},"tissue_1m":{"n_cells":1000000,"n_steps":20,"ms_per_step":812.48,"R_cons":0.0,"nan_count":0,"neg_conc_count":0,"core_cell_count":49388,"rim_cell_count":108325,"c_rim":0.1066,"c_core":0.0137,"passed":true},"roofline":{"smem_residency_pct":1.7639,"micro_flops_per_cell":1688,"micro_dram_bytes_per_cell":224,"coupled_flops_per_cell":2381.3,"coupled_dram_bytes_per_cell":502.23,"micro_gpus":[{"id":"rtx_4090","hardware":"NVIDIA RTX 4090","peak_fp32_tflops":82.6,"bandwidth_tb_s":1.01,"step_ms":0.2218,"m_cells_per_s":4508.9,"speedup_vs_cpu":1010.8,"bottleneck":"memory_bandwidth"},{"id":"a100_80gb","hardware":"NVIDIA A100-80GB SXM","peak_fp32_tflops":19.5,"bandwidth_tb_s":2.0,"step_ms":0.112,"m_cells_per_s":8928.5,"speedup_vs_cpu":2001.6,"bottleneck":"memory_bandwidth"},{"id":"h100_sxm5","hardware":"NVIDIA H100-SXM5","peak_fp32_tflops":67.0,"bandwidth_tb_s":3.35,"step_ms":0.0669,"m_cells_per_s":14955.2,"speedup_vs_cpu":3352.7,"bottleneck":"memory_bandwidth"}],"coupled_gpus":[{"id":"rtx_4090","hardware":"NVIDIA RTX 4090","peak_fp32_tflops":82.6,"bandwidth_tb_s":1.01,"step_ms":0.4973,"m_cells_per_s":2011.0,"speedup_vs_cpu":1518.3,"bottleneck":"memory_bandwidth"},{"id":"a100_80gb","hardware":"NVIDIA A100-80GB SXM","peak_fp32_tflops":19.5,"bandwidth_tb_s":2.0,"step_ms":0.2511,"m_cells_per_s":3982.3,"speedup_vs_cpu":3006.6,"bottleneck":"memory_bandwidth"},{"id":"h100_sxm5","hardware":"NVIDIA H100-SXM5","peak_fp32_tflops":67.0,"bandwidth_tb_s":3.35,"step_ms":0.1499,"m_cells_per_s":6670.3,"speedup_vs_cpu":5036.0,"bottleneck":"memory_bandwidth"}]},"gpu_kernels":{"files":["research_million_cell_scale/m3_tan_cell_fused.cu","research_million_cell_scale/m3_tan_cell_triton.py"],"cuda_passed":true,"cuda_smem_residency_pct":1.7639,"triton_passed":true,"passed":true}},"deploy":{"directory":"deploy/","launcher":"deploy/launch_tan_lab.py","docker_compose":"deploy/docker-compose.yml","dockerfile":"deploy/Dockerfile","conda_env":"deploy/environment.yml","quickstart_windows":"deploy/quickstart.ps1","quickstart_unix":"deploy/quickstart.sh","routes":["/","/web_lab/index.html","/docs/index.html","/demo_web/index.html","/api/status"],"files":[{"name":"Dockerfile","file":"deploy/Dockerfile","bytes":2319},{"name":"README.md","file":"deploy/README.md","bytes":7812},{"name":"docker-compose.yml","file":"deploy/docker-compose.yml","bytes":1094},{"name":"environment.yml","file":"deploy/environment.yml","bytes":452},{"name":"launch_tan_lab.py","file":"deploy/launch_tan_lab.py","bytes":47592},{"name":"quickstart.ps1","file":"deploy/quickstart.ps1","bytes":11196},{"name":"quickstart.sh","file":"deploy/quickstart.sh","bytes":6281},{"name":"test_deploy.py","file":"deploy/test_deploy.py","bytes":19557}],"commands":{"local_hub":"python deploy/launch_tan_lab.py","local_hub_selftest":"python deploy/launch_tan_lab.py --self-test","docker_up":"docker compose -f deploy/docker-compose.yml up --build tan-lab","docker_verify":"docker compose -f deploy/docker-compose.yml --profile verify run --rm --build tan-verify","conda_create":"conda env create -f deploy/environment.yml","windows_quickstart":"powershell -ExecutionPolicy Bypass -File deploy/quickstart.ps1 --verify-only","unix_quickstart":"./deploy/quickstart.sh --verify-only"}},"frontier":{"verification_report_lines":67,"step1_winner":"M3","step1_ood_rmse":{"M0":0.3436,"M1":1.4452,"M2":0.4581,"M3":0.3271},"step2_scale_up_n_final":15038,"step2_wedge_fill":1.0,"step3_dataset":"Browning et al. (eLife 2021)","step4_scaling_alpha":1.0051,"step4_numba_max_abs_err":1.0113075488149548e-07,"extended_all_passed":true,"multiorgan_modules":[{"id":"wetlab_extra","title":"PC-3 Scratch Wound Closure & Dish Sealing","path":"wetlab_extra/","model":"M3TANCell","params":578,"fp32_bytes":2312,"all_passed":true,"badge_class":"pill-emerald","badge_text":"VERIFIED","key_metrics":["27 SHA-256 verified CSVs across 9 initial densities","Open-dish boundary sealing parameter rho_seal = 800.0 (Browning et al. 2020 / Jin et al. 2016)","Cross-density zero-shot holdout evaluation (M3 vs M0 vs M1)"],"smoke_hint":"from wetlab_extra.load_scratch_data import verify_manifest"},{"id":"immune_tme_demo","title":"4-Type Immune-TME & Branchless FiLM","path":"immune_tme_demo/","model":"FiLMTANCell","params":802,"fp32_bytes":3208,"all_passed":true,"badge_class":"pill-emerald","badge_text":"VERIFIED","key_metrics":["578p shared backbone + 224p branchless FiLM table (0% GPU warp divergence)","Hot vs Cold survival Cohen's d = 61.56 (p < 1e-11)","Stromal intervention converts cold-excluded tumor to hot-inflamed clearance"],"smoke_hint":"run_tme_regime('hot_inflamed', FiLMTANCell(init_preset='tme_biophysical', seed=42))"},{"id":"research_phase1b_metabolism","title":"Phase 1b: Warburg Acidosis & Weak-Base Ion Trapping PK","path":"research_phase1b_metabolism/","model":"MetabolicPKTANCell","params":699,"fp32_bytes":2796,"all_passed":true,"badge_class":"pill-emerald","badge_text":"ALL GATES PASS","key_metrics":["Coupled O2 / Glucose / Lactate-H+ (Acid Patankar-IMEX) / Intracellular Drug PK","Henderson-Hasselbalch weak-base ion trapping vs weak-acid opposite monotonicity","Reproduces pH 6.20-6.65 necrotic core acidosis and Doxorubicin efficacy suppression"],"smoke_hint":"MultiFieldTissueSimulator(MetabolicSimConfig(G=24), extract_metabolic_numpy_weights(m))"},{"id":"research_phase2_ecm_vascular","title":"Phase 2: 3D Nematic ECM Q-Tensor & Implicit Upwind Vascular ADR","path":"research_phase2_ecm_vascular/","model":"ECMVascularTANCell","params":692,"fp32_bytes":2768,"all_passed":true,"badge_class":"pill-emerald","badge_text":"ALL GATES PASS","key_metrics":["Traceless symmetric 3D nematic Q-tensor preserves antiparallel fiber alignment (S_ECM=1)","3D Implicit Upwind ADR M-matrix unconditional positivity up to Pe/CFL ~ 81,000","Coupled 3D vascularized spheroid & hepatic lobule monotonic Z1 > Z2 > Z3 zonation"],"smoke_hint":"solve_adr_implicit_upwind(...) + compute_phase2_conservation_residual(...)"},{"id":"research_phase3_cardiac_bocf","title":"Phase 3a/3b: Cardiac BOCF Electrophysiology & 16-Brick L2 Tiling","path":"research_phase3_cardiac_bocf/","model":"CardiacTANCell","params":709,"fp32_bytes":2836,"all_passed":true,"badge_class":"pill-emerald","badge_text":"ALL GATES PASS","key_metrics":["APD90 = 255.5 ms, anisotropic CV ratio = 2.14","Rush-Larsen gate [0,1] invariance + S1-S2 hERG blockade proarrhythmic spiral breakup","208 B/cell active EP working set -> 16-brick tiling (13.0 MB/brick fits A100 40 MB L2)"],"smoke_hint":"run_coupled_macro_micro_rollout(CardiacTANCell(), n_macro_steps=2, n_beats=1)"},{"id":"research_phase3a_liver_pk","title":"Phase 3a: Multi-Organ Liver Lobule & Systemic 3-Compartment PBPK","path":"research_phase3a_liver_pk/","model":"HepatocyteTANCell (+12p PBPK)","params":632,"fp32_bytes":2528,"all_passed":true,"badge_class":"pill-emerald","badge_text":"ALL GATES PASS","key_metrics":["632p HepatocyteTANCell + 12p 3-compartment systemic PBPK (total 644p)","Exact PBPK mass conservation + non-negativity even at extreme stiff dt=250","Band-pass Zone-2 pericentral/midzonal DILI susceptibility & fractionation TI gain"],"smoke_hint":"MultiOrganLiverPKSimulator(MultiOrganConfig(lobule=LobuleConfig(G=16))).rollout(...)"},{"id":"research_fm_distillation","title":"Foundation Model Teacher -> 578p M3 Student Distillation & Active Learning","path":"research_fm_distillation/","model":"FMTeacherToTANStudent","params":578,"fp32_bytes":2536,"all_passed":true,"badge_class":"pill-emerald","badge_text":"ALL GATES PASS","key_metrics":["Offline t=0 FM teacher maps biopsy features to 56 cached FiLM floats driving 578p M3 (2,536 B = 1.93% SMEM)","Per-step rollout overhead +0.561% (< 1.0% gate), R_cons = 0.0 vs static FM 7.04e4 violations","Tri-Modal Active Learning (B=6): OOD nRMSE 0.6955 vs Random 0.7921 (Welch p = 0.00326, MWU p = 0.00794)"],"smoke_hint":"from research_fm_distillation.distill_models import FMTeacherToTANStudent"},{"id":"research_virtual_clinical_trial","title":"100-Patient Virtual Clinical Trial (In Silico Synthetic Digital Twin)","path":"research_virtual_clinical_trial/","model":"Multi-Organ TAN Digital Twin","params":2210,"fp32_bytes":8840,"all_passed":true,"badge_class":"pill-emerald","badge_text":"ALL GATES PASS","key_metrics":["Explicitly in silico synthetic 100-patient cohort (pii_present=false, 0 real clinical records)","Digital-twin precision stratification boosts ORR 22% -> 90%","Eliminates Grade 3+ cardiac hERG toxicity (37% -> 0%) while enforcing R_cons = 0.0"],"smoke_hint":"python -B research_virtual_clinical_trial/run_virtual_trial.py"},{"id":"spatial_omics_bridge","title":"Spatial Omics Bridge (10x Visium & MERFISH Counterfactuals)","path":"spatial_omics_bridge/","model":"M3 (578p) + FiLM (802p)","params":1380,"fp32_bytes":5520,"all_passed":true,"badge_class":"pill-emerald","badge_text":"ALL GATES PASS","key_metrics":["Maps Visium melanoma (420 spots) & MERFISH cold-TME (460 cells) to conserved biophysical fields","Recommends alkalization+chemo (Visium) and stromal priming+chemo (MERFISH) with R_cons = 0.0","Exports ParaView .vtk, counterfactual_summary.json & zero-CDN HTML report via `tan-spatial`"],"smoke_hint":"python -m spatial_omics_bridge --help"},{"id":"research_organoid_morphogenesis","title":"3D Stem-Cell Organoid Morphogenesis (Budding & Lumen Cavitation)","path":"research_organoid_morphogenesis/","model":"OrganoidTANCell","params":772,"fp32_bytes":3088,"all_passed":true,"badge_class":"pill-emerald","badge_text":"ALL GATES PASS","key_metrics":["772p (3.02 KiB) branchless 3-fate FiLM (Lgr5+/TA/Diff), O(1) in W, 1.64e-7 PyTorch-vs-Numba parity","26.11x morphological budding ratio vs uniform-Wnt cyst (p = 3.35e-6, d = 12.84); 81.34% Lgr5+ tip enrichment","Wnt withdrawal collapses Lgr5+ to 0.10% & drives 99.84% differentiation; decoupled hypoxic lumen cavitation"],"smoke_hint":"from research_organoid_morphogenesis.organoid_tan_model import OrganoidTANCell"},{"id":"research_evolutionary_resistance","title":"Spatial Clonal Evolution & Adaptive Therapy vs MTD","path":"research_evolutionary_resistance/","model":"ClonalEvolutionTANCell","params":690,"fp32_bytes":2760,"all_passed":true,"badge_class":"pill-emerald","badge_text":"ALL GATES PASS","key_metrics":["690p (2.70 KiB) branchless 2-clone FiLM (Sensitive/Resistant), O(1) in W, R_cons = 0.0","Reproduces spatial Darwinian competitive release under continuous MTD vs adaptive therapy TTP extension","16-point 4x4 evolutionary phase diagram (fitness_cost x f_R0) mapping TTP gain & cumulative dose savings"],"smoke_hint":"from research_evolutionary_resistance.evolution_tan_model import ClonalEvolutionTANCell"}],"web_lab_v2":{"schema_version":"tan_lab_weights_v2","entry_file":"web_lab/index.html","entry_bytes":559909,"n_modes":5,"n_weight_bundles":4,"js_pytorch_parity_bound":"< 1.25e-7","bundles":[{"key":"m3_578","model_name":"M3","n_params":578,"fp32_bytes":2312,"sha256_prefix":"8b37d276ba24"},{"key":"film_802","model_name":"FiLMTANCell","n_params":802,"fp32_bytes":3208,"sha256_prefix":"9dd44cb720a3"},{"key":"metabolic_699","model_name":"MetabolicPKTANCell","n_params":699,"fp32_bytes":2796,"sha256_prefix":"9cf9ccc5e44d"},{"key":"cardiac_709","model_name":"CardiacTANCell","n_params":709,"fp32_bytes":2836,"sha256_prefix":"6634c9911a7c"}],"modes":[{"mode":1,"title":"2D Spheroid & Surgical Scalpel","model":"M3TANCell","params":578,"fp32_bytes":2312,"summary":"Interactive 120-deg wedge excision, freehand scalpel brush, and programmable pulsed O2/drug schedules."},{"mode":2,"title":"4-Type Immune-TME","model":"FiLMTANCell","params":802,"fp32_bytes":3208,"summary":"Branchless 224p FiLM table across Tumor, CD8+ T-cell, Macrophage, and CAF/Stroma with CXCL9/10 chemotaxis & stromal intervention."},{"mode":3,"title":"True 3D Spheroid Explorer","model":"M3TANCell","params":578,"fp32_bytes":2312,"summary":"24^3 (13,824-voxel) Patankar-IMEX O2 solver, trilinear 8-corner CIC, Z-slice cross-section slider & 360-deg orbit."},{"mode":4,"title":"Warburg Acidosis & Weak-Base Ion-Trapping PK","model":"MetabolicPKTANCell","params":699,"fp32_bytes":2796,"summary":"4-field O2/Glucose/Lactate-H+/Drug PDE, Henderson-Hasselbalch weak-base/neutral/weak-acid trapping & HCO3- buffer alkalization."},{"mode":5,"title":"Human Cardiac 4V BOCF Electrophysiology & Spiral Reentry","model":"CardiacTANCell","params":709,"fp32_bytes":2836,"summary":"Rush-Larsen [0,1] gates, anisotropic 9-point CSR Laplacian, hERG blockade Long-QT/EAD, S1-S2 spiral breakup & click-to-pace oscilloscope."}]}},"examples":[{"filename":"01_quickstart_spheroid.py","rel_path":"docs/examples/01_quickstart_spheroid.py","href_from_docs":"./examples/01_quickstart_spheroid.py","title":"01 · Quickstart 2D Spheroid (578p M3)","target_runtime":"< 5s","summary":"Build SimConfig(M_mech=5) & M3TANCell(exp_euler), run HardDiscreteSimulator on a 120-cell disk, verify R_cons == 0.0 and physical bounds.","exists_on_disk":true,"lines":120},{"filename":"02_studio_sdk_paraview.py","rel_path":"docs/examples/02_studio_sdk_paraview.py","href_from_docs":"./examples/02_studio_sdk_paraview.py","title":"02 · Studio SDK + ParaView VTK & HTML Export","target_runtime":"< 5s","summary":"Load spheroid_3d_compact preset, run fast-mode 3D simulation into temp dir, export cells.vtk, oxygen_field.vtk, CSVs & standalone report.html.","exists_on_disk":true,"lines":100},{"filename":"03_multiorgan_showcase.py","rel_path":"docs/examples/03_multiorgan_showcase.py","href_from_docs":"./examples/03_multiorgan_showcase.py","title":"03 · Multi-Organ & Frontier Research Smoke Suite","target_runtime":"< 10s","summary":"Run compact verified rollouts across FiLMTANCell (802p), MetabolicPKTANCell (699p), ECMVascularTANCell (692p) & CardiacTANCell (709p) with R_cons == 0.0.","exists_on_disk":true,"lines":293},{"filename":"04_verify_lean4_certificate.py","rel_path":"docs/examples/04_verify_lean4_certificate.py","href_from_docs":"./examples/04_verify_lean4_certificate.py","title":"04 · Programmatic Lean 4 Certificate & SHA-256 Audit","target_runtime":"< 3s","summary":"Verify FORMAL_VERIFICATION_CERTIFICATE.json, check live disk SHA-256 digests across all 18 certified modules, and run zero-sorry static audit on all 18 .lean files.","exists_on_disk":true,"lines":223},{"filename":"05_million_cell_and_sweep.py","rel_path":"docs/examples/05_million_cell_and_sweep.py","href_from_docs":"./examples/05_million_cell_and_sweep.py","title":"05 · 1M-Cell SoA Engine & Warburg Batch Sweep","target_runtime":"< 10s","summary":"Run MillionCellTissueEngine(n_cells=50000) reporting M cells/s & R_cons == 0.0, plus a 2-point Warburg studio_sdk.run_sweep generating sweep_results.csv, sweep_summary.json & inline-SVG sweep_report.html.","exists_on_disk":true,"lines":110}]}</script>
+  <script>
+    (function() {
+      var dataEl = document.getElementById("portal-data");
+      var PORTAL_DATA = dataEl ? JSON.parse(dataEl.textContent) : {};
+
+      // 1. Safe Theme Persistence (file:// compatible)
+      var root = document.documentElement;
+      var themeBtn = document.getElementById("theme-toggle");
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (themeBtn) {
+          themeBtn.textContent = theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme";
+        }
+        try { localStorage.setItem("tan_docs_theme", theme); } catch (e) {}
+      }
+      var savedTheme = "dark";
+      try {
+        var t = localStorage.getItem("tan_docs_theme");
+        if (t === "light" || t === "dark") savedTheme = t;
+      } catch (e) {}
+      applyTheme(savedTheme);
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function() {
+          var cur = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          applyTheme(cur);
+        });
+      }
+
+      // 2. Sidebar Navigation & Mobile Drawer
+      var sidebar = document.getElementById("sidebar");
+      var mobileBtn = document.getElementById("mobile-menu-btn");
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll("#sidebar-nav .nav-link"));
+      function setActiveNav(targetId) {
+        navLinks.forEach(function(link) {
+          var isMatch = link.getAttribute("data-nav-target") === targetId;
+          if (isMatch) link.classList.add("active");
+          else link.classList.remove("active");
+        });
+      }
+      navLinks.forEach(function(link) {
+        link.addEventListener("click", function() {
+          var tid = link.getAttribute("data-nav-target");
+          if (tid) setActiveNav(tid);
+          if (sidebar) sidebar.classList.remove("open");
+        });
+      });
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener("click", function() {
+          sidebar.classList.toggle("open");
+        });
+      }
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting && entry.target.id) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        }, { rootMargin: "-20% 0px -65% 0px" });
+        document.querySelectorAll("section.hub").forEach(function(sec) { observer.observe(sec); });
+      }
+
+      // 3. Copy-to-Clipboard with file:// Fallback
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      document.querySelectorAll(".copy-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var block = btn.closest(".code-block");
+          var codeEl = block ? block.querySelector("pre code") : null;
+          var txt = codeEl ? codeEl.textContent : "";
+          function markCopied() {
+            btn.textContent = "Copied!";
+            btn.classList.add("copied");
+            setTimeout(function() {
+              btn.textContent = "Copy";
+              btn.classList.remove("copied");
+            }, 1400);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(markCopied, function() {
+              if (fallbackCopy(txt)) markCopied();
+            });
+          } else {
+            if (fallbackCopy(txt)) markCopied();
+            else markCopied();
+          }
+        });
+      });
+
+      // 4. Ecosystem Tabs
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
+      var tabPanels = Array.prototype.slice.call(document.querySelectorAll("[data-tab-panel]"));
+      tabBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var key = btn.getAttribute("data-tab");
+          tabBtns.forEach(function(b) {
+            var active = b.getAttribute("data-tab") === key;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          tabPanels.forEach(function(p) {
+            p.classList.toggle("active", p.getAttribute("data-tab-panel") === key);
+          });
+        });
+      });
+
+      // 5. Lean 4 Atlas Filter
+      var leanInput = document.getElementById("lean-filter-input");
+      var leanFilterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-lean-filter]"));
+      var leanCards = Array.prototype.slice.call(document.querySelectorAll(".lean-card"));
+      var currentLeanKind = "all";
+      function applyLeanFilter() {
+        var q = leanInput ? leanInput.value.trim().toLowerCase() : "";
+        leanCards.forEach(function(card) {
+          var kindOk = currentLeanKind === "all" || card.getAttribute("data-lean-kind") === currentLeanKind;
+          var txtOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          card.style.display = (kindOk && txtOk) ? "" : "none";
+        });
+      }
+      leanFilterBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          currentLeanKind = btn.getAttribute("data-lean-filter") || "all";
+          leanFilterBtns.forEach(function(b) {
+            b.classList.toggle("active", b === btn);
+          });
+          applyLeanFilter();
+        });
+      });
+      if (leanInput) leanInput.addEventListener("input", applyLeanFilter);
+
+      // 6. Global Full-Text Search
+      var searchInput = document.getElementById("global-search");
+      var searchClear = document.getElementById("search-clear");
+      var searchStatus = document.getElementById("search-status");
+      var searchItems = Array.prototype.slice.call(document.querySelectorAll("[data-search-item]"));
+      function runGlobalSearch() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+        if (searchClear) searchClear.style.display = q ? "block" : "none";
+        if (!q) {
+          searchItems.forEach(function(el) { el.classList.remove("hidden-by-search"); });
+          if (searchStatus) searchStatus.textContent = "";
+          return;
+        }
+        var hits = 0;
+        searchItems.forEach(function(el) {
+          var match = el.textContent.toLowerCase().indexOf(q) !== -1;
+          el.classList.toggle("hidden-by-search", !match);
+          if (match) hits += 1;
+        });
+        if (searchStatus) searchStatus.textContent = hits + " matching block(s)";
+      }
+      if (searchInput) searchInput.addEventListener("input", runGlobalSearch);
+      if (searchClear && searchInput) {
+        searchClear.addEventListener("click", function() {
+          searchInput.value = "";
+          runGlobalSearch();
+          searchInput.focus();
+        });
+      }
+
+      // 7. Live Parameter & Budget Calculator Widget
+      var modelSel = document.getElementById("calc-model");
+      var scaleBtns = Array.prototype.slice.call(document.querySelectorAll("#calc-scale-group .seg-btn"));
+      var modeBtns = Array.prototype.slice.call(document.querySelectorAll("#calc-mode-group .seg-btn"));
+      var modelsById = {};
+      (PORTAL_DATA.models || []).forEach(function(m) { modelsById[m.id] = m; });
+      var acc = PORTAL_DATA.accounting || {};
+      var calcState = { modelId: "M3TANCell", N: 1000000, mode: "2d" };
+
+      function fmtBytes(b) {
+        if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+        if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(2) + " MB";
+        if (b >= 1024) return (b / 1024).toFixed(2) + " KiB";
+        return Math.round(b) + " B";
+      }
+
+      function updateCalculator() {
+        var m = modelsById[calcState.modelId] || (PORTAL_DATA.models || [])[0];
+        var modeInfo = (acc.modes || {})[calcState.mode] || (acc.modes || {})["2d"];
+        if (!m || !modeInfo) return;
+
+        var N = calcState.N;
+        var smemCap = acc.smem_bytes || 131072;
+        var regCap = acc.register_file_bytes || 262144;
+        var weightsBytes = m.fp32_bytes;
+        var weightsKib = weightsBytes / 1024.0;
+        var smemPct = (weightsBytes / smemCap) * 100.0;
+        var regPct = (weightsBytes / regCap) * 100.0;
+
+        var bpc = modeInfo.bytes_per_cell;
+        var cellBytes = N * bpc;
+        var dim = modeInfo.dim || (calcState.mode === "2d" ? 2 : 3);
+        var rCut = acc.r_cut || 0.055;
+        var cellListBytes = 0;
+        if (modeInfo.has_cell_list) {
+          var lEff = (dim === 2) ? Math.sqrt(N / 1000.0) : Math.pow(N / 1000.0, 1.0 / 3.0);
+          var binsPerAxis = Math.max(1, Math.ceil((2.0 * lEff) / rCut));
+          var nBins = Math.pow(binsPerAxis, dim);
+          var clIdx = acc.cell_list_index_bytes_per_cell || 8;
+          var clBin = acc.cell_list_bin_bytes || 8;
+          var clSent = acc.cell_list_sentinel_bytes || 4;
+          cellListBytes = N * clIdx + nBins * clBin + clSent;
+        }
+        var gridBytes = 0;
+        var gridLabel = "CSR 24-nbr graph";
+        if (calcState.mode === "2d") {
+          var g2 = Math.max(16, Math.round(64 * Math.sqrt(N / 1000.0)));
+          gridBytes = g2 * g2 * modeInfo.pde_bytes_per_grid_pt;
+          gridLabel = g2 + "x" + g2 + " Patankar grids";
+        } else if (calcState.mode === "3d") {
+          var g3 = Math.max(16, Math.round(12.8 * Math.pow(N / 1000.0, 1.0 / 3.0)));
+          gridBytes = g3 * g3 * g3 * modeInfo.pde_bytes_per_grid_pt;
+          gridLabel = g3 + "^3 Patankar grids";
+        }
+        var totalVram = cellBytes + cellListBytes + gridBytes + weightsBytes;
+        var nBricks = modeInfo.n_bricks || 16;
+        var brickMib = (cellBytes / nBricks) / (1024.0 * 1024.0);
+        var brickDecMb = (cellBytes / nBricks) / 1e6;
+        var a100L2Mb = acc.a100_l2_mb || 40.0;
+        var rtxL2Mb = acc.rtx4090_l2_mb || 72.0;
+        var a100L2Mib = (a100L2Mb * 1e6) / (1024.0 * 1024.0);
+
+        document.getElementById("calc-weights-val").textContent = weightsBytes.toLocaleString() + " B (" + weightsKib.toFixed(2) + " KiB)";
+        document.getElementById("calc-smem-sub").textContent = m.params.toLocaleString() + " params · " + smemPct.toFixed(2) + "% of 128 KB SMEM";
+        document.getElementById("calc-cell-mem").textContent = fmtBytes(cellBytes);
+        document.getElementById("calc-bpc-sub").textContent = bpc + " B/cell × " + N.toLocaleString() + " cells";
+        document.getElementById("calc-total-vram").textContent = fmtBytes(totalVram);
+        document.getElementById("calc-grid-sub").textContent = gridLabel + " (" + fmtBytes(gridBytes) + ") + Cell-List (" + fmtBytes(cellListBytes) + ")";
+        document.getElementById("calc-brick-mb").textContent = brickMib.toFixed(2) + " MiB / brick";
+        document.getElementById("calc-l2-sub").textContent =
+          brickDecMb.toFixed(2) + " MB dec · " +
+          (brickDecMb <= a100L2Mb ? "Fits A100 L2 (40 MB)" : "Exceeds A100 L2") + " · " +
+          (brickDecMb <= rtxL2Mb ? "Fits RTX 4090 L2 (72 MB)" : "Exceeds RTX 4090 L2");
+
+        var smemBadge = document.getElementById("calc-smem-badge");
+        smemBadge.textContent = weightsBytes <= smemCap ? (smemPct.toFixed(2) + "% (RESIDENT)") : (smemPct.toFixed(1) + "% (OVERFLOW)");
+        var smemBar = document.getElementById("calc-smem-bar");
+        smemBar.style.width = Math.min(100, Math.max(1.5, smemPct)).toFixed(1) + "%";
+        smemBar.classList.toggle("danger", weightsBytes > smemCap);
+        document.getElementById("calc-reg-note").textContent =
+          regPct.toFixed(2) + "% of 256 KB register file (" + (weightsBytes <= regCap ? "fits cleanly" : "overflows 256 KB registers") + ")";
+
+        var l2Pct = (brickMib / a100L2Mib) * 100.0;
+        document.getElementById("calc-l2-badge").textContent = brickMib.toFixed(2) + " / " + a100L2Mib.toFixed(2) + " MiB (" + l2Pct.toFixed(1) + "%)";
+        var l2Bar = document.getElementById("calc-l2-bar");
+        l2Bar.style.width = Math.min(100, Math.max(2, l2Pct)).toFixed(1) + "%";
+        l2Bar.classList.toggle("danger", brickMib > a100L2Mib);
+
+        // Inline SVG comparative visualization
+        var maxShare = Math.max(totalVram, 1);
+        var wCell = Math.max(6, (cellBytes / maxShare) * 420);
+        var wList = cellListBytes > 0 ? Math.max(4, (cellListBytes / maxShare) * 420) : 0;
+        var wGrid = gridBytes > 0 ? Math.max(4, (gridBytes / maxShare) * 420) : 0;
+        var svgHtml =
+          '<svg width="100%" height="74" viewBox="0 0 580 74" role="img" aria-label="Memory breakdown bar">' +
+          '<text x="0" y="14" fill="currentColor" font-size="11" font-family="monospace">Memory Footprint Breakdown (' + N.toLocaleString() + ' cells, ' + calcState.mode.toUpperCase() + ')</text>' +
+          '<rect x="0" y="22" width="420" height="14" rx="4" fill="rgba(148,163,184,0.16)" />' +
+          '<rect x="0" y="22" width="' + wCell.toFixed(1) + '" height="14" rx="3" fill="#38bdf8" />' +
+          '<rect x="' + wCell.toFixed(1) + '" y="22" width="' + wList.toFixed(1) + '" height="14" rx="2" fill="#f59e0b" />' +
+          '<rect x="' + (wCell + wList).toFixed(1) + '" y="22" width="' + wGrid.toFixed(1) + '" height="14" rx="2" fill="#10b981" />' +
+          '<text x="430" y="33" fill="currentColor" font-size="11" font-family="monospace">' + fmtBytes(totalVram) + '</text>' +
+          '<text x="0" y="52" fill="#38bdf8" font-size="10.5" font-family="monospace">■ Cell State: ' + fmtBytes(cellBytes) + '</text>' +
+          '<text x="195" y="52" fill="#f59e0b" font-size="10.5" font-family="monospace">■ Cell-List: ' + fmtBytes(cellListBytes) + '</text>' +
+          '<text x="0" y="68" fill="#10b981" font-size="10.5" font-family="monospace">■ PDE Grid: ' + fmtBytes(gridBytes) + '</text>' +
+          '<text x="195" y="68" fill="#a78bfa" font-size="10.5" font-family="monospace">■ Weights: ' + fmtBytes(weightsBytes) + '</text>' +
+          '</svg>';
+        document.getElementById("calc-svg-wrap").innerHTML = svgHtml;
+      }
+
+      if (modelSel) {
+        modelSel.addEventListener("change", function() {
+          calcState.modelId = modelSel.value;
+          var m = modelsById[calcState.modelId];
+          if (m && m.default_mode) {
+            calcState.mode = m.default_mode;
+            modeBtns.forEach(function(b) {
+              b.classList.toggle("active", b.getAttribute("data-mode") === calcState.mode);
+            });
+          }
+          updateCalculator();
+        });
+      }
+      scaleBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          calcState.N = parseInt(btn.getAttribute("data-n"), 10) || 1000000;
+          scaleBtns.forEach(function(b) { b.classList.toggle("active", b === btn); });
+          updateCalculator();
+        });
+      });
+      modeBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          calcState.mode = btn.getAttribute("data-mode") || "2d";
+          modeBtns.forEach(function(b) { b.classList.toggle("active", b === btn); });
+          updateCalculator();
+        });
+      });
+      updateCalculator();
+    })();
+  </script>
+</body>
+</html>

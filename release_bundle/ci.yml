@@ -1,0 +1,224 @@
+name: TAN-Cell CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-and-web:
+    name: Python Suite, CLI Gates, Web Equivalence & Release Audit (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    env:
+      NUMBA_THREADING_LAYER: workqueue
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . --no-build-isolation
+          pip install pytest
+
+      - name: Run full pytest suite (66+ tests)
+        run: python -m pytest tests/ -v
+
+      - name: Verify CLI architecture info
+        run: tan-tissue info
+
+      - name: Run live CLI formal invariant gate
+        run: tan-tissue verify
+
+      - name: Verify browser JS vs PyTorch equivalence (< 1e-5)
+        run: python demo_web/test_web_equivalence.py
+
+      - name: Verify release bundle integrity manifest (check-only)
+        run: python release_bundle/audit_release_integrity.py --check-only
+
+  lean4-static-audit:
+    name: Lean 4 Static Integrity Audit (Zero sorry/axiom, UTF-8 No-BOM)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Audit formal_lean4/*.lean modules
+        run: |
+          python - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          lean_dir = Path("formal_lean4")
+          required_modules = [
+              "MoriZwanzig.lean",
+              "Expressivity.lean",
+              "Identifiability.lean",
+              "PDESolver.lean",
+              "DynamicsStability.lean",
+              "AntiRewardHacking.lean",
+              "CoupledAndScaling.lean",
+              "BiologicalControlAnd3D.lean",
+          ]
+
+          def strip_lean_comments_and_strings(src: str) -> str:
+              out = []
+              i = 0
+              n = len(src)
+              depth = 0
+              in_str = False
+              while i < n:
+                  if depth == 0 and not in_str:
+                      if src[i:i + 2] == "/-":
+                          depth = 1
+                          i += 2
+                          continue
+                      if src[i:i + 2] == "--":
+                          nl = src.find("\n", i)
+                          if nl == -1:
+                              break
+                          out.append("\n")
+                          i = nl + 1
+                          continue
+                      ch = src[i]
+                      if ch == '"':
+                          in_str = True
+                          out.append(" ")
+                      else:
+                          out.append(ch)
+                      i += 1
+                  elif in_str:
+                      ch = src[i]
+                      if ch == "\\" and i + 1 < n:
+                          if src[i + 1] == "\n":
+                              out.append("\n")
+                          i += 2
+                          continue
+                      if ch == '"':
+                          in_str = False
+                          out.append(" ")
+                      elif ch == "\n":
+                          out.append("\n")
+                      i += 1
+                  else:
+                      if src[i:i + 2] == "/-":
+                          depth += 1
+                          i += 2
+                      elif src[i:i + 2] == "-/":
+                          depth -= 1
+                          i += 2
+                      else:
+                          if src[i] == "\n":
+                              out.append("\n")
+                          i += 1
+              return "".join(out)
+
+          for name in required_modules:
+              p = lean_dir / name
+              if not p.is_file() or p.stat().st_size == 0:
+                  print(f"FAIL: missing or empty required module {p}")
+                  sys.exit(1)
+
+          lean_files = sorted(lean_dir.glob("*.lean"))
+          if len(lean_files) < len(required_modules):
+              print("FAIL: fewer .lean files than expected")
+              sys.exit(1)
+
+          failures = []
+          for p in lean_files:
+              raw = p.read_bytes()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  failures.append(f"{p}: UTF-8 BOM detected")
+                  continue
+              if len(raw) == 0:
+                  failures.append(f"{p}: empty file")
+                  continue
+              try:
+                  text = raw.decode("utf-8", errors="strict")
+              except UnicodeDecodeError as exc:
+                  failures.append(f"{p}: invalid UTF-8 ({exc})")
+                  continue
+              stripped = strip_lean_comments_and_strings(text)
+              if re.search(r"\b(sorry|admit)\b", stripped):
+                  failures.append(f"{p}: contains sorry/admit")
+              if re.search(r"\b(axiom|implemented_by|native_decide)\b", stripped):
+                  failures.append(f"{p}: contains axiom/implemented_by/native_decide")
+
+          if failures:
+              for f in failures:
+                  print("FAIL:", f)
+              sys.exit(1)
+          print(f"PASS: audited {len(lean_files)} Lean 4 files (8 core/extended verified, 0 BOM, 0 sorry/axiom).")
+          PY
+
+  lean4-lake-build:
+    name: Lean 4 Full Lake Build (Optional Opt-In)
+    runs-on: ubuntu-latest
+    if: ${{ vars.ENABLE_LEAN_LAKE_BUILD == 'true' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and verify lake build
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          if [ -f lakefile.lean ] || [ -f lakefile.toml ]; then
+            lake exe cache get || true
+            lake build
+          else
+            echo "No root lakefile present; formal_lean4 modules target MathLab.Projects.TANTissue workspace."
+            exit 1
+          fi
+
+  paper-static-qa:
+    name: Paper Static & Ground-Truth QA
+    runs-on: ubuntu-latest
+    env:
+      NUMBA_THREADING_LAYER: workqueue
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package for accounting imports
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . --no-build-isolation
+
+      - name: Run paper static QA gate
+        run: python paper/qa_paper.py --skip-compile

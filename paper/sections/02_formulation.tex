@@ -1,0 +1,130 @@
+\section{Mathematical Formulation and \TANCell{} Architecture}
+\label{sec:formulation}
+
+We formulate the coupled multicellular tissue simulator (\texttt{tan-tissue-micro}) over a two-dimensional square domain $\Omega = [-L, L]^2$ ($L=1.0$, physical half-width $l_0 = 550.0\ \mu\text{m}$) discretized on a uniform node-centered $G \times G$ grid ($G=64$, $\Delta x = 2L/(G-1) = 2/63 \approx 0.031746$) and advanced in discrete macro-steps $t_n = n\Delta t$ ($\Delta t = 0.25$). At step $t_n$, the tissue comprises $N(t_n)$ active cellular slots ($m_i^n := \operatorname{clamp}(w_i^n + d_i^n, 0, 1) \ge 10^{-3}$), where each cell $i$ carries center coordinate $\mathbf{x}_i^n \in [-L+r_{\text{eq}}, L-r_{\text{eq}}]^2$, viable biomass fraction $w_i^n \in [0, 1]$, necrotic debris fraction $d_i^n \in [0, 1]$, continuous intracellular latent state $z_i^n \in \R^{d_z}$ ($d_z = 4$), and sliding sensory history window $H_i^n \in \R^{W \times d_u}$ ($W = 5$, $d_u = 4$).
+
+\subsection{Local Intensive Sensing and the 5-Stage \TANCell{} Micro-Model}
+\label{subsec:tancell_arch}
+
+Each active cell $i$ samples a strictly local, translation- and $N$-invariant intensive sensory vector $\mathbf{u}_i^n \in \R^4$ via bilinear Cloud-in-Cell (CIC) interpolation (\texttt{pde.py}) and pairwise mechanical crowding (\texttt{mechanics.py}):
+\begin{equation*}
+\mathbf{u}_i^n = \big[\, c_{\text{cell},i}^n,\;\; p_{\text{cell},i}^n,\;\; \rho_{\text{loc},i}^n,\;\; \norm{\nabla c_i^n}_2 \,\big]^\top \in \R^4,
+\end{equation*}
+where $c_{\text{cell},i}^n$ and $p_{\text{cell},i}^n$ are CIC-gathered local nutrient and drug concentrations, $\rho_{\text{loc},i}^n$ is normalized local neighbor crowding, and $\norm{\nabla c_i^n}_2 = \sqrt{(\partial_x c)^2 + (\partial_y c)^2 + 10^{-16}}$ is the local nutrient gradient magnitude. Before evaluating the cell rule, the sliding history buffer shifts deterministically:
+\begin{equation*}
+H_i^{n+1} = \big[H_{i,1:W-1}^n,\, \mathbf{u}_i^n\big] \in \R^{W \times d_u}.
+\end{equation*}
+
+Our canonical micro-model \texttt{M3TANCell} ($P = 578$ shared trainable parameters, $2{,}312\text{ B}$ in FP32) maps $(\mathbf{u}_i^n, z_i^n, H_i^n; \Delta t) \mapsto (z_i^{n+1}, H_i^{n+1}, \mathbf{y}_i^n)$ through five sequential blocks (\texttt{models.py}):
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+    \item \textbf{Stage 1 --- Rectified Surprise Gate ($d_u = 4$ params):}
+    With trainable positive dead-zone $\varepsilon = \operatorname{softplus}(\varepsilon_{\text{raw}}) \in \R_{>0}^4$ and window mean $\mu(H_i^{n+1}) = \frac{1}{W}\sum_{\tau=0}^{W-1} H_{i,\tau}^{n+1}$, the channelwise novelty signal is
+    \begin{equation}
+    \label{eq:tan_surprise}
+    S_i = \operatorname{ReLU}\!\big(\mathbf{u}_i^n - \mu(H_i^{n+1}) - \varepsilon\big) \in \R_{\ge 0}^4.
+    \end{equation}
+    (In theoretical multi-directional shock analyses, \cf~\cref{thm:mz_floor}, symmetric absolute deviations $|\mathbf{u}_i^n - \mu|$ capture both abrupt drops and surges with identical parameter count.)
+
+    \item \textbf{Stage 2 --- $2$-Head P1-A 1D Metric Band-Pass Attention ($50$ params):}
+    For heads $m \in \{0, 1\}$ with value width $d_v = 2$, inverse temperature $\gamma_m = \operatorname{softplus}(\gamma_{\text{raw},m}) > 0$, scalar query $q_{i,m} = \mathbf{w}_{q,m}^\top [z_i^n; \mathbf{u}_i^n] + b_{q,m} \in \R$, scalar key $k_{i,m,\tau} = \mathbf{w}_{k,m}^\top H_{i,\tau}^{n+1} + b_{k,m} \in \R$, and value $\mathbf{v}_{i,m,\tau} = W_{v,m} H_{i,\tau}^{n+1} + \mathbf{b}_{v,m} \in \R^2$:
+    \begin{equation}
+    \label{eq:tan_attn}
+    \begin{aligned}
+    \alpha_{i,m,\tau} &= \frac{\exp\!\big(-\gamma_m (q_{i,m} - k_{i,m,\tau})^2\big)}{\sum_{j=0}^{W-1} \exp\!\big(-\gamma_m (q_{i,m} - k_{i,m,j})^2\big)}, \\
+    C_i &= \Big[\sum_{\tau=0}^{W-1}\alpha_{i,0,\tau}\mathbf{v}_{i,0,\tau};\; \sum_{\tau=0}^{W-1}\alpha_{i,1,\tau}\mathbf{v}_{i,1,\tau}\Big] \in \R^4.
+    \end{aligned}
+    \end{equation}
+    Because projections act pointwise across slots $\tau$, parameter count is strictly $O(1)$ in $W$. By contrast, the ablation \texttt{M2NoMetricTAN} replaces $-\gamma_m(q_{i,m} - k_{i,m,\tau})^2$ with the monotonic dot-product $+\gamma_m q_{i,m} k_{i,m,\tau}$.
+
+    \item \textbf{Stage 3 --- Bias-Free Surprise-Modulated Context Injection ($16$ params):}
+    With weight matrix $W_s \in \R^{4 \times 4}$ and no additive bias, surprise gates the attended context via Hadamard product:
+    \begin{equation}
+    \label{eq:tan_surp_inject}
+    g_i = \tanh(W_s S_i) \in (-1, 1)^4, \qquad A_i^{\text{surp}} = g_i \odot C_i \in \R^4,
+    \end{equation}
+    guaranteeing $S_i = \mathbf{0} \implies g_i = \mathbf{0} \implies A_i^{\text{surp}} = \mathbf{0}$ identically.
+
+    \item \textbf{Stage 4 --- Dissipative Latent ODE ($348$ params):}
+    Given $e_i^n = [\mathbf{u}_i^n,\allowbreak C_i,\allowbreak A_i^{\text{surp}},\allowbreak z_i^n]^\top \in \R^{16}$ and $\phi_{\text{state}}$ (\texttt{state\_mlp}: $16 \xrightarrow{\tanh} 16 \xrightarrow{\tanh} 4$ in $(-1,1)^4$), the latent state evolves with floor $\lambda_k = 0.10 + \operatorname{softplus}(\lambda_{\text{raw},k}) \ge 0.10$ and gain $\alpha_{z,k} = \operatorname{softplus}(\alpha_{z,\text{raw},k}) > 0$:
+    \begin{equation}
+    \label{eq:tan_ode}
+    z_i^{n+1} = z_i^n + \Delta t\,\big(-\Lambda z_i^n + \alpha_z \odot \phi_{\text{state}}(e_i^n)\big), \qquad \Lambda = \operatorname{diag}(\lambda_0, \lambda_1, \lambda_2, \lambda_3).
+    \end{equation}
+    For stability under arbitrary $\Delta t$, \cref{thm:stability_lyapunov} analyzes capping $\lambda_k \le 1/\Delta t$ or using exact exponential Euler integration:
+    \begin{equation*}
+    z_i^{n+1} = e^{-\Lambda \Delta t}z_i^n + \Lambda^{-1}(I - e^{-\Lambda \Delta t})(\alpha_z \odot \phi_{\text{state}}(e_i^n)).
+    \end{equation*}
+
+    \item \textbf{Stage 5 --- Physics-Locked Phenotypic Readout ($160$ params):}
+    From $[z_i^{n+1}; \mathbf{u}_i^n] \in \R^8$, \texttt{readout\_mlp} ($8 \xrightarrow{\tanh} 12 \to 4$) produces raw logits $\bm{\ell}_i \in \R^4$, which are hard-mapped to strictly bounded cellular rates $\mathbf{y}_i^n = (V_{\max,i},\, r_{\text{prol},i},\, r_{\text{death},i},\, \chi_i)^\top$:
+    \begin{equation}
+    \label{eq:readout_locks}
+    \begin{aligned}
+    V_{\max,i} &= V_{\max,\text{cap}}\,\sigma(\ell_{i,0}) \in [0, 0.0040], &
+    r_{\text{prol},i} &= r_{\text{prol,cap}}\,\sigma(\ell_{i,1}) \in [0, 0.60], \\
+    r_{\text{death},i} &= r_{\text{death,cap}}\,\sigma(\ell_{i,2}) \in [0, 0.80], &
+    \chi_i &= \chi_{\text{cap}}\,\tanh(\ell_{i,3}) \in [-0.15, 0.15].
+    \end{aligned}
+    \end{equation}
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Exact Layer-by-Layer Parameter Allocation of \texttt{M3TANCell} ($P = 578$, $2{,}312\text{ B}$ FP32).} Every tensor dimension is strictly $O(1)$ in sliding window length $W$.}
+\label{tab:params_m3}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xlr@{}}
+\toprule
+Stage / Module (\texttt{models.py}) & Parameter Tensors & Symbolic Count & Params \\
+\midrule
+1. Surprise Gate (\texttt{eps\_raw}) & $\varepsilon_{\text{raw}} \in \R^{d_u}$ & $d_u$ & $4$ \\
+2. 2-Head P1-A Attention ($n_{\text{heads}}{=}2, d_v{=}2$) & $\texttt{q\_projs}: 2{\times}((8{+}1){\times}1)$; $\texttt{k\_projs}: 2{\times}((4{+}1){\times}1)$; $\texttt{v\_projs}: 2{\times}((4{+}1){\times}2)$; $\gamma_{\text{raw}} \in \R^2$ & $18 + 10 + 20 + 2$ & $50$ \\
+3. Bias-Free Surprise Injection & $W_s \in \R^{4\times 4}$ (no bias) & $d_u^2$ & $16$ \\
+4. Dissipative Latent ODE & $\texttt{state\_mlp}\ (16\to 16\to 4)$: $(17{\times}16)+(17{\times}4)$; $\alpha_{z,\text{raw}} \in \R^4$, $\lambda_{\text{raw}} \in \R^4$ & $340 + 4 + 4$ & $348$ \\
+5. Physics-Locked Readout & $\texttt{readout\_mlp}\ (8\to 12\to 4)$: $(9{\times}12)+(13{\times}4)$ & $108 + 52$ & $160$ \\
+\midrule
+\textbf{Total \texttt{M3TANCell} / \texttt{M2NoMetricTAN}} & \textbf{Sum across Stages 1--5} & \textbf{Independent of $W$} & $\mathbf{578}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Architectural Baselines and Blueprint Reconciliation.}
+\Cref{tab:params_m3} summarizes the exact parameter breakdown of \texttt{M3TANCell} ($P=578$). We benchmark \texttt{M3} against three controlled ablations: \texttt{M2NoMetricTAN} ($P=578$, dot-product attention); \texttt{M0MarkovMLP} ($P=588$, feedforward $4 \to 24 \to 16 \to 4$ with $z \equiv \mathbf{0}$, $H$ unused, and identical readout locks~\eqref{eq:readout_locks}); and \texttt{M1OverparamMLP} ($P=68{,}360$, unconstrained 4-layer \texttt{SiLU} MLP $28 \to 192 \to 192 \to 128 \to 8$ over flattened $[u_i, H_i, z_i]$ without $-\Lambda z$ dissipation and soft-clamped only at $20\tanh(\cdot/20)$, permitting negative $V_{\max}$). Note that Track~1 analyzes an analytical six-module renormalization-group (RG) MCTS blueprint ($W=6, d_h=9, C_{\text{heads}}=3, d_v=3, K=4, M=4$, dual \texttt{phenotype\_head} and \texttt{flux\_head}) totaling $P = 63+18+171+180+64+64 = 560$, whereas \texttt{models.py} implements \texttt{M3TANCell} at $P=578$; both share the identical five-primitive structure and reside within the $P \in [300, 1{,}200]$ minimal RG sweet spot.
+
+\subsection{Coupled Reaction--Diffusion PDE, Mechanics, Biomass, and Macro-Observables}
+\label{subsec:coupled_pde_mech}
+
+\paragraph{Positivity-Preserving Patankar-IMEX RB-GS PDE.}
+Extracellular nutrient $c$ ($D_c = 0.025, K_m = 0.15$) and drug $p$ ($D_p = 0.025, K_{mp} = 0.25, \lambda_p = 0.05, V_{p,\max} = 0.0008$) evolve over $M_{\text{pde}} = 4$ sub-steps ($\Delta t_{\text{sub}} = \Delta t / M_{\text{pde}} = 0.0625$) and $K_{\text{rb}} = 12$ Red-Black Gauss--Seidel (RB-GS) sweeps per macro-step under Dirichlet boundary conditions $c|_{\partial\Omega} = c_{\text{ext}}(t)$, $p|_{\partial\Omega} = p_{\text{ext}}(t)$. Total cell occupancy $m_i$ is splatted via CIC onto $\rho_m = \operatorname{CIC\_splat}(x, m)$ to define the density-sealed bath coupling $\gamma_{ab} = \gamma_0 \exp(-\rho_{m,ab}/\rho_{\text{seal}})$ ($\gamma_0 = 20.0, \rho_{\text{seal}} = 120.0$). Splitting $V_+ = \operatorname{ReLU}(V_{\max})$ and $V_- = \operatorname{ReLU}(-V_{\max})$, we form $\kappa_c = \operatorname{CIC\_splat}(x, w V_+/(K_m + c_{\text{cell}}^n))$ and $s_{c,-} = \operatorname{clamp}(\operatorname{CIC\_splat}(x, w V_- c_{\text{cell}}^n / (K_m + c_{\text{cell}}^n)), 0, 20)$. With $\alpha_c = D_c \Delta t_{\text{sub}}/\Delta x^2 \approx 1.55039$, each interior node $(a,b) \in \{1,\dots,G-2\}^2$ advances over sub-step $s \in \{0,\dots,M_{\text{pde}}-1\}$ via
+\begin{equation}
+\label{eq:patankar_pde}
+\big(1 + \Delta t_{\text{sub}}(\gamma_{ab} + \kappa_{c,ab}) + 4\alpha_c\big)\, c_{ab}^{(s+1)} - \alpha_c \sum_{\text{nbr}} c_{\text{nbr}}^{(s+1)} = c_{ab}^{(s)} + \Delta t_{\text{sub}}\big(\gamma_{ab} c_{\text{ext}} + s_{c,-,ab}\big),
+\end{equation}
+and analogously for drug $p$ with $\kappa_p = \operatorname{CIC\_splat}(x, w V_{p,\max}/(K_{mp} + p_{\text{cell}}^n))$, linear decay $\lambda_p$, and zero source ($s_{p,-} \equiv 0$).
+
+\paragraph{Overdamped Pairwise Mechanics and Chemotaxis.}
+With regularized distance $r_{ij} = \sqrt{\norm{\mathbf{x}_i - \mathbf{x}_j}_2^2 + 10^{-16}} + 10^{-8}$, equilibrium diameter $r_{\text{eq}} = 0.035$, cutoff $r_{\text{cut}} = 0.055$, $k_{\text{rep}} = 0.80$, $k_{\text{adh}} = 0.04$, mobility $\mu_{\text{mech}} = 0.25$, and gradient regularization $\epsilon_g = 0.05$, pairwise force and chemotactic position updates follow
+\begin{equation}
+\label{eq:mech_force}
+\begin{aligned}
+\mathbf{F}_{\text{mech},i}^n &= \sum_{j \neq i} m_i^n m_j^n f_{\text{scalar}}(r_{ij}^n)\frac{\mathbf{x}_i^n - \mathbf{x}_j^n}{r_{ij}^n}, \\
+\mathbf{x}_i^{n+1} &= \Pi_{[-L+r_{\text{eq}}, L-r_{\text{eq}}]^2}\!\left(\mathbf{x}_i^n + \Delta t\left(\mu_{\text{mech}}\mathbf{F}_{\text{mech},i}^n + w_i^n \chi_i \frac{\nabla c_i^n}{\sqrt{\norm{\nabla c_i^n}_2^2 + \epsilon_g^2}}\right)\right),
+\end{aligned}
+\end{equation}
+where $f_{\text{scalar}}(r) = k_{\text{rep}}(1 - r/r_{\text{eq}})$ for $r < r_{\text{eq}}$, $-4k_{\text{adh}}(r-r_{\text{eq}})(r_{\text{cut}}-r)/(r_{\text{cut}}-r_{\text{eq}})^2$ for $r_{\text{eq}} \le r < r_{\text{cut}}$, and $0$ for $r \ge r_{\text{cut}}$, and $\rho_{\text{loc},i}^n = \frac{1}{6}\sum_{j\neq i, r_{ij}^n < r_{\text{cut}}} m_j^n (1 - r_{ij}^n/r_{\text{cut}})^2$.
+
+\paragraph{Viable Biomass, Necrotic Debris, and Mitosis.}
+With debris yield $\eta_{\text{deb}} = 0.85$, baseline clearance $\lambda_{\text{clr}} = 0.02$ (\texttt{SimConfig}; Track~2 Suite~A continuum surrogate uses $\lambda_{\text{clr}} = 0.04$), and division threshold $w_{\text{div}} = 0.85$:
+\begin{equation}
+\label{eq:biomass_update}
+\begin{aligned}
+w_i^{\text{pre}} &= \operatorname{clamp}\!\big(w_i^n + \Delta t(r_{\text{prol},i} - r_{\text{death},i})w_i^n,\, 0, 1\big), \\
+d_i^{\text{pre}} &= \operatorname{clamp}\!\big(d_i^n + \Delta t(\eta_{\text{deb}} r_{\text{death},i} w_i^n - \lambda_{\text{clr}} d_i^n),\, 0, 1\big).
+\end{aligned}
+\end{equation}
+Any active cell reaching $w_i^{\text{pre}} \ge w_{\text{div}}$ divides out-of-place into a vacant slot (if available) with $w_i^{n+1} = w_{\text{new}}^{n+1} = \frac{1}{2}w_i^{\text{pre}}$, $d_{\text{new}}^{n+1} = 0$, inherited $(z_i^{n+1}, H_i^{n+1})$, and spatial offset $0.015\,\hat{\mathbf{u}}_i$.
+
+\paragraph{Macroscopic Observation Operator $\mathcal{O}$.}
+During inverse identification, microscopic states $(z_i, \mathbf{y}_i)$ are unobserved; supervision uses only macroscopic population aggregates (\texttt{observables.py}, $\beta_{\text{obs}}=20.0$): alive, necrotic, and total biomass $(M_{\text{alive}}, M_{\text{necr}}, M_{\text{tot}})$; effective radius $R_{\text{eff}} = \sqrt{2\sum_i m_i r_i^2 / M_{\text{tot}} + (r_{\text{eq}}/2)^2}$; inhibited fraction $\phi = \big((M_{\text{quiesc}}+M_{\text{necr}})/M_{\text{tot}}\big)^{1/2}$ and necrotic fraction $\eta = (M_{\text{necr}}/M_{\text{tot}})^{1/2}$ (with $R_{\text{inhib}}=\phi R_{\text{eff}}$ and $R_{\text{necr}}=\eta R_{\text{eff}}$); and 12-bin Gaussian-smoothed concentric radial shell densities $(\bm{\rho}_{\text{prol}}, \bm{\rho}_{\text{quiesc}}, \bm{\rho}_{\text{necr}})$ over $r \in [0, 0.90L]$.

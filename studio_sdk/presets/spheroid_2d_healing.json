@@ -1,0 +1,44 @@
+{
+  "name": "spheroid_2d_healing",
+  "description": "2D melanoma spheroid growth with 1/3 surgical wedge excision and regenerative healing using M3TANCell.",
+  "backend": "2d_m3",
+  "L": 1.25,
+  "G": 72,
+  "dt": 0.25,
+  "M_pde": 4,
+  "K_rb": 12,
+  "M_mech": 5,
+  "latent_integrator": "exp_euler",
+  "lambda_max": 4.0,
+  "n_steps": 48,
+  "seed": 20261226,
+  "c_ext": 1.0,
+  "p_ext": 0.0,
+  "rho_seal": 120.0,
+  "r_eq": 0.035,
+  "r_cut": 0.055,
+  "w_init": 0.65,
+  "l0_um": 550.0,
+  "init_mode": "disk",
+  "n_cells": 360,
+  "init_radius": 0.38,
+  "max_cells": 6000,
+  "model_name": "M3",
+  "checkpoint_path": "results/checkpoints/step1_M3_best.pt",
+  "enable_trust_monitor": true,
+  "tau_cons": 1e-06,
+  "tau_ood": 3.0,
+  "tau_ens": 0.25,
+  "tme_params": {},
+  "scratch_params": {},
+  "events": [
+    {
+      "step": 14,
+      "event_type": "wedge_cut",
+      "params": {
+        "theta_min": -1.0471975511965976,
+        "theta_max": 1.0471975511965976
+      }
+    }
+  ]
+}

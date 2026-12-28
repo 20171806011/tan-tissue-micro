@@ -1,0 +1,359 @@
+{
+  "step": "step1_ablation",
+  "quick": false,
+  "seeds": [
+    20261225,
+    20261226,
+    20261227
+  ],
+  "n_iters": 180,
+  "T_total": 24,
+  "n_slots": 1000,
+  "n_active_init": 240,
+  "T_push": 6,
+  "pool_size": 24,
+  "param_counts": {
+    "M0": 588,
+    "M1": 68360,
+    "M2": 578,
+    "M3": 578
+  },
+  "train_rmse": {
+    "M0": 0.34178345303067026,
+    "M1": 1.181591934468497,
+    "M2": 0.4523692417982142,
+    "M3": 0.345799736636667
+  },
+  "ood_test_rmse": {
+    "M0": 0.34364320187103914,
+    "M1": 1.4451562070005055,
+    "M2": 0.45805564964943635,
+    "M3": 0.32714813030044904
+  },
+  "winner": "M3",
+  "models": {
+    "M0": {
+      "n_params": 588,
+      "best_seed": 20261227,
+      "checkpoint": "results\\checkpoints\\step1_M0_best.pt",
+      "train_nrmse_mean": 0.34178345303067026,
+      "train_nrmse_std": 0.04624323659407191,
+      "ood_nrmse_mean": 0.34364320187103914,
+      "ood_nrmse_std": 0.049240162182459093,
+      "ood_growth_nrmse_mean": 0.30253140412625035,
+      "ood_profile_nrmse_mean": 0.37414423987686124,
+      "neg_vmax_frac_mean": 0.0,
+      "z_max_abs_max": 0.0
+    },
+    "M1": {
+      "n_params": 68360,
+      "best_seed": 20261227,
+      "checkpoint": "results\\checkpoints\\step1_M1_best.pt",
+      "train_nrmse_mean": 1.181591934468497,
+      "train_nrmse_std": 0.36008505805366575,
+      "ood_nrmse_mean": 1.4451562070005055,
+      "ood_nrmse_std": 0.3309770907744702,
+      "ood_growth_nrmse_mean": 1.1547468012798643,
+      "ood_profile_nrmse_mean": 1.6695435943804027,
+      "neg_vmax_frac_mean": 0.000462962962962963,
+      "z_max_abs_max": 3.18318510055542
+    },
+    "M2": {
+      "n_params": 578,
+      "best_seed": 20261226,
+      "checkpoint": "results\\checkpoints\\step1_M2_best.pt",
+      "train_nrmse_mean": 0.4523692417982142,
+      "train_nrmse_std": 0.0709371553883377,
+      "ood_nrmse_mean": 0.45805564964943635,
+      "ood_nrmse_std": 0.13884490023915844,
+      "ood_growth_nrmse_mean": 0.36001051365312997,
+      "ood_profile_nrmse_mean": 0.510163865155442,
+      "neg_vmax_frac_mean": 0.0,
+      "z_max_abs_max": 1.1360620260238647
+    },
+    "M3": {
+      "n_params": 578,
+      "best_seed": 20261225,
+      "checkpoint": "results\\checkpoints\\step1_M3_best.pt",
+      "train_nrmse_mean": 0.345799736636667,
+      "train_nrmse_std": 0.05072257294826977,
+      "ood_nrmse_mean": 0.32714813030044904,
+      "ood_nrmse_std": 0.05336670794226394,
+      "ood_growth_nrmse_mean": 0.21060579653172407,
+      "ood_profile_nrmse_mean": 0.3997243511799598,
+      "neg_vmax_frac_mean": 0.0,
+      "z_max_abs_max": 1.176004409790039
+    }
+  },
+  "checkpoints": {
+    "M0": "results\\checkpoints\\step1_M0_best.pt",
+    "M1": "results\\checkpoints\\step1_M1_best.pt",
+    "M2": "results\\checkpoints\\step1_M2_best.pt",
+    "M3": "results\\checkpoints\\step1_M3_best.pt"
+  },
+  "per_seed_runs": [
+    {
+      "model": "M0",
+      "seed": 20261225,
+      "n_params": 588,
+      "train_nrmse": 0.3496944942386014,
+      "ood_nrmse": 0.3820591025081747,
+      "ood_growth_nrmse": 0.3859370240814695,
+      "ood_profile_nrmse": 0.37814141410567964,
+      "ood_R_eff_rmse": 0.008963002823293209,
+      "ood_M_alive_rmse": 14.193544387817383,
+      "ood_M_necr_rmse": 10.286767959594727,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 0.0,
+      "best_pool_loss": 0.2133538478704238,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.24336937233435676,
+        "hypoxia_pulse": 0.3967268929099438,
+        "drug_pulse": 0.40898721747150363
+      },
+      "final_loss": 0.7976400852203369
+    },
+    {
+      "model": "M0",
+      "seed": 20261226,
+      "n_params": 588,
+      "train_nrmse": 0.39404818648427525,
+      "ood_nrmse": 0.3747348965940679,
+      "ood_growth_nrmse": 0.3531537341245009,
+      "ood_profile_nrmse": 0.39513912173392157,
+      "ood_R_eff_rmse": 0.008717632852494717,
+      "ood_M_alive_rmse": 17.288663864135742,
+      "ood_M_necr_rmse": 9.387065887451172,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 0.0,
+      "best_pool_loss": 0.24718494765889634,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.2953274316683791,
+        "hypoxia_pulse": 0.42830261396052377,
+        "drug_pulse": 0.4585145138239229
+      },
+      "final_loss": 2.0828521251678467
+    },
+    {
+      "model": "M0",
+      "seed": 20261227,
+      "n_params": 588,
+      "train_nrmse": 0.28160767836913414,
+      "ood_nrmse": 0.2741356065108748,
+      "ood_growth_nrmse": 0.1685034541727805,
+      "ood_profile_nrmse": 0.3491521837909825,
+      "ood_R_eff_rmse": 0.005752330645918846,
+      "ood_M_alive_rmse": 26.662931442260742,
+      "ood_M_necr_rmse": 4.208477973937988,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 0.0,
+      "best_pool_loss": 0.19028922353979877,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.21871383302680536,
+        "hypoxia_pulse": 0.2880933101266344,
+        "drug_pulse": 0.33801589195396264
+      },
+      "final_loss": 2.3065123558044434
+    },
+    {
+      "model": "M1",
+      "seed": 20261225,
+      "n_params": 68360,
+      "train_nrmse": 1.493842573102112,
+      "ood_nrmse": 1.7884505249362321,
+      "ood_growth_nrmse": 1.2477368822188797,
+      "ood_profile_nrmse": 2.2000598248775143,
+      "ood_R_eff_rmse": 0.24114513397216797,
+      "ood_M_alive_rmse": 60.55833435058594,
+      "ood_M_necr_rmse": 31.418487548828125,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 2.278515338897705,
+      "best_pool_loss": 0.9637568906356371,
+      "per_regime_train_nrmse": {
+        "normoxia": 1.464307834353487,
+        "hypoxia_pulse": 1.5027369072750856,
+        "drug_pulse": 1.514482977677764
+      },
+      "final_loss": 43.79417037963867
+    },
+    {
+      "model": "M1",
+      "seed": 20261226,
+      "n_params": 68360,
+      "train_nrmse": 1.373843605716426,
+      "ood_nrmse": 1.5490639615817947,
+      "ood_growth_nrmse": 1.191674854028972,
+      "ood_profile_nrmse": 1.8382353920045158,
+      "ood_R_eff_rmse": 0.07943360507488251,
+      "ood_M_alive_rmse": 74.09957885742188,
+      "ood_M_necr_rmse": 31.385496139526367,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 3.18318510055542,
+      "best_pool_loss": 0.856817892197687,
+      "per_regime_train_nrmse": {
+        "normoxia": 1.315847835437396,
+        "hypoxia_pulse": 1.360950955817985,
+        "drug_pulse": 1.4447320258938972
+      },
+      "final_loss": 16.831979751586914
+    },
+    {
+      "model": "M1",
+      "seed": 20261227,
+      "n_params": 68360,
+      "train_nrmse": 0.6770896245869532,
+      "ood_nrmse": 0.9979541344834895,
+      "ood_growth_nrmse": 1.0248286675917408,
+      "ood_profile_nrmse": 0.9703355662591774,
+      "ood_R_eff_rmse": 0.04400212690234184,
+      "ood_M_alive_rmse": 13.505671501159668,
+      "ood_M_necr_rmse": 27.347942352294922,
+      "neg_vmax_frac": 0.001388888888888889,
+      "z_max_abs": 0.8977755308151245,
+      "best_pool_loss": 0.4993739136060178,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.60249157994927,
+        "hypoxia_pulse": 0.7535099664677626,
+        "drug_pulse": 0.675267327343827
+      },
+      "final_loss": 6.817595481872559
+    },
+    {
+      "model": "M2",
+      "seed": 20261225,
+      "n_params": 578,
+      "train_nrmse": 0.5521939889454236,
+      "ood_nrmse": 0.6536800869877033,
+      "ood_growth_nrmse": 0.7228766671638148,
+      "ood_profile_nrmse": 0.5762331440646555,
+      "ood_R_eff_rmse": 0.0210130512714386,
+      "ood_M_alive_rmse": 54.887939453125,
+      "ood_M_necr_rmse": 19.04224967956543,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 1.1360620260238647,
+      "best_pool_loss": 0.43260469044815025,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.4653929602718394,
+        "hypoxia_pulse": 0.6912210455695342,
+        "drug_pulse": 0.4999679609948972
+      },
+      "final_loss": 1.0593842267990112
+    },
+    {
+      "model": "M2",
+      "seed": 20261226,
+      "n_params": 578,
+      "train_nrmse": 0.39383219926687385,
+      "ood_nrmse": 0.3455747868474035,
+      "ood_growth_nrmse": 0.17402758579904246,
+      "ood_profile_nrmse": 0.4566817994952434,
+      "ood_R_eff_rmse": 0.01611349917948246,
+      "ood_M_alive_rmse": 29.614049911499023,
+      "ood_M_necr_rmse": 4.245001792907715,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 0.9153921604156494,
+      "best_pool_loss": 0.29897616806984956,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.36115963184385164,
+        "hypoxia_pulse": 0.3720876370438164,
+        "drug_pulse": 0.44824932891295344
+      },
+      "final_loss": 2.890481948852539
+    },
+    {
+      "model": "M2",
+      "seed": 20261227,
+      "n_params": 578,
+      "train_nrmse": 0.4110815371823451,
+      "ood_nrmse": 0.37491207511320224,
+      "ood_growth_nrmse": 0.1831272879965327,
+      "ood_profile_nrmse": 0.49757665190642714,
+      "ood_R_eff_rmse": 0.016467688605189323,
+      "ood_M_alive_rmse": 42.72319793701172,
+      "ood_M_necr_rmse": 4.111649990081787,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 0.8388509750366211,
+      "best_pool_loss": 0.32466513310822975,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.41122463631208733,
+        "hypoxia_pulse": 0.40905150926324374,
+        "drug_pulse": 0.41296846597170406
+      },
+      "final_loss": 3.170020341873169
+    },
+    {
+      "model": "M3",
+      "seed": 20261225,
+      "n_params": 578,
+      "train_nrmse": 0.2765738871209997,
+      "ood_nrmse": 0.25957787522015463,
+      "ood_growth_nrmse": 0.11358660022327288,
+      "ood_profile_nrmse": 0.34908370179276305,
+      "ood_R_eff_rmse": 0.007774895057082176,
+      "ood_M_alive_rmse": 16.49228286743164,
+      "ood_M_necr_rmse": 2.853468179702759,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 1.1132962703704834,
+      "best_pool_loss": 0.19636417773409837,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.22961652889027684,
+        "hypoxia_pulse": 0.27515867928937626,
+        "drug_pulse": 0.32494645318334586
+      },
+      "final_loss": 2.121600866317749
+    },
+    {
+      "model": "M3",
+      "seed": 20261226,
+      "n_params": 578,
+      "train_nrmse": 0.39669164873599266,
+      "ood_nrmse": 0.331817905426787,
+      "ood_growth_nrmse": 0.1410866005616085,
+      "ood_profile_nrmse": 0.447549791493203,
+      "ood_R_eff_rmse": 0.01225737389177084,
+      "ood_M_alive_rmse": 15.282661437988281,
+      "ood_M_necr_rmse": 3.6222329139709473,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 1.176004409790039,
+      "best_pool_loss": 0.24589591560627394,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.2557627522455413,
+        "hypoxia_pulse": 0.48253789948411085,
+        "drug_pulse": 0.4517742944783258
+      },
+      "final_loss": 3.6479053497314453
+    },
+    {
+      "model": "M3",
+      "seed": 20261227,
+      "n_params": 578,
+      "train_nrmse": 0.3641336740530088,
+      "ood_nrmse": 0.39004861025440546,
+      "ood_growth_nrmse": 0.37714418881029077,
+      "ood_profile_nrmse": 0.4025395602539134,
+      "ood_R_eff_rmse": 0.02919689007103443,
+      "ood_M_alive_rmse": 26.63018035888672,
+      "ood_M_necr_rmse": 9.881989479064941,
+      "neg_vmax_frac": 0.0,
+      "z_max_abs": 0.9239320755004883,
+      "best_pool_loss": 0.2602360013812638,
+      "per_regime_train_nrmse": {
+        "normoxia": 0.31639982852751336,
+        "hypoxia_pulse": 0.301634821758402,
+        "drug_pulse": 0.4743663718731111
+      },
+      "final_loss": 0.8390086889266968
+    }
+  ],
+  "artifacts": {
+    "json": "results\\step1_ablation.json",
+    "csv": "results\\step1_ablation.csv",
+    "figure": "results\\fig_step1_ablation.png",
+    "checkpoints": {
+      "M0": "results\\checkpoints\\step1_M0_best.pt",
+      "M1": "results\\checkpoints\\step1_M1_best.pt",
+      "M2": "results\\checkpoints\\step1_M2_best.pt",
+      "M3": "results\\checkpoints\\step1_M3_best.pt"
+    }
+  }
+}
